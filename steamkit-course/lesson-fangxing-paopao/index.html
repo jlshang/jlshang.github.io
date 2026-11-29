@@ -195,8 +195,15 @@
 .page-orange-summary .body{height:560px;margin-top:52px;justify-content:center}
 .summary-lines{gap:88px;align-items:center}.summary-line{border:0;padding:0;min-height:0;justify-content:center;width:100%}
 .summary-line p{font:52px/1.4 Happy,sans-serif;margin:0}
-.page-support-chain .body{height:620px}.page-support-chain .body>.model-slot{max-width:1100px;height:580px}
-.page-support-chain .progress-dots{position:absolute;bottom:0;left:50%;transform:translateX(-50%);margin:0}
+.page-support-chain .body{height:620px;gap:40px}.page-support-chain .body>.model-slot{height:580px}
+.support-notes{width:540px;flex-shrink:0;align-self:stretch;padding-top:66px}
+.support-annotation{font:38px/1.55 Happy,sans-serif;color:#fff;margin:0 0 28px;text-wrap:balance}
+.single-specimen .specimen-cards{max-width:1200px;margin:auto}
+.single-specimen .specimen-card{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:90px 1fr;align-items:center}
+.single-specimen .specimen-card h2{grid-column:1 / -1;text-align:center;margin:0}
+.single-specimen .specimen-card>.model-slot{height:450px}
+.single-specimen .specimen-shape{height:450px;border-top:0;border-left:1px solid #53647c}
+.homework-one .model-wrap>.model-slot{position:absolute;width:85%;height:calc(85% - 42.5px);left:7.5%;top:calc(7.5% - 3.75px)}
 .frame-cards{justify-content:center}.frame-cards.extension-card{max-width:640px;margin:auto}
 .hub-result{font-size:29px;line-height:1.4;color:#fff;margin:16px 0 0;text-align:center}
 .page-frame-hub:not(.building) .frame-card{padding-bottom:24px}
@@ -2433,7 +2440,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>window.COURSE = {
   "title": "吹出方形泡泡",
-  "minutes": "精修为19页；课时按实搭速度与试验次数安排，未实搭、未试教",
+  "minutes": "精修为20页；课时按实搭速度与试验次数安排，未实搭、未试教",
   "sources": {
     "blowing": "Salkin et al., Generating Soap Bubbles by Blowing on Soap Films, Physical Review Letters 116, 077801 (2016). https://pubmed.ncbi.nlm.nih.gov/26943558/ （核查2026-11-24；仅作机制参考，不是本动画的求解数据）",
     "original": "用户提供《第9节-吹出方形泡泡11.27.pptx》（33页）。sourcePages 均为该版实际页码；素材提取与裁切见 src/licenses/revision-1127.json。原图并非本班实测，公开发布前需确认外部原图授权。",
@@ -2459,7 +2466,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
       "id": "round",
       "section": "第一部分 · 方框能吹出方形泡泡吗？",
       "kind": "gallery",
-      "title": "泡泡的形状",
+      "title": "泡泡的不同形状",
       "sourcePages": [
         2
       ],
@@ -2694,8 +2701,13 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         "沿相连的膜",
         "看完整连接"
       ],
-      "notes": "【提问与等待】中央泡泡没碰到棍，怎么和框连起来？\n\n【操作与讲解】初始呈现近似方盒的中央气室。每次只点亮一环：中央→外框→周围连接膜→完整关系。先让孩子沿膜指出外框，再描述“框固定边缘，连接膜约束中央”。可旋转查看，撤回或重来。\n\n【学习证据／不要提前说】能连贯说出外框→周围相连的膜→中央气泡；还记得膜有缩小面积的趋势，气室要围住空气。\n\n【易错与准备】这里从已形成的示意气室开始，是解释连接关系，不是再演一次形成过程。连接膜、空气与边界共同影响形态；不把表面张力说成消失，不把相同空气量直接等同固定体积。模型未经流体求解，着色仅为部位指认，不表示力的大小。\n\n【来源】UNSW Physclips, Soap bubbles, surface tension, minimal shapes. https://animations.physics.unsw.edu.au/jw/light/soap-bubbles.htm （核查2026-11-24）\n\n【模型边界】原生框架与连接关系示意 · 不计算真实膜的受力\n\n【图示模式】不显示右侧文字链、数字文字卡或页内说明。模型放大居中，点击▶依次突出外框、连接膜、中央气泡；高亮贴在模型真实几何上，旋转时一起移动。配合沿连接线的亮点和中央轮廓提示联系，不当作受力大小或方向的计算。标题保留。",
-      "frame": "cube"
+      "notes": "【提问与等待】中央泡泡没碰到棍，怎么和框连起来？\n\n【操作与讲解】初始呈现近似方盒的中央气室。每次只点亮一环：中央→外框→周围连接膜→完整关系。先让孩子沿膜指出外框，再描述“框固定边缘，连接膜约束中央”。可旋转查看，撤回或重来。\n\n【学习证据／不要提前说】能连贯说出外框→周围相连的膜→中央气泡；还记得膜有缩小面积的趋势，气室要围住空气。\n\n【易错与准备】这里从已形成的示意气室开始，是解释连接关系，不是再演一次形成过程。连接膜、空气与边界共同影响形态；不把表面张力说成消失，不把相同空气量直接等同固定体积。模型未经流体求解，着色仅为部位指认，不表示力的大小。\n\n【来源】UNSW Physclips, Soap bubbles, surface tension, minimal shapes. https://animations.physics.unsw.edu.au/jw/light/soap-bubbles.htm （核查2026-11-24）\n\n【模型边界】原生框架与连接关系示意 · 不计算真实膜的受力\n\n【图示模式】模型在左，注解在右。初始不显示注解，点击▶依次突出外框、连接膜、中央气泡，并累积显示对应的一句解释；−撤回一句，重置清空，翻回保留。镜头和尺度不随步骤改变。高亮贴在模型真实几何上，旋转时一起移动。配合沿连接线的亮点和中央轮廓提示联系，不当作受力大小或方向的计算。标题保留。",
+      "frame": "cube",
+      "annotations": [
+        "外框固定膜的边缘。",
+        "周围的膜连着中央的小泡泡。",
+        "这些膜一起拉住它，让它像个小方盒。"
+      ]
     },
     {
       "id": "cube-summary",
@@ -2797,7 +2809,6 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
       "title": "换了框，里面的形状有什么不同？",
       "sourcePages": [
         23,
-        24,
         27
       ],
       "specimens": [
@@ -2810,14 +2821,6 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "caption": "中央轮廓较细长"
         },
         {
-          "frame": "truncated",
-          "label": "截角正方体",
-          "evidenceType": "reference-contour",
-          "reference": "原稿第24页：rev1127-image38.png",
-          "outline": "M99 63 Q167 36 248 60 Q273 123 247 183 Q175 208 104 181 Q79 126 99 63 Z",
-          "caption": "中央轮廓近方盒"
-        },
-        {
           "frame": "slant",
           "label": "黄色斜棱柱",
           "evidenceType": "reference-contour",
@@ -2826,14 +2829,35 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "caption": "中央也能见到近四边形轮廓"
         }
       ],
-      "notes": "【操作】先看三种原生框，让孩子依据现场实验说；眼睛显示三张参考轮廓，再点可收起。只对比参考画面中可见的中央外形，不把每种框都判作必然成功。\n\n【重要证据边界】下方是依据11.27原稿照片整理的二维轮廓示意，不是求解得到的完整三维膜网，也不是本班实验结果。上方为可旋转的框架模型，下方轮廓独立展示：没有将未经标定的照片轮廓强行贴进模型中，不能据此测量空间角、体积或证明膜网拓扑。轮廓平滑和颜色是为看清边缘而简化；不呈现未经证实的形成动画。\n\n【逐项依据】长方体对应原稿23页image36；截角对应24页image38（不同材料、非本课Zometool框的实测结果）；黄色斜框对应27页image40。照片的具体杆长、镜头与气量未标定；尤其不能保证本模型会得到完全一样的内部形状。请以本次实物观察为准。",
+      "notes": "【操作】先看长方体与黄色斜棱柱两种原生框，让孩子依据现场实验说；眼睛显示两张参考轮廓，再点可收起。只对比参考画面中可见的中央外形，不把每种框都判作必然成功。\n\n【重要证据边界】下方是依据11.27原稿照片整理的二维轮廓示意，不是求解得到的完整三维膜网，也不是本班实验结果。上方为可旋转的框架模型，下方轮廓独立展示：没有将未经标定的照片轮廓强行贴进模型中，不能据此测量空间角、体积或证明膜网拓扑。轮廓平滑和颜色是为看清边缘而简化；不呈现未经证实的形成动画。\n\n【逐项依据】长方体对应原稿23页image36；黄色斜框对应27页image40。照片的具体杆长、镜头与气量未标定；尤其不能保证本模型会得到完全一样的内部形状。请以本次实物观察为准。",
+      "tag": "参考轮廓示意"
+    },
+    {
+      "id": "truncated-question",
+      "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
+      "kind": "specimen-compare",
+      "title": "这个呢？",
+      "sourcePages": [
+        24
+      ],
+      "specimens": [
+        {
+          "frame": "truncated",
+          "label": "截角正方体",
+          "evidenceType": "reference-contour",
+          "reference": "原稿第24页：rev1127-image38.png",
+          "outline": "M99 63 Q167 36 248 60 Q273 123 247 183 Q175 208 104 181 Q79 126 99 63 Z",
+          "caption": "中央轮廓近方盒"
+        }
+      ],
+      "notes": "【操作】先只看截角正方体框与问号，让孩子提出猜想。点击眼睛显示参考轮廓，再点收起。翻回保留本页揭示状态，重置或刷新重新开始；与前一页两框对比独立。\n\n【重要证据边界】右侧是依据11.27原稿第24页image38整理的二维参考轮廓，不是求解得到的完整三维膜网，也不是本班实验结果。原稿采用不同材料，非本课Zometool框的实测结果。左侧为可旋转的原生框架，轮廓独立展示，不强行贴入模型，不据此测量空间角、体积或证明膜网拓扑。照片的杆长、镜头与气量未标定，不能保证本模型得到相同形状，以实物观察为准。",
       "tag": "参考轮廓示意"
     },
     {
       "id": "homework",
       "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
       "kind": "model-choices",
-      "title": "课后挑战一：里面会有什么泡泡？",
+      "title": "课后挑战1：里面会有什么泡泡？",
       "sourcePages": [
         33
       ],
@@ -2857,7 +2881,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
       "id": "homework-green",
       "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
       "kind": "model-choices",
-      "title": "课后挑战二：绿框里会有什么泡泡？",
+      "title": "课后挑战2：绿框里会有什么泡泡？",
       "sourcePages": [
         33
       ],
@@ -3415,6 +3439,7 @@ function survey(p,s){
 }
 function render(){
  wallCleanup();wallCleanup=()=>{};pause();active=0;const p=current(),s=state();page.replaceChildren();page.className='page-'+p.kind;
+ if(p.id==='homework')page.classList.add('homework-one');
  if(p.kind==='cover'){
   const box=node('div','cover-body'),img=node('img','cover-titleplate');img.src=asset(p.image);img.alt='两个卡通角色吹起泡泡标题牌';box.append(img,node('h1','cover-title',p.title));page.append(box);
  }else if(p.kind==='chapter'){
@@ -3443,6 +3468,7 @@ function render(){
     });body.append(cards);
    }
   }else if(p.kind==='specimen-compare'){
+   if(p.specimens.length===1)page.classList.add('single-specimen');
    const cards=node('div','specimen-cards');
    p.specimens.forEach((f,i)=>{
     const card=node('section','specimen-card');card.append(node('h2','',f.label),model('native-frame',{frameKind:f.frame}));
@@ -3477,7 +3503,10 @@ function render(){
    p.options.forEach((text,i)=>{const b=node('button','vote-card '+['yes','no','third'][i]+(s.choices.includes(i)?' selected':''));b.setAttribute('aria-pressed',s.choices.includes(i));b.setAttribute('aria-label',String.fromCharCode(65+i)+'：'+text);b.append(node('span','opt',String.fromCharCode(65+i)),node('b','',p.voteLabels[i]));b.onclick=()=>{C.toggleChoice(s,i);render();beep();$('#status').textContent='已记录猜想，不判正误'};box.append(b)});body.append(box);
   }else if(p.kind==='support-chain'){
    body.append(model('support-chain',{stage:s.step}));
-   body.append(progressDots(p.steps.length,s.step));
+   const notes=node('div','support-notes');
+   notes.append(progressDots(p.steps.length,s.step));
+   p.annotations.slice(0,s.step).forEach(text=>notes.append(node('p','support-annotation',text)));
+   body.append(notes);
   }else if(p.kind==='frame-lab'){
    s.labT??=0;body.append(model('frame-lab',{frameKind:p.frame,t:s.labT}));
    const side=node('div','step-side lab-side');
