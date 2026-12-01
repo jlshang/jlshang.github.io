@@ -206,6 +206,7 @@
 .single-specimen .specimen-card h2{grid-column:1 / -1;text-align:center;margin:0}
 .single-specimen .specimen-card>.model-slot{height:450px}
 .single-specimen .specimen-shape{height:450px;border-top:0;border-left:1px solid #53647c}
+.single-specimen .spatial-specimen{width:470px;height:auto;max-height:330px}
 .homework-one .model-wrap>.model-slot{position:absolute;width:85%;height:calc(85% - 42.5px);left:7.5%;top:calc(7.5% - 3.75px)}
 .frame-cards{justify-content:center}.frame-cards.extension-card{max-width:640px;margin:auto}
 .hub-result{font-size:29px;line-height:1.4;color:#fff;margin:16px 0 0;text-align:center}
@@ -795,6 +796,15 @@ Apache License
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+{
+  "asset": "offset-pair-reference-20261201.png",
+  "source": "2026-12-01用户上传照片：codex-clipboard-0a79f3f9-9561-4bc1-8d58-89c16a5c2d34.png",
+  "sha256": "faeafbce79a84a9aa5fb67971f4d2dc596802e5bec1ef533885397327226ff6b",
+  "use": "第19页双框泡泡示意的参考，原照片仅存档，不嵌入学生画面",
+  "interpretation": "教师说明为两个小方盒状泡泡、中间一层膜。按照片与说明绘制空间形态示意，不声称由单张照片恢复完整三维膜网。",
+  "rights": "用户提供参考；未核实公开再分发照片的权利，不公开照片本身。"
+}
 
 Sound effects from Freesound.org, all CC0 (public domain):
 page.mp3  <- freesound #397548  fs_397548_Page-Turn-01.mp3
@@ -2912,12 +2922,12 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "frame": "slant",
           "label": "黄色斜棱柱",
           "evidenceType": "teaching-diagram",
-          "reference": "用户指定近似圆形的教学对比示意；原稿27页rev1127-image40.jpeg为圆角四边形，不能当作本圆形的实测来源",
-          "outline": "M180 51 C220 50 250 78 252 118 C254 156 224 188 183 189 C141 190 108 161 107 121 C106 82 138 53 180 51 Z",
-          "caption": "近似圆形"
+          "reference": "2026-12-01教师修正：近似四面体但略偏斜。原稿27页rev1127-image40.jpeg只提供一个视角，不能据此唯一复原背面或完整膜网；本图按教师观察绘制",
+          "diagram": "skew-tetrahedron",
+          "caption": "近似四面体"
         }
       ],
-      "notes": "【先猜后揭示】入页只显示三个原生框，下方留空，不放问号、轮廓或答案文字。点击眼睛后同时显示三种轮廓与“圆中带方／细长轮廓／近似圆形”；再次点击隐藏。不播放旋转入场。翻回保留揭示状态，重置和刷新恢复空白。\n\n【证据边界】下方不是求解得到的完整三维膜网，也不是本班实验结果。“圆中带方”为正方体教学示意，“细长轮廓”参考原稿23页image36；“近似圆形”依用户要求作为形状比较的教学示意。原稿27页image40可见圆角四边形，不能证明黄色斜棱柱必然形成近圆泡泡，不能把本圆形归为该照片描摹结果。\n\n【教学使用】先让孩子描述实际结果，再用示意比较，不当作三道唯一正确答案。图形是二维轮廓，未经三维标定，不测量空间角或气泡体积。",
+      "notes": "【先猜后揭示】入页只显示三个原生框，下方留空，不放问号、轮廓或答案文字。点击眼睛后同时显示三种形态与“圆中带方／细长轮廓／近似四面体”；再次点击隐藏。不播放旋转入场。翻回保留揭示状态，重置和刷新恢复空白。\n\n【证据边界】下方不是求解得到的完整三维膜网，也不是本班实验结果。“圆中带方”为正方体教学示意，“细长轮廓”参考原稿23页image36；黄色框依2026-12-01教师修正，呈现略偏斜、带弯面的近四面体空间形态示意，不画成球。原稿27页image40只有一个视角，不能单凭轮廓断定面数、复原背面或保证本模型一定得到该结果。\n\n【教学使用】先让孩子描述实际结果，再用示意比较。可以说“像一个有点歪的小四面体，面是弯弯的”，不称正四面体。黄色形态采用二维透视绘图，虚线仅示意后缘；未经三维标定，不测量空间角或气泡体积。",
       "tag": "参考轮廓示意",
       "hideLabels": true,
       "directContours": false,
@@ -2950,13 +2960,17 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
       "kind": "specimen-compare",
       "title": "拓展探索：组合后会有什么泡泡？",
       "sourcePages": [],
-      "notes": "【构造】依用户确认，两个正方体沿对角错位相连：合并共用棱两端的节点，去掉这根共用棍。14个白球、22根短蓝棍，构成一个连通结构；不是隔开摆放的两个完整立方框，也不是共面的双立方框。无放大镜或标记圈。\n\n【布局】沿用上一页：左边可旋转的原生模型，右边问号待填区。首次旋转入场，离页停止、回翻不重播。右侧只留观察位置，不预置轮廓，也不设无结果的揭示按钮；空格、重置、刷新均不生成虚构答案。\n\n【探索】实际搭建、蘸液后，画下或讨论看到的膜和泡泡。本页不是物理仿真或已验证实物结果。孔向与杆长数值校验不替代实搭；去掉共用棍后结构稳定性需课前检验。",
-      "pendingObservation": true,
+      "notes": "【构造】依用户确认，两个正方体沿对角错位相连：合并共用棱两端的节点，去掉这根共用棍。14个白球、22根短蓝棍，构成一个连通结构；不是隔开摆放的两个完整立方框，也不是共面的双立方框。无放大镜或标记圈。\n\n【布局与状态】初态左边为原生模型，右边为问号。首次只有左框旋转入场；点眼睛后，右边同时出现两个小方盒状泡泡与中间的一层膜，不给泡泡加旋转。再点眼睛隐藏；离页返回保留揭示状态，重置和刷新回到问号。模型拓扑与镜头保持不变。\n\n【参考】依据教师2026-12-01新上传的双框照片及“两小方泡，中间一层膜”的观察说明绘制。参考原图存档于src/assets/offset-pair-reference-20261201.png，不在学生页显示照片。两个泡泡保留圆角和微弯的面，中间用浅紫透明膜连接，避免误读成两个互不相干的泡泡或两个实心积木。\n\n【证据边界】这是照片辅助的二维空间形态示意，不是精确物理仿真，也不是本班实验结果。照片没有标定背面、深度、气量与压力；不据此重建完整膜网、保证拓扑或演示形成路径。不使用此前未验证的数值求解结果。实物以课堂观察为准；去掉共用棍后结构稳定性需课前检验。",
+      "directContours": false,
+      "tag": "依据照片绘制的形态示意，非精确物理仿真",
       "specimens": [
         {
           "frame": "offset-cubes",
           "label": "两个正方体组合",
-          "evidenceType": "pending-observation"
+          "evidenceType": "photo-informed-diagram",
+          "reference": "教师2026-12-01提供的双框照片：src/assets/offset-pair-reference-20261201.png；按教师对两个小方盒状泡泡和中间膜的观察绘制，深度与不可见背面未标定",
+          "diagram": "paired-boxes",
+          "caption": "两个小方泡，中间一层膜"
         }
       ]
     },
@@ -3463,6 +3477,56 @@ function undo(s){
 const api={ensure,add,undo};
 if(typeof module!=='undefined')module.exports=api;root.BubbleVotes=api;
 })(typeof window!=='undefined'?window:globalThis);
+</script><script>/* Projected, hand-authored teaching illustrations, NOT an equilibrium solver.
+ * P17 follows the teacher's requested skew-tetrahedral reading.
+ * P19 follows the supplied photograph + teacher's identification of two small
+ * box-like bubbles and the membrane between them. Hidden surfaces, proportions
+ * and depths are illustrative; do not measure or infer formation from them.
+ */
+(function(root,factory){
+ const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.BubbleSpecimens=api;
+})(typeof window!=='undefined'?window:null,function(){
+ 'use strict';
+ function render(kind,key){
+  if(!['skew-tetrahedron','paired-boxes'].includes(kind))return null;
+  const id='specimen-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
+  const desc=kind==='skew-tetrahedron'
+   ?'略偏斜、带弯面的近四面体；空间形态示意，不是物理仿真'
+   :'依据参考照片与教师观察绘制：两个小方盒状泡泡，中间连着一层膜；空间形态示意，不是物理仿真';
+  const defs=`<defs>
+   <linearGradient id="${id}-film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#94f4f4" stop-opacity=".22"/><stop offset=".42" stop-color="#b1caff" stop-opacity=".06"/><stop offset=".74" stop-color="#f7c0e7" stop-opacity=".2"/><stop offset="1" stop-color="#fbe0ad" stop-opacity=".32"/></linearGradient>
+   <linearGradient id="${id}-sheet" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b8e3e9" stop-opacity=".12"/><stop offset=".5" stop-color="#eec9eb" stop-opacity=".34"/><stop offset="1" stop-color="#fff1bf" stop-opacity=".2"/></linearGradient>
+  </defs>`;
+  const face=(name,d,opacity=1)=>`<path data-bubble-face="${name}" d="${d}" fill="url(#${id}-film)" stroke="#bcebf0" stroke-width="2" opacity="${opacity}" stroke-linejoin="round"/>`;
+  let body;
+  if(kind==='skew-tetrahedron'){
+   // Four projected vertices, two front faces, two subdued back faces.
+   // A–C is the hidden edge; B–D is the visible front ridge.
+   body=face('back-left','M218 35 Q154 64 78 125 Q107 179 160 210 Q182 133 218 35 Z',.22)
+    +face('back-right','M218 35 Q259 89 283 157 Q224 191 160 210 Q182 133 218 35 Z',.22)
+    +face('front-upper','M218 35 Q154 64 78 125 Q180 125 283 157 Q259 89 218 35 Z')
+    +face('front-lower','M78 125 Q107 179 160 210 Q224 191 283 157 Q180 125 78 125 Z')
+    +'<path data-hidden-edge="A-C" d="M218 35 Q182 133 160 210" fill="none" stroke="#c6e5ef" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="4 6"/>'
+    +'<path d="M78 125 Q180 125 283 157" fill="none" stroke="#fff0d9" stroke-opacity=".9" stroke-width="2.5"/>';
+  }else{
+   // A single broad film spans the two facing cell edges. This is a readable
+   // illustration of the reference, not a claim about unobserved topology.
+   body=`<path data-connecting-film="between-cells" d="M140 108 Q200 72 268 46 Q254 87 238 129 Q178 158 112 190 Q130 149 140 108 Z" fill="url(#${id}-sheet)" stroke="#efd7e9" stroke-width="2" stroke-opacity=".8"/>`;
+   body+='<g data-bubble-cell="left" transform="translate(0 55)">'
+    +face('left-top','M47 72 Q60 53 73 40 Q106 42 140 53 Q129 69 115 83 Q79 84 47 72 Z')
+    +face('left-side','M115 83 Q129 69 140 53 Q145 80 137 104 Q124 123 112 135 Q119 109 115 83 Z')
+    +face('left-front','M47 72 Q79 84 115 83 Q119 109 112 135 Q77 135 42 121 Q41 95 47 72 Z')
+    +'</g><g data-bubble-cell="right" transform="translate(0 -65)">'
+    +face('right-top','M242 142 Q254 122 268 111 Q301 110 337 122 Q326 139 309 153 Q272 155 242 142 Z')
+    +face('right-side','M309 153 Q326 139 337 122 Q341 149 332 175 Q320 194 307 207 Q314 181 309 153 Z')
+    +face('right-front','M242 142 Q272 155 309 153 Q314 181 307 207 Q271 207 238 194 Q234 166 242 142 Z')
+    +'</g>';
+  }
+  return `<svg class="reference-outline spatial-specimen" data-diagram="${kind}" viewBox="0 0 360 240" role="img" aria-label="${desc}"><title>${desc}</title>${defs}${body}</svg>`;
+ }
+ return {render};
+});
 </script><script>(function(){
 'use strict';
 const C=BubbleCore,L=COURSE,$=s=>document.querySelector(s),page=$('#page'),states={},pool=[];let active=0,sound=true,index=Math.max(0,Math.min(L.pages.length-1,+(location.hash.match(/p(\d+)/)?.[1]||1)-1)),returnFocus;
@@ -3732,7 +3796,7 @@ function render(){
     const card=node('section','specimen-card');if(!p.hideLabels)card.append(node('h2','',f.label));card.append(model('native-frame',{frameKind:f.frame,fitPadding:p.specimens.length>1?1.18:1}));
     const shape=node('div','specimen-shape');
     if(!p.pendingObservation&&(p.directContours||s.showContours)){
-     shape.innerHTML='<svg class="reference-outline" viewBox="0 0 360 240" role="img" aria-label="'+esc(f.caption)+'，二维轮廓示意"><defs><linearGradient id="contour-'+i+'" x2="1" y2="1"><stop stop-color="#8de6ec" stop-opacity=".3"/><stop offset=".5" stop-color="#c8aae4" stop-opacity=".12"/><stop offset="1" stop-color="#ffd1a2" stop-opacity=".3"/></linearGradient></defs><path d="'+esc(f.outline)+'" fill="url(#contour-'+i+')" stroke="#bcebf0" stroke-width="3.5"/></svg>';
+     shape.innerHTML=BubbleSpecimens.render(f.diagram,p.id+'-'+i)||'<svg class="reference-outline" viewBox="0 0 360 240" role="img" aria-label="'+esc(f.caption)+'，二维轮廓示意"><defs><linearGradient id="contour-'+i+'" x2="1" y2="1"><stop stop-color="#8de6ec" stop-opacity=".3"/><stop offset=".5" stop-color="#c8aae4" stop-opacity=".12"/><stop offset="1" stop-color="#ffd1a2" stop-opacity=".3"/></linearGradient></defs><path d="'+esc(f.outline)+'" fill="url(#contour-'+i+')" stroke="#bcebf0" stroke-width="3.5"/></svg>';
      shape.append(node('p','contour-caption',f.caption));
     }else if(!p.blankUntilRevealed)shape.append(node('span','contour-wait','？'));
     card.append(shape);cards.append(card);
