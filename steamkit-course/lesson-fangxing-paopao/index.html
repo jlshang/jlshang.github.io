@@ -2922,12 +2922,12 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "frame": "slant",
           "label": "黄色斜棱柱",
           "evidenceType": "teaching-diagram",
-          "reference": "2026-12-01教师修正：近似四面体但略偏斜。原稿27页rev1127-image40.jpeg只提供一个视角，不能据此唯一复原背面或完整膜网；本图按教师观察绘制",
-          "diagram": "skew-tetrahedron",
-          "caption": "近似四面体"
+          "reference": "2026-12-01教师最终澄清：接近正方体，略微歪扭；不是尖顶或四面体。结合原稿27页rev1127-image40.jpeg的小方盒状外观绘制，背面和完整膜网未标定",
+          "diagram": "skew-box",
+          "caption": "歪歪的小方泡"
         }
       ],
-      "notes": "【先猜后揭示】入页只显示三个原生框，下方留空，不放问号、轮廓或答案文字。点击眼睛后同时显示三种形态与“圆中带方／细长轮廓／近似四面体”；再次点击隐藏。不播放旋转入场。翻回保留揭示状态，重置和刷新恢复空白。\n\n【证据边界】下方不是求解得到的完整三维膜网，也不是本班实验结果。“圆中带方”为正方体教学示意，“细长轮廓”参考原稿23页image36；黄色框依2026-12-01教师修正，呈现略偏斜、带弯面的近四面体空间形态示意，不画成球。原稿27页image40只有一个视角，不能单凭轮廓断定面数、复原背面或保证本模型一定得到该结果。\n\n【教学使用】先让孩子描述实际结果，再用示意比较。可以说“像一个有点歪的小四面体，面是弯弯的”，不称正四面体。黄色形态采用二维透视绘图，虚线仅示意后缘；未经三维标定，不测量空间角或气泡体积。",
+      "notes": "【先猜后揭示】入页只显示三个原生框，下方留空，不放问号、轮廓或答案文字。点击眼睛后同时显示三种形态与“圆中带方／细长轮廓／歪歪的小方泡”；再次点击隐藏。不播放旋转入场。翻回保留揭示状态，重置和刷新恢复空白。\n\n【证据边界】下方不是求解得到的完整三维膜网，也不是本班实验结果。“圆中带方”为正方体教学示意，“细长轮廓”参考原稿23页image36；黄色框依2026-12-01教师最终澄清，呈现接近正方体、略微歪扭的小方盒状泡泡：保持方盒整体轮廓，角点略错位、表面微弯，不画尖顶或三角面。原稿27页image40只提供一个视角，背面与完整膜网未标定，不保证本模型每次得到同样结果。\n\n【教学使用】可以说“还是像个小方盒，只是有点歪，面也是弯弯的”。先让孩子描述实际结果，再用示意比较，不称严格的正方体。黄色形态采用二维透视绘图，虚线仅示意后缘；未经三维标定，不测量空间角或气泡体积。",
       "tag": "参考轮廓示意",
       "hideLabels": true,
       "directContours": false,
@@ -3478,7 +3478,7 @@ const api={ensure,add,undo};
 if(typeof module!=='undefined')module.exports=api;root.BubbleVotes=api;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>/* Projected, hand-authored teaching illustrations, NOT an equilibrium solver.
- * P17 follows the teacher's requested skew-tetrahedral reading.
+ * P17 is a slightly skewed cube-like bubble with curved quadrilateral faces.
  * P19 follows the supplied photograph + teacher's identification of two small
  * box-like bubbles and the membrane between them. Hidden surfaces, proportions
  * and depths are illustrative; do not measure or infer formation from them.
@@ -3489,10 +3489,10 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleVotes=api;
 })(typeof window!=='undefined'?window:null,function(){
  'use strict';
  function render(kind,key){
-  if(!['skew-tetrahedron','paired-boxes'].includes(kind))return null;
+  if(!['skew-box','paired-boxes'].includes(kind))return null;
   const id='specimen-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
-  const desc=kind==='skew-tetrahedron'
-   ?'略偏斜、带弯面的近四面体；空间形态示意，不是物理仿真'
+  const desc=kind==='skew-box'
+   ?'接近正方体、略微歪扭的小方盒状泡泡，表面微弯；空间形态示意，不是物理仿真'
    :'依据参考照片与教师观察绘制：两个小方盒状泡泡，中间连着一层膜；空间形态示意，不是物理仿真';
   const defs=`<defs>
    <linearGradient id="${id}-film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#94f4f4" stop-opacity=".22"/><stop offset=".42" stop-color="#b1caff" stop-opacity=".06"/><stop offset=".74" stop-color="#f7c0e7" stop-opacity=".2"/><stop offset="1" stop-color="#fbe0ad" stop-opacity=".32"/></linearGradient>
@@ -3500,15 +3500,16 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleVotes=api;
   </defs>`;
   const face=(name,d,opacity=1)=>`<path data-bubble-face="${name}" d="${d}" fill="url(#${id}-film)" stroke="#bcebf0" stroke-width="2" opacity="${opacity}" stroke-linejoin="round"/>`;
   let body;
-  if(kind==='skew-tetrahedron'){
-   // Four projected vertices, two front faces, two subdued back faces.
-   // A–C is the hidden edge; B–D is the visible front ridge.
-   body=face('back-left','M218 35 Q154 64 78 125 Q107 179 160 210 Q182 133 218 35 Z',.22)
-    +face('back-right','M218 35 Q259 89 283 157 Q224 191 160 210 Q182 133 218 35 Z',.22)
-    +face('front-upper','M218 35 Q154 64 78 125 Q180 125 283 157 Q259 89 218 35 Z')
-    +face('front-lower','M78 125 Q107 179 160 210 Q224 191 283 157 Q180 125 78 125 Z')
-    +'<path data-hidden-edge="A-C" d="M218 35 Q182 133 160 210" fill="none" stroke="#c6e5ef" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="4 6"/>'
-    +'<path d="M78 125 Q180 125 283 157" fill="none" stroke="#fff0d9" stroke-opacity=".9" stroke-width="2.5"/>';
+  if(kind==='skew-box'){
+   // Eight projected vertices and SIX quadrilateral faces. No apex or
+   // triangular face. Adjacent faces reuse the same curved edge in reverse.
+   body=face('back','M149 38 Q215 34 277 58 Q282 112 266 163 Q201 174 137 145 Q132 92 149 38 Z',.07)
+    +face('left','M149 38 Q128 56 111 81 Q93 126 99 184 Q119 168 137 145 Q132 92 149 38 Z',.07)
+    +face('bottom','M99 184 Q157 216 224 205 Q248 190 266 163 Q201 174 137 145 Q119 168 99 184 Z',.07)
+    +face('top','M149 38 Q215 34 277 58 Q262 76 238 93 Q175 72 111 81 Q128 56 149 38 Z')
+    +face('right','M238 93 Q262 76 277 58 Q282 112 266 163 Q248 190 224 205 Q243 150 238 93 Z')
+    +face('front','M111 81 Q175 72 238 93 Q243 150 224 205 Q157 216 99 184 Q93 126 111 81 Z')
+    +'<path data-hidden-edge="back-corner" d="M149 38 Q132 92 137 145 Q201 174 266 163 M137 145 Q119 168 99 184" fill="none" stroke="#c6e5ef" stroke-opacity=".18" stroke-width="1.2" stroke-dasharray="4 6"/>';
   }else{
    // A single broad film spans the two facing cell edges. This is a readable
    // illustration of the reference, not a claim about unobserved topology.
