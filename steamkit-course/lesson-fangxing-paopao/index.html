@@ -217,6 +217,14 @@
 
 /* No decorative title lines in this lesson; retain the established spacing. */
 #page h1::after{visibility:hidden}
+
+/* Curved chamber observation shares the clean left-model/right-explanation layout. */
+.page-curved-bubble .body{height:620px;gap:40px}
+.page-curved-bubble .body>.model-slot{height:550px}
+.curved-annotation{font:40px/1.6 Happy,sans-serif;color:#fff;margin:0 0 34px;text-wrap:balance}
+.page-specimen-compare:not(.single-specimen) .specimen-card>.model-slot{height:310px;flex-basis:310px}
+.page-specimen-compare:not(.single-specimen) .specimen-shape{height:330px}
+.page-frame-hub:not(.building) .frame-card{padding:24px 14px}
 </style><!-- Third-party notices:
 {
   "asset": "cover-titleplate.png",
@@ -2310,6 +2318,15 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleCore=api;
       if(Math.abs(Math.hypot(...sub(points[b],points[a]))-BLUE)<1e-8)edges.push(rod(points,a,b,'b0'));
     return {points:center(points),edges};
   }
+  function offsetCubes() {
+    // Two complete rigid cubes, placed diagonally; no shared face or bridge.
+    // Gap is a display placement from the supplied illustration, not a new rod.
+    const cube=parallelepiped([[BLUE,0,0],[0,BLUE,0],[0,0,BLUE]],['b0','b0','b0']);
+    const offset=BLUE+1.7; // Native ball radius is ~1.06; keep the two balls apart.
+    const points=center([...cube.points,...cube.points.map(p=>[p[0]+offset,p[1]+offset,p[2]])]);
+    const edges=[...cube.edges,...cube.edges.map(e=>({...e,a:e.a+8,b:e.b+8}))];
+    return {points,edges};
+  }
   function icosahedron() {
     // This permutation aligns all 30 edges with the existing native blue holes.
     const points=[];
@@ -2339,6 +2356,17 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleCore=api;
   function get(kind) {
     let geometry, label, sources = [], limitations = [], specifications, photoMatch = 'not asserted';
     switch (kind) {
+      case 'cube-large':
+        geometry=parallelepiped([[BLUE*PHI,0,0],[0,BLUE*PHI,0],[0,0,BLUE*PHI]],['b1','b1','b1']);
+        label='大正方体框架';
+        specifications='8 balls; 12 b1; edge length 8.4721359550 native mesh units; no scaled rods.';
+        limitations=['用中蓝杆替换全部短蓝杆；不是放大网格。未完成实物泡泡实验。'];
+        break;
+      case 'offset-cubes':
+        geometry=offsetCubes();label='错位摆放的两个正方体';
+        specifications='16 balls; 24 b0; two disconnected cube components, no shared vertices or joining rods.';
+        limitations=['按用户图示重建两个完整框的错位摆放；不添加放大镜或连杆。两框间距为示意排布，非照片标定。','展示空框，不预设内部膜网或泡泡结果；未实搭。'];
+        break;
       case 'cube':
         geometry = parallelepiped([[BLUE, 0, 0], [0, BLUE, 0], [0, 0, BLUE]], ['b0', 'b0', 'b0']);
         label = '正方体框架';
@@ -2406,7 +2434,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleCore=api;
     };
   }
   function build(kind,stage){
-    if(!['long','truncated','slant'].includes(kind))throw new RangeError('No build sequence: '+kind);
+    if(!['cube-large','long','truncated','slant'].includes(kind))throw new RangeError('No build sequence: '+kind);
     const f=get(kind),s=Math.max(0,Math.min(2,Math.floor(stage)));
     f.edges=f.edges.filter(e=>{
       if(s===2)return true;
@@ -2420,7 +2448,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleCore=api;
     f.balls=[...new Set(f.edges.flatMap(e=>[e.a,e.b]))].sort((a,b)=>a-b);
     return f;
   }
-  return { get, build, kinds: Object.freeze(['cube', 'long', 'slant', 'truncated','double-cube','icosahedron','tetra-green','octa-green']) };
+  return { get, build, kinds: Object.freeze(['cube','cube-large', 'long', 'slant', 'truncated','double-cube','offset-cubes','icosahedron','tetra-green','octa-green']) };
 });
 </script><script>(function(root){
 'use strict';
@@ -2443,7 +2471,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>window.COURSE = {
   "title": "吹出方形泡泡",
-  "minutes": "精修为20页；课时按实搭速度与试验次数安排，未实搭、未试教",
+  "minutes": "精修为22页；课时按实搭速度与试验次数安排，未实搭、未试教",
   "sources": {
     "blowing": "Salkin et al., Generating Soap Bubbles by Blowing on Soap Films, Physical Review Letters 116, 077801 (2016). https://pubmed.ncbi.nlm.nih.gov/26943558/ （核查2026-11-24；仅作机制参考，不是本动画的求解数据）",
     "original": "用户提供《第9节-吹出方形泡泡11.27.pptx》（33页）。sourcePages 均为该版实际页码；素材提取与裁切见 src/licenses/revision-1127.json。原图并非本班实测，公开发布前需确认外部原图授权。",
@@ -2473,7 +2501,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
       "sourcePages": [
         2
       ],
-      "notes": "【提问与等待】这四张图里的泡泡，哪里不一样？让孩子自由描述圆圆的、长长的、连在一起的、许多格子，不先给分类答案。\n\n【操作】四张不同来源的真实照片：单个圆泡泡、正在拉出的长条泡膜、相连双泡、泡沫近景。等大圆角窗口、只留标题；点图放大，Esc返回。\n\n【科学边界】长条图呈现仍受工具与气流影响的形成过程，不是稳定的自由泡泡；双泡不是一个球；泡沫中可见的是相邻泡泡的膜边轮廓，不把二维多边形称为单独漂浮的多面体泡泡。这里先观察不同状态，不宣称所有泡泡都是球形。\n\n【衔接】下一页问“什么会改变泡泡的形状？”。\n\n【照片署名与许可】\n花园里的单个泡泡 — Alexas Fotos\nhttps://www.pexels.com/photo/colorful-soap-bubble-in-a-sunlit-garden-31983094/\nPexels License：https://www.pexels.com/license/\n横幅裁切与等比缩小。\n\nGiant.soap.bubble.tube.JPG — Kazbeki\nhttps://commons.wikimedia.org/wiki/File:Giant.soap.bubble.tube.JPG\nCC BY-SA 3.0：https://creativecommons.org/licenses/by-sa/3.0/\n仅矩形裁切、等比缩小与JPEG压缩；未合成、未改变泡泡形状。裁切图沿用原许可证。\n\nSoap Bubble - foliage background - iridescent colours - Traquair 040801.jpg — BDB (uploaded by Tagishsimon)\nhttps://commons.wikimedia.org/wiki/File:Soap_Bubble_-_foliage_background_-_iridescent_colours_-_Traquair_040801.jpg\nCC BY-SA 3.0：https://creativecommons.org/licenses/by-sa/3.0/\n仅矩形裁切、等比缩小与JPEG压缩；未合成、未改变泡泡形状。裁切图沿用原许可证。\n\nFoam Bubbles.jpg — AdaptaLux\nhttps://commons.wikimedia.org/wiki/File:Foam_Bubbles.jpg\nCC BY 2.0：https://creativecommons.org/licenses/by/2.0/\n仅矩形裁切、等比缩小与JPEG压缩；未合成、未改变泡泡形状。裁切图沿用原许可证。",
+      "notes": "【提问与等待】这四张图里的泡泡，哪里不一样？让孩子自由描述圆圆的、长长的、连在一起的、许多格子，不先给分类答案。\n\n【操作】四张不同来源的真实照片：单个圆泡泡、正在拉出的长条泡膜、相连双泡、泡沫近景。等大圆角窗口、只留标题；点图放大，Esc返回。\n\n【科学边界】长条图呈现仍受工具与气流影响的形成过程，不是稳定的自由泡泡；双泡不是一个球；泡沫中可见的是相邻泡泡的膜边轮廓，不把二维多边形称为单独漂浮的多面体泡泡。这里先观察不同状态，不宣称所有泡泡都是球形。\n\n【衔接】下一页问“猜想：什么会影响泡泡的形状？”。\n\n【照片署名与许可】\n花园里的单个泡泡 — Alexas Fotos\nhttps://www.pexels.com/photo/colorful-soap-bubble-in-a-sunlit-garden-31983094/\nPexels License：https://www.pexels.com/license/\n横幅裁切与等比缩小。\n\nGiant.soap.bubble.tube.JPG — Kazbeki\nhttps://commons.wikimedia.org/wiki/File:Giant.soap.bubble.tube.JPG\nCC BY-SA 3.0：https://creativecommons.org/licenses/by-sa/3.0/\n仅矩形裁切、等比缩小与JPEG压缩；未合成、未改变泡泡形状。裁切图沿用原许可证。\n\nSoap Bubble - foliage background - iridescent colours - Traquair 040801.jpg — BDB (uploaded by Tagishsimon)\nhttps://commons.wikimedia.org/wiki/File:Soap_Bubble_-_foliage_background_-_iridescent_colours_-_Traquair_040801.jpg\nCC BY-SA 3.0：https://creativecommons.org/licenses/by-sa/3.0/\n仅矩形裁切、等比缩小与JPEG压缩；未合成、未改变泡泡形状。裁切图沿用原许可证。\n\nFoam Bubbles.jpg — AdaptaLux\nhttps://commons.wikimedia.org/wiki/File:Foam_Bubbles.jpg\nCC BY 2.0：https://creativecommons.org/licenses/by/2.0/\n仅矩形裁切、等比缩小与JPEG压缩；未合成、未改变泡泡形状。裁切图沿用原许可证。",
       "images": [
         [
           "bubble-31983094.jpg",
@@ -2503,7 +2531,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
       "id": "shape-ideas",
       "section": "第一部分 · 方框能吹出方形泡泡吗？",
       "kind": "survey",
-      "title": "什么会改变泡泡的形状？",
+      "title": "猜想：什么会影响泡泡的形状？",
       "sourcePages": [
         2
       ],
@@ -2515,7 +2543,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         "碰到了什么",
         "用什么泡泡液"
       ],
-      "notes": "【提问与等待】什么会改变泡泡的形状？先等孩子自己说，教师记录原话。需要支架时再展开备用选项，不要求把六项全部选完。\n\n【操作】初态空墙、备用选项收起。可输入原话后按回车或上传图标贴上墙；点备用项直接上墙。相同文字累加次数，−撤回最近一次提交，讲师工具中的“重置本页”清空本页。翻回保留，刷新清空；课堂记录导出包含本页猜想。\n\n【证据边界】这里收集的是待验证猜想，不评分、不盖正确章、不撒花，也不自动解释所有因素。先聚焦“框的形状”：今天沿着吹出来→留下来→换框再试来找证据。\n\n【来源对应】承接11.27原稿第2页的形状观察；本互动为按用户要求新增，不冒充原稿原页。"
+      "notes": "【提问与等待】猜想：什么会影响泡泡的形状？先等孩子自己说，教师记录原话。需要支架时再展开备用选项，不要求把六项全部选完。\n\n【操作】初态空墙、备用选项收起。可输入原话后按回车或上传图标贴上墙；点备用项直接上墙。相同文字累加次数，−撤回最近一次提交，讲师工具中的“重置本页”清空本页。翻回保留，刷新清空；课堂记录导出包含本页猜想。\n\n【证据边界】这里收集的是待验证猜想，不评分、不盖正确章、不撒花，也不自动解释所有因素。先聚焦“框的形状”：今天沿着吹出来→留下来→换框再试来找证据。\n\n【来源对应】承接11.27原稿第2页的形状观察；本互动为按用户要求新增，不冒充原稿原页。"
     },
     {
       "id": "chapter-one",
@@ -2603,7 +2631,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         "同样体积\n球形最省膜"
       ],
       "tag": "模型示意",
-      "notes": "【三个解释点】三个点保留，按同一页三个进度点逐点出现，每次只显示一个解释画面，不同时排列三卡。\n1. 泡泡膜会收紧：滑杆框图中箭头沿膜平面，示意膜拉动可动杆、面积减小；不是微观受力图。\n2. 还要围住空气：显示泡泡和里面的空气点，空气从进入本步就在里面，不演示充气。\n3. 同样体积，球形最省膜：同一个等体积椭球逐渐变成球形。\n【操作】▶从第1点进入第2点，再进入第3点并播放形变；动画中可暂停/继续。−退回上一个点。初始不自动播放，回翻保留，刷新从第1点开始。减少动态时直接显示当前阶段的终态。\n【边界】是同一条解释链，不是三个独立原因。等体积只是比较形状的假设；较小自由泡泡接近平衡时趋向球形。图示不证明等周定理，也不计算真实流体；气体点不表示实际分子数量或压力。\n【来源】沿用本课已登记UNSW表面张力资料。"
+      "notes": "【三个解释点】三个点保留，按同一页三个进度点逐点出现，每次只显示一个解释画面，不同时排列三卡。\n1. 泡泡膜会收紧：滑杆框图中箭头沿膜平面，示意膜拉动可动杆、面积减小；不是微观受力图。\n2. 还要围住空气：显示泡泡和里面的空气点，空气从进入本步就在里面，不演示充气。\n3. 同样体积，球形最省膜：同一个等体积椭球逐渐变成球形。\n【操作】第1次▶先演示可动杆向左移动，泡泡膜面积变小，不切换解释点；可暂停/继续。收缩完成后，下一次▶进入第2点，再点进入第3点并播放等体积变圆。−在第1点撤回收缩，在后续点退回上一点。初始不自动播放，回翻保留，刷新从第1点开始。减少动态时直接显示当前阶段的终态。\n【边界】是同一条解释链，不是三个独立原因。等体积只是比较形状的假设；较小自由泡泡接近平衡时趋向球形。图示不证明等周定理，也不计算真实流体；气体点不表示实际分子数量或压力。\n【来源】沿用本课已登记UNSW表面张力资料。"
     },
     {
       "id": "square-summary",
@@ -2686,7 +2714,30 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         "沿着相连的膜\n找到外框"
       ],
       "tag": "形态变化示意",
-      "notes": "【提问与等待】用已经搭好的正方体框，边做边看：哪一步只有膜？从哪一步开始，中央才围住空气？\n\n【操作与讲解】保留同一正方体、同一膜网到中央气泡的形态变化，镜头与尺度不变。▶每次推进一段：空框→观察膜网→中央单片膜→中央出现气室→找到周围相连的膜。删除吸管、湿润端口、气流光点及充气动作演示；膜的几何路径未改动。▶在变化中可暂停/继续，−退回，回正视角放在最右。重置移到讲师工具。\n\n【学习证据／不要提前说】让孩子先指出中央单片膜尚未围出封闭气室，再辨认出现的封闭气室。最后沿着相连的膜找到外框。不能说“膜一收缩，自动就有了方形泡泡”。\n\n【易错与准备】第一段直接展示一种开放的膜连接方式，不是把正方体六面封严：封严就已围住空气。第二段用受边界约束的几何插值表示膜的调整，不声称这条路径或拓扑必然出现。动画省略了补气等实际操作，只展示前后形态的连续示意；不是说单片膜会自行变出封闭气泡。现场是否需要补气、如何操作由教师根据实际实验处理。面片与曲率未经表面能求解，不满足精确Plateau角度或压差关系，也不用于验证最小面积。气泡并非硬正方体，面可弯曲。吹气成功与否、膜网方向及形态都以现场为准。\n\n【来源】ANU, Making a Cube Bubble. https://science.anu.edu.au/engagement/science-lab-experiments-home-school/making-cube-bubble （核查2026-11-24）\n\n【模型边界】一种可能的膜网 · 几何示意，非真实流体仿真\n\n【本次精简】教师课前准备好8球12短蓝杆的正方体。删除独立拼搭页，原蘸液、辨膜、补气和判断页合并在本页各阶段；遇到未成膜、未成气室，请停留并如实观察，不强制按照动画判成功。\n\n【本轮精简】删除最后的小黄字结论区，只保留白色过程说明与五点进度。膜面几何过程保留，不演示充气。"
+      "notes": "【提问与等待】用已经搭好的正方体框，边做边看：哪一步只有膜？从哪一步开始，中央才围住空气？\n\n【操作与讲解】保留同一正方体、同一膜网到中央气泡的形态变化，镜头与尺度不变。▶每次推进一段：空框→观察膜网→中央单片膜→中央出现气室→找到周围相连的膜。删除吸管、湿润端口、气流光点及充气动作演示；膜到气室的阶段与时间不变；气室采用共享边一致的圆方曲面。▶在变化中可暂停/继续，−退回，回正视角放在最右。重置移到讲师工具。\n\n【学习证据／不要提前说】让孩子先指出中央单片膜尚未围出封闭气室，再辨认出现的封闭气室。最后沿着相连的膜找到外框。不能说“膜一收缩，自动就有了方形泡泡”。\n\n【易错与准备】第一段直接展示一种开放的膜连接方式，不是把正方体六面封严：封严就已围住空气。第二段用受边界约束的几何插值表示膜的调整，不声称这条路径或拓扑必然出现。动画省略了补气等实际操作，只展示前后形态的连续示意；不是说单片膜会自行变出封闭气泡。现场是否需要补气、如何操作由教师根据实际实验处理。面片与曲率未经表面能求解，不满足精确Plateau角度或压差关系，也不用于验证最小面积。气泡并非硬正方体，面可弯曲。吹气成功与否、膜网方向及形态都以现场为准。\n\n【来源】ANU, Making a Cube Bubble. https://science.anu.edu.au/engagement/science-lab-experiments-home-school/making-cube-bubble （核查2026-11-24）\n\n【模型边界】一种可能的膜网 · 几何示意，非真实流体仿真\n\n【本次精简】教师课前准备好8球12短蓝杆的正方体。删除独立拼搭页，原蘸液、辨膜、补气和判断页合并在本页各阶段；遇到未成膜、未成气室，请停留并如实观察，不强制按照动画判成功。\n\n【本轮精简】删除最后的小黄字结论区，只保留白色过程说明与五点进度。膜到泡的过程顺序保留，不演示充气。"
+    },
+    {
+      "id": "curved-bubble",
+      "section": "第二部分 · 正方体框能留住方形泡泡吗？",
+      "kind": "curved-bubble",
+      "title": "像小方盒，为什么又有点圆？",
+      "sourcePages": [
+        13,
+        14,
+        18,
+        20
+      ],
+      "steps": [
+        "先看中央泡泡",
+        "找找弯弯的面",
+        "它不是硬盒子"
+      ],
+      "annotations": [
+        "像小方盒，面却是弯弯的。",
+        "膜想收紧，空气撑着，周围的膜又牵着它。"
+      ],
+      "tag": "中央气泡曲面示意",
+      "notes": "【观察】沿用前页终态的同一圆方气室，放大观察，先不给解释。第1次点击：橙色曲线贴着膜面，出现“像小方盒，面却是弯弯的”。第2次点击：补充“膜想收紧，空气撑着，周围的膜又牵着它”。可拖动旋转，−撤回一层，重置清空注解，返回保留，刷新从初态开始。\n\n【儿童解释】这里的“方形”只是近似说法。膜不是硬板；包着空气，又和周围的膜连着，所以既有方盒的样子，又有弯曲的面。接着用下一页沿膜找外框，不把表面张力说成消失。\n\n【科学边界】曲面用四次超椭球映射示意，所有共享边和连接膜边界采用相同映射以避免裂缝。不是Plateau角、压差或表面能的精确求解；不宣称所有膜面都是同一曲率，也不根据动画判断真实成膜成功。橙线是观察标记，不是新增棍或实际膜接缝。\n\n【来源】UNSW Physclips Soap bubbles / Minimal surfaces：中央围住空气，受外框约束的膜面仍有曲率；2026-12-01复核。"
     },
     {
       "id": "explain",
@@ -2704,12 +2755,12 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         "沿相连的膜",
         "看完整连接"
       ],
-      "notes": "【提问与等待】中央泡泡没碰到棍，怎么和框连起来？\n\n【操作与讲解】初始呈现近似方盒的中央气室。每次只点亮一环：中央→外框→周围连接膜→完整关系。先让孩子沿膜指出外框，再描述“框固定边缘，连接膜约束中央”。可旋转查看，撤回或重来。\n\n【学习证据／不要提前说】能连贯说出外框→周围相连的膜→中央气泡；还记得膜有缩小面积的趋势，气室要围住空气。\n\n【易错与准备】这里从已形成的示意气室开始，是解释连接关系，不是再演一次形成过程。连接膜、空气与边界共同影响形态；不把表面张力说成消失，不把相同空气量直接等同固定体积。模型未经流体求解，着色仅为部位指认，不表示力的大小。\n\n【来源】UNSW Physclips, Soap bubbles, surface tension, minimal shapes. https://animations.physics.unsw.edu.au/jw/light/soap-bubbles.htm （核查2026-11-24）\n\n【模型边界】原生框架与连接关系示意 · 不计算真实膜的受力\n\n【图示模式】模型在左，注解在右。初始不显示注解，点击▶依次突出外框、连接膜、中央气泡，并累积显示对应的一句解释；−撤回一句，重置清空，翻回保留。镜头和尺度不随步骤改变。高亮贴在模型真实几何上，旋转时一起移动。配合沿连接线的亮点和中央轮廓提示联系，不当作受力大小或方向的计算。标题保留。",
+      "notes": "【提问与等待】中央泡泡没碰到棍，怎么和框连起来？\n\n【操作与讲解】初始呈现近似方盒的中央气室。每次只点亮一环：中央→外框→周围连接膜→完整关系。先让孩子沿膜指出外框，再描述“框固定边缘，连接膜约束中央”。可旋转查看，撤回或重来。\n\n【学习证据／不要提前说】能连贯说出外框→周围相连的膜→中央气泡；还记得膜有缩小面积的趋势，气室要围住空气。\n\n【易错与准备】这里从已形成的示意气室开始，是解释连接关系，不是再演一次形成过程。连接膜、空气与边界共同影响形态；不把表面张力说成消失，不把相同空气量直接等同固定体积。模型未经流体求解，着色仅为部位指认，不表示力的大小。\n\n【来源】UNSW Physclips, Soap bubbles, surface tension, minimal shapes. https://animations.physics.unsw.edu.au/jw/light/soap-bubbles.htm （核查2026-11-24）\n\n【模型边界】原生框架与连接关系示意 · 不计算真实膜的受力\n\n【图示模式】模型在左，注解在右。初始不显示注解，点击▶依次突出外框、连接膜、中央气泡，并累积显示对应的一句解释；−撤回一句，重置清空，翻回保留。镜头和尺度不随步骤改变。高亮贴在模型真实几何上，旋转时一起移动。配合沿连接线的亮点和中央轮廓提示联系，不当作受力大小或方向的计算。标题保留。\n\n【本轮视觉】与前页同一个圆方气室，不切回硬正方体。外框用粗亮线指认；连接处用清晰亮点；中央用贴合曲面的亮边与曲线。标记随模型旋转，不表示力的方向或大小。",
       "frame": "cube",
       "annotations": [
         "外框固定膜的边缘。",
         "周围的膜连着中央的小泡泡。",
-        "这些膜一起拉住它，让它像个小方盒。"
+        "这些膜牵着它，留下圆中带方的泡泡。"
       ]
     },
     {
@@ -2726,7 +2777,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         19,
         20
       ],
-      "notes": "【总结页样式】按《陀螺稳稳转》第9页：浅橙底#f2a65a、墨蓝100px大字、左对齐；不放额外标题、印章边框或辅助小字。结论直接显示。\n\n【提问与等待】请先举出现场或参考片段中的一个观察。\n\n【操作与讲解】直接回顾，不把所有实验压成唯一成功路径；回看最初三种猜想，让孩子说自己改了什么。\n\n【学习证据／不要提前说】把“有时能形成”与“为什么能保持近似方盒”分开回答。\n\n【易错与准备】成膜方向、补气多少及观察时点都会影响结果；没有形成也是真实记录。\n\n【来源】用户提供《第9节-吹出方形泡泡11.27.pptx》（33页）。sourcePages 均为该版实际页码；素材提取与裁切见 src/licenses/revision-1127.json。原图并非本班实测，公开发布前需确认外部原图授权。\n\n【合并】原“像方盒，也会有弯弯的面”页的结论并入此页。方形是近似描述，不是完美刚性正方体。\n\n【儿童表达】用“周围的膜拉住小泡泡，让它像个小方盒”解释连接约束。不是每次都成，也不是完美硬正方体。样式沿用陀螺第9页的纯文字结论。",
+      "notes": "【总结页样式】按《陀螺稳稳转》第9页：浅橙底#f2a65a、墨蓝100px大字、左对齐；不放额外标题、印章边框或辅助小字。结论直接显示。\n\n【提问与等待】请先举出现场或参考片段中的一个观察。\n\n【操作与讲解】直接回顾，不把所有实验压成唯一成功路径；回看最初三种猜想，让孩子说自己改了什么。\n\n【学习证据／不要提前说】把“有时能形成”与“为什么能保持近似方盒”分开回答。\n\n【易错与准备】成膜方向、补气多少及观察时点都会影响结果；没有形成也是真实记录。\n\n【来源】用户提供《第9节-吹出方形泡泡11.27.pptx》（33页）。sourcePages 均为该版实际页码；素材提取与裁切见 src/licenses/revision-1127.json。原图并非本班实测，公开发布前需确认外部原图授权。\n\n【合并】本页接在曲面观察与连接解释之后。方形是近似描述，不是完美刚性正方体。\n\n【儿童表达】用“周围的膜拉住小泡泡，让它像个小方盒”解释连接约束。不是每次都成，也不是完美硬正方体。样式沿用陀螺第9页的纯文字结论。",
       "conclusions": [
         "周围的膜拉住小泡泡",
         "让它像个小方盒"
@@ -2765,8 +2816,17 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         24,
         25
       ],
-      "notes": "【猜想】初态只显示长方体与黄色斜棱柱。先听孩子预测，再揭示参考观察，最后引出截角框“这个呢？”。\n\n【点击拼搭】点击任意模型，在同一页进入该框的三组简要拼搭。初态呈现底部结构；＋每次补一组，−撤回一组；返回箭头回到当前框架选择层；讲师工具中的“重置本页”清空本页三个框的进度。各框进度独立，离页回来保留，刷新清空。杆件按原生长度与孔向连接，镜头与已有零件不跳动。\n\n【实物实验】拼搭完成后整框蘸液、慢慢提起。先区分中央膜与气室，需要时再用湿吸管轻吹。操作安全由教师口头提醒；未形成也要记录。\n\n【模型界限】截角框为24球、12短蓝杆、24弯绿杆的可闭合构造；不是等边阿基米德截角体。黄色斜框为12中黄杆，不可把正方体硬掰斜。模型通过原生孔向与闭合测试，但仍需课前实搭。\n\n【分层出场】初态只见长方体、黄色斜棱柱；点击仍进入各自拼搭。眼睛揭示两种框的参考观察（不是本班实测或必成答案）；揭示后▶才引出截角框和“这个呢？”。截角框不预先出现，不预先给结果。−按层撤回；进入拼搭再返回保留当前层。三种内部轮廓集中在下一页对比。",
+      "notes": "【初态】标题不变，只显示三个原生空框：大正方体、长方体、黄色斜棱柱。不显示图名、解释小字、答案或揭示按钮。\n\n【拼搭】点任一框进入同页的三组拼搭；＋增加、−撤回，返回箭头回到三框选择。各框进度独立，翻回保留、刷新清空；重置本页清除各框进度。固定视角与比例，不缩放杆件。大正方体为8球12中蓝杆（b1），长方体为8短蓝杆4中蓝杆，黄色斜棱柱为12中黄杆。\n\n【教学】先猜想，拼搭后实际蘸液观察，再翻到下一页对比内部轮廓示意。不在本页给成功结论，也不提前展示截角框；截角框和错位双框进入后面的拓展探索。\n\n【边界】原生孔向与闭合通过数值检验，但不等于已实搭。三框并非严格单变量实验，请记录气量与操作条件。",
       "frames": [
+        {
+          "kind": "cube-large",
+          "label": "大正方体",
+          "steps": [
+            "用中蓝棍搭底圈",
+            "接上四根中蓝棍",
+            "补上顶部方框"
+          ]
+        },
         {
           "kind": "long",
           "label": "长方体",
@@ -2774,15 +2834,6 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
             "先搭底部方框",
             "接上四根长竖棍",
             "补上顶部方框"
-          ]
-        },
-        {
-          "kind": "truncated",
-          "label": "截角正方体",
-          "steps": [
-            "先搭带四个三角角的下半圈",
-            "再搭相同的上半圈",
-            "用四根蓝棍连接上下两圈"
           ]
         },
         {
@@ -2796,14 +2847,11 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         }
       ],
       "initialFrames": [
+        "cube-large",
         "long",
         "slant"
       ],
-      "extension": "truncated",
-      "results": {
-        "long": "小泡泡被拉长了",
-        "slant": "里面仍有近似方形"
-      }
+      "hideLabels": true
     },
     {
       "id": "shape-compare",
@@ -2816,12 +2864,20 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
       ],
       "specimens": [
         {
+          "frame": "cube-large",
+          "label": "大正方体",
+          "evidenceType": "teaching-diagram",
+          "reference": "正方体气泡的圆方形教学示意；未取得11.27版第22页可核验结果，不冒充大框实测",
+          "outline": "M118 65 C147 43 213 43 242 65 C263 92 263 152 242 179 C213 201 147 201 118 179 C97 152 97 92 118 65 Z",
+          "caption": "圆中带方 · 示意"
+        },
+        {
           "frame": "long",
           "label": "长方体",
           "evidenceType": "reference-contour",
           "reference": "原稿第23页：rev1127-image36.png",
           "outline": "M155 23 Q191 20 218 30 Q235 108 212 214 Q175 218 133 204 Q125 115 155 23 Z",
-          "caption": "中央轮廓较细长"
+          "caption": "细长轮廓 · 参考示意"
         },
         {
           "frame": "slant",
@@ -2829,17 +2885,19 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "evidenceType": "reference-contour",
           "reference": "原稿第27页：rev1127-image40.jpeg",
           "outline": "M133 64 Q187 61 230 77 Q246 128 226 174 Q179 185 125 164 Q115 116 133 64 Z",
-          "caption": "中央也能见到近四边形轮廓"
+          "caption": "近四边形 · 参考示意"
         }
       ],
-      "notes": "【操作】先看长方体与黄色斜棱柱两种原生框，让孩子依据现场实验说；眼睛显示两张参考轮廓，再点可收起。只对比参考画面中可见的中央外形，不把每种框都判作必然成功。\n\n【重要证据边界】下方是依据11.27原稿照片整理的二维轮廓示意，不是求解得到的完整三维膜网，也不是本班实验结果。上方为可旋转的框架模型，下方轮廓独立展示：没有将未经标定的照片轮廓强行贴进模型中，不能据此测量空间角、体积或证明膜网拓扑。轮廓平滑和颜色是为看清边缘而简化；不呈现未经证实的形成动画。\n\n【逐项依据】长方体对应原稿23页image36；黄色斜框对应27页image40。照片的具体杆长、镜头与气量未标定；尤其不能保证本模型会得到完全一样的内部形状。请以本次实物观察为准。",
-      "tag": "参考轮廓示意"
+      "notes": "【直接对比】入页直接显示三个原生框与下方各自的中央轮廓示意，不再点击揭晓，不显示“大正方体／长方体／黄色斜棱柱”名称。先让孩子比对自己的实物结果，不把图示当必成答案。\n\n【重要证据边界】下方是二维轮廓示意，不是求解得到的完整三维膜网，也不是本班实验结果。大正方体为“圆中带方”的教学示意，未核实对应大框实测或原稿22页素材；长方体与黄色斜框分别依据11.27原稿23页image36和27页image40整理。保持三者的来源区别，不伪造照片出处。上方可旋转模型与下方轮廓独立呈现，不将未经标定的二维轮廓贴进三维框；不据此测量空间角、体积或证明膜网拓扑。以本次实验为准。",
+      "tag": "参考轮廓示意",
+      "hideLabels": true,
+      "directContours": true
     },
     {
       "id": "truncated-question",
       "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
       "kind": "specimen-compare",
-      "title": "这个呢？",
+      "title": "拓展探索：截角后会怎样？",
       "sourcePages": [
         24
       ],
@@ -2853,8 +2911,24 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "caption": "中央轮廓近方盒"
         }
       ],
-      "notes": "【操作】先只看截角正方体框与问号，让孩子提出猜想。点击眼睛显示参考轮廓，再点收起。翻回保留本页揭示状态，重置或刷新重新开始；与前一页两框对比独立。\n\n【重要证据边界】右侧是依据11.27原稿第24页image38整理的二维参考轮廓，不是求解得到的完整三维膜网，也不是本班实验结果。原稿采用不同材料，非本课Zometool框的实测结果。左侧为可旋转的原生框架，轮廓独立展示，不强行贴入模型，不据此测量空间角、体积或证明膜网拓扑。照片的杆长、镜头与气量未标定，不能保证本模型得到相同形状，以实物观察为准。",
+      "notes": "【操作】先只看截角正方体框与问号，让孩子提出猜想。点击眼睛显示参考轮廓，再点收起。翻回保留本页揭示状态，重置或刷新重新开始；与前一页三框对比独立。\n\n【重要证据边界】右侧是依据11.27原稿第24页image38整理的二维参考轮廓，不是求解得到的完整三维膜网，也不是本班实验结果。原稿采用不同材料，非本课Zometool框的实测结果。左侧为可旋转的原生框架，轮廓独立展示，不强行贴入模型，不据此测量空间角、体积或证明膜网拓扑。照片的杆长、镜头与气量未标定，不能保证本模型得到相同形状，以实物观察为准。\n\n【拓展】使用原有截角正方体，继续先问后看。下页再比较两个完整正方体错位组合，不把两种构造合并成同一个实验。",
       "tag": "参考轮廓示意"
+    },
+    {
+      "id": "offset-explore",
+      "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
+      "kind": "model-choices",
+      "title": "拓展探索：组合后会有什么泡泡？",
+      "sourcePages": [],
+      "hideLabels": true,
+      "scenes": [
+        {
+          "mode": "native-frame",
+          "frameKind": "offset-cubes",
+          "label": "错位摆放的两个正方体"
+        }
+      ],
+      "notes": "【构造】按用户2026-12-01截图重建两个完整的正方体：一左下、一右上错位摆放。共16白球、24短蓝杆；中间未连接处保留间隙，不合并节点、不添加连接杆，也不做成共面双正方体。无需放大镜、标记圈、气泡提示框或卡通角色。\n\n【操作】展示可拖动旋转的原生球棍结构；首次短旋转入场，离页和手动拖动正确停止；回正恢复初始视角。两个框各自闭合，摆放间距是图示重建而非照片标定，不声称两框组成一个刚性整体。\n\n【探索】组合以后，里面的膜与泡泡会怎样？先观察实物，不虚构内部膜网或成功结果。可由成人固定两框的相对位置，操作与记录由教师引导。未完成实物试搭和泡泡实验。"
     },
     {
       "id": "homework",
@@ -2864,14 +2938,9 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
       "sourcePages": [
         33
       ],
-      "notes": "【课后任务】任选一种或分两次完成：①两个正方体共用一个面、并排连接；②正二十面体。蘸液提起，先观察膜的连接；需要时由成人用湿吸管轻吹，再区分膜与封闭气泡。拍照或画下自己的观察，不要求成功，也不预设气泡数量或形状。\n\n【模型与备料】双正方体为12球、20短蓝杆，共享面的杆不重复放；正二十面体为12球、30短蓝杆、20个等边三角形面。不是原稿的正十二面体，按用户本轮要求替换。这里只显示空框，不提前显示泡膜结果。\n\n【核对】原生网格、孔向、杆长、连通性已做数值测试；不等于已实物试搭或泡泡实验。二十面体参考Zometool官方蓝杆模型与鲁尔大学模型资料。课前确认容器、材料数量和成人协助。",
+      "notes": "【课后任务】观察正二十面体里的膜与泡泡。蘸液提起，先看膜的连接；需要时由成人用湿吸管轻吹，区分膜与封闭气泡。拍照或画下自己的观察，不要求成功，不预设数量和形状。双正方体组合已移到前面的拓展探索，且改为用户图中的错位未连接结构，不在作业中重复。\n\n【模型】12球、30短蓝杆，20个等边三角形面；不是正十二面体。沿用原生模型，孔向、杆长、闭合通过数值检验，不等于已实物试搭。课前核对容器、材料与成人协助。\n\n【来源】沿用Zometool官方蓝杆正二十面体和鲁尔大学几何模型资料。",
       "optional": false,
       "scenes": [
-        {
-          "mode": "native-frame",
-          "frameKind": "double-cube",
-          "label": "两个正方体组合"
-        },
         {
           "mode": "native-frame",
           "frameKind": "icosahedron",
@@ -2905,18 +2974,78 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
   ],
   "presentation": "model-only-with-supplied-cover"
 };
+</script><script>/* Native-part appearance from 六瓣的奇迹 / a/zome3d.js (verified 2026-12-01).
+ * Geometry positions, cameras and membrane materials remain lesson-specific.
+ * Disable tone mapping on blue/white parts ONLY: keep the renderer's existing
+ * pipeline for translucent films, guides, highlights and other rod colors.
+ */
+(function(root){
+ 'use strict';
+ const native={
+  '#159ee3':{color:'#1d6f9e',roughness:.32,metalness:.05},
+  '#edf1f3':{color:'#d9dce1',roughness:.42,metalness:.02}
+ };
+ function material(T,color,fallback={roughness:.38,metalness:.03}){
+  const spec=native[color.toLowerCase()];
+  return new T.MeshStandardMaterial({
+   ...(spec||fallback),color:new T.Color(spec?.color||color).convertSRGBToLinear(),
+   ...(spec?{toneMapped:false,side:T.DoubleSide}:{})
+  });
+ }
+ function geometry(T,source){
+  const result=source.index?source.toNonIndexed():source.clone();
+  result.computeVertexNormals();return result;
+ }
+ const pixelRatio=(dpr=1,scale=1)=>Math.min(3,(dpr||1)*Math.max(1,scale||1));
+ function resize(view){
+  const scale=view.el.getBoundingClientRect().width/(view.el.clientWidth||1);
+  const ratio=pixelRatio(window.devicePixelRatio,scale);
+  if(view.renderer.getPixelRatio()!==ratio)view.renderer.setPixelRatio(ratio);
+ }
+ function light(T,view){
+  view.scene.add(new T.HemisphereLight(0xffffff,0x9aa3b0,.55));
+  view.nativeKey=new T.DirectionalLight(0xffffff,.85);view.nativeKey.name='snow-key';view.scene.add(view.nativeKey);
+  const fill=new T.DirectionalLight(0xffffff,.3);fill.position.set(4,-2,6);view.scene.add(fill);
+ }
+ const api={material,geometry,pixelRatio,resize,light};
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.BubbleAppearance=api;
+})(typeof window==='undefined'?null:window);
+</script><script>/* Seam-matched rounded chamber, for teaching only: not a Plateau/pressure solver.
+ * The existing film-to-chamber timing and fixed outer frame are unchanged.
+ * All face edges, connector boundaries and guides use this same mapping.
+ */
+(function(root,factory){
+ const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.BubbleFilmShape=api;
+})(typeof window!=='undefined'?window:null,function(){
+ 'use strict';
+ const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
+ function round(d,p){
+  if(d.gas<=0)return p.slice();
+  const half=d.inner[0].map(Math.abs);
+  const norm=Math.pow(p.reduce((s,v,k)=>s+Math.pow(Math.abs(v)/half[k],4),0),.25);
+  if(!norm)return p.slice();
+  return p.map(v=>v+(v/norm-v)*d.gas);
+ }
+ function patch(d,type,i,u,v){
+  const q=d[type][i];
+  if(type==='connectors')return mix(mix(q[0],q[1],u),round(d,mix(q[3],q[2],u)),v);
+  return round(d,mix(mix(q[0],q[1],u),mix(q[3],q[2],u),v));
+ }
+ return {round,patch};
+});
 </script><script>(function(){
-'use strict';const T=window.THREE,C=BubbleCore,geoCache={},matCache={};
-function geo(name){if(!geoCache[name]){const d=HD_SHAPES[name],g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.positions,3));g.setIndex(d.indices);g.computeVertexNormals();geoCache[name]=g}return geoCache[name]}
-function mat(color){return matCache[color]??=new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),metalness:.03,roughness:.4})}
+'use strict';const T=window.THREE,C=BubbleCore,A=BubbleAppearance,geoCache={},matCache={};
+function geo(name){if(!geoCache[name]){const d=HD_SHAPES[name],g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.positions,3));g.setIndex(d.indices);geoCache[name]=A.geometry(T,g);g.dispose()}return geoCache[name]}
+function mat(color){return matCache[color]??=A.material(T,color,{metalness:.03,roughness:.4})}
 const film=new T.ShaderMaterial({transparent:true,side:T.DoubleSide,depthWrite:false,uniforms:{opacity:{value:.72}},vertexShader:'varying vec3 n; varying vec3 v; void main(){ vec4 p=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-p.xyz); gl_Position=projectionMatrix*p; }',fragmentShader:'varying vec3 n; varying vec3 v; uniform float opacity; void main(){float f=1.-abs(dot(normalize(n),normalize(v))); vec3 a=vec3(.24,.74,.95); vec3 b=vec3(.94,.57,.67); vec3 c=mix(a,b,.5+.5*sin(f*14.+n.y*3.)); gl_FragColor=vec4(c,opacity*(.12+.8*pow(f,2.)));}'});
 class BubbleViewer{
  constructor(el){this.el=el;this.fallback=false;this.parts=0;this.transient=[];try{this.init()}catch(e){this.fallback=true;console.warn('3D unavailable:',e.message);el.innerHTML='<div class="fallback">此设备无法显示3D<br>请使用支持WebGL的浏览器</div>'}}
  init(){
-  this.renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});this.renderer.setPixelRatio(Math.min(1.6,devicePixelRatio||1));this.renderer.outputEncoding=T.sRGBEncoding;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.12;this.el.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','拖动旋转，滚轮缩放模型');
+  this.renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});A.resize(this);this.renderer.outputEncoding=T.sRGBEncoding;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.12;this.el.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','拖动旋转，滚轮缩放模型');
   this.scene=new T.Scene();this.camera=new T.OrthographicCamera(-8,8,6,-6,.1,200);this.root=new T.Group();this.scene.add(this.root);
-  this.scene.add(new T.HemisphereLight(0xffffff,0x566d8a,.9));
-  for(const [power,x,y,z]of [[.8,10,20,30],[.4,-20,10,-8]]){const l=new T.DirectionalLight(0xffffff,power);l.position.set(x,y,z);this.scene.add(l)}
+  A.light(T,this);
   this.controls=new T.OrbitControls(this.camera,this.renderer.domElement);this.controls.enablePan=false;this.controls.enableDamping=false;this.controls.minZoom=.7;this.controls.maxZoom=1.7;this.controls.addEventListener('change',()=>this.draw());this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(this.el);this.home();
  }
  home(){if(this.fallback)return;this.camera.position.set(13,9,19);this.camera.zoom=1;this.controls.target.set(0,.6,0);if(['circle','square','film'].includes(this.mode)){this.camera.position.set(0,0,24);this.controls.target.set(0,0,0)}if(this.mode==='bubble'){this.camera.position.set(0,1,24);this.controls.target.set(0,0,0)}if(this.mode==='blowing'){this.camera.position.set(-22,5,10);this.controls.target.set(0,0,2.1)}if(this.mode==='cube-film'){this.camera.position.set(9,6.5,26);this.controls.target.set(0,0,0)}this.camera.updateProjectionMatrix();this.controls.update();this.draw()}
@@ -2969,7 +3098,7 @@ class BubbleViewer{
    const mesh=new T.Mesh(g,type==='connectors'?this.cubeNetworkMat:i===1?this.cubeFrontMat:this.cubeChamberMat);mesh.frustumCulled=false;mesh.renderOrder=type==='connectors'?1:2;this.root.add(mesh);this.cubePatches.push({type,i,n,g,mesh});
   }
   const line=(count,material)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(count*6),3));this.transient.push(g);const l=new T.LineSegments(g,material);l.frustumCulled=false;l.renderOrder=3;this.root.add(l);return l};
-  this.cubeLinks=line(8,this.cubeLineMat);this.cubeInnerEdges=line(12,this.cubeInnerLineMat);
+  this.cubeLinks=line(8,this.cubeLineMat);this.cubeInnerEdges=line(12*12,this.cubeInnerLineMat);
   this.updateCubeFilm(t);
  }
  updateCubeFilm(t){
@@ -2983,16 +3112,12 @@ class BubbleViewer{
    // At zero gas, only ONE central sheet is visible: no duplicate "closed bubble".
    mesh.visible=d.alpha>0&&(type==='connectors'||i===0||d.gas>0);
    for(let y=0;y<=n;y++)for(let x=0;x<=n;x++){
-    const u=x/n,v=y/n,p=q[0].map((_,k)=>(1-v)*((1-u)*q[0][k]+u*q[1][k])+v*((1-u)*q[3][k]+u*q[2][k]));
-    if(type==='faces'){
-     const axis=[2,2,1,1,0,0][i],sign=i%2===0?-1:1;
-     p[axis]+=sign*.14*d.gas*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
-    }
+    const p=BubbleFilmShape.patch(d,type,i,x/n,y/n);
     attr.setXYZ(y*(n+1)+x,...p);
    }attr.needsUpdate=true;g.computeVertexNormals();
   }
-  const links=this.cubeLinks.geometry.attributes.position;f.points.forEach((p,i)=>{links.setXYZ(i*2,...p);links.setXYZ(i*2+1,...d.inner[i])});links.needsUpdate=true;
-  const edges=this.cubeInnerEdges.geometry.attributes.position;f.edges.forEach((e,i)=>{edges.setXYZ(i*2,...d.inner[e.a]);edges.setXYZ(i*2+1,...d.inner[e.b])});edges.needsUpdate=true;
+  const links=this.cubeLinks.geometry.attributes.position;f.points.forEach((p,i)=>{links.setXYZ(i*2,...p);links.setXYZ(i*2+1,...BubbleFilmShape.round(d,d.inner[i]))});links.needsUpdate=true;
+  const edges=this.cubeInnerEdges.geometry.attributes.position;f.edges.forEach((e,i)=>{for(let j=0;j<12;j++)for(let end=0;end<2;end++){const u=(j+end)/12,p=d.inner[e.a].map((v,k)=>v+(d.inner[e.b][k]-v)*u);edges.setXYZ((i*12+j)*2+end,...BubbleFilmShape.round(d,p))}});edges.needsUpdate=true;
   this.cubeLineMat.opacity=d.alpha*(.28+.5*d.highlight);this.cubeLineMat.color.set(d.highlight>.2?0xf4b16d:0x9edce9);
   this.cubeInnerLineMat.opacity=d.alpha*.65;
   this.renderer.domElement.setAttribute('aria-label',`Zometool正方体：${t===0?'空框，没有泡泡膜':t<=1?'泡泡膜出现':t<=2?'膜向内调整，中央仍是一片膜':t<=3?'中央由膜到泡的形态变化示意，操作省略':'中央气泡与周围膜相连'}。拖动旋转，滚轮缩放。`);
@@ -3021,8 +3146,8 @@ class BubbleViewer{
   }
   this.draw();
  }
- resize(){if(this.fallback)return;const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;const half=this.mode==='bubble'?4.5:this.mode==='blowing'?4.5:this.mode==='cube-film'?5.1:['circle','square','film'].includes(this.mode)?4.9:6.6,aspect=w/h;this.camera.left=-half*aspect;this.camera.right=half*aspect;this.camera.top=half;this.camera.bottom=-half;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);this.draw()}
- draw(){if(!this.fallback&&this.renderer)this.renderer.render(this.scene,this.camera)}
+ resize(){if(this.fallback)return;const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;A.resize(this);const half=this.mode==='curved-bubble'?1.85:this.mode==='bubble'?4.5:this.mode==='blowing'?4.5:this.mode==='cube-film'?5.1:['circle','square','film'].includes(this.mode)?4.9:6.6,aspect=w/h;this.camera.left=-half*aspect;this.camera.right=half*aspect;this.camera.top=half;this.camera.bottom=-half;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);this.draw()}
+ draw(){if(!this.fallback&&this.renderer){if(this.nativeKey)this.nativeKey.position.copy(this.camera.position).add(new T.Vector3(-25,35,0));this.renderer.render(this.scene,this.camera)}}
  stop(){if(this.raf)cancelAnimationFrame(this.raf);this.raf=0}
 }
 window.BubbleViewer=BubbleViewer;
@@ -3034,10 +3159,20 @@ const cache={};
 function geometry(shape){
  if(!cache[shape]){
   const s=HD_SHAPES[shape],g=new T.BufferGeometry();
-  g.setAttribute('position',new T.Float32BufferAttribute(s.positions,3));g.setIndex(s.indices);g.computeVertexNormals();cache[shape]=g;
+  g.setAttribute('position',new T.Float32BufferAttribute(s.positions,3));g.setIndex(s.indices);cache[shape]=BubbleAppearance.geometry(T,g);g.dispose();
  }return cache[shape];
 }
-function nativeMaterial(color){return new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness:.38,metalness:.03})}
+function nativeMaterial(color){return BubbleAppearance.material(T,color)}
+function guide(view,points,radius=.045,color=0xffce8d){
+ const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+ const g=new T.TubeGeometry(curve,Math.max(12,points.length*2),radius,6,false);
+ const m=new T.MeshBasicMaterial({color,transparent:true,opacity:.95,depthTest:false});
+ view.transient.push(g,m);const mesh=new T.Mesh(g,m);mesh.name='teaching-highlight';mesh.renderOrder=10;view.root.add(mesh);
+}
+function chamberGuides(view){
+ const d=BubbleCore.cubeFilm(4);
+ for(const i of [1,3,5])guide(view,Array.from({length:25},(_,k)=>BubbleFilmShape.patch(d,'faces',i,k/24,.5)),.025);
+}
 P.set=function(mode,options={}){
  if(this.fallback)return;
  if(mode==='bubble-study'){
@@ -3084,6 +3219,21 @@ P.set=function(mode,options={}){
   this.renderer.domElement.setAttribute('aria-label','中央气泡的局部放大：虚线贴着曲面，帮助观察弯曲，不是杆或新的膜。曲率仅为示意。');
   this.draw();return;
  }
+ if(mode==='curved-bubble'){
+  const keepCamera=this.mode===mode?this.capture():null;
+  originalSet.call(this,'cube-film',{t:4});this.mode='curved-bubble';
+  // This page isolates the same chamber for close observation, not another
+  // geometry or a second formation sequence.
+  this.root.children[0].visible=false;
+  this.cubePatches.filter(p=>p.type==='connectors').forEach(p=>p.mesh.visible=false);
+  this.cubeLinks.visible=false;
+  this.cubeChamberMat.uniforms.highlight.value=.15;
+  this.cubeFrontMat.uniforms.highlight.value=.15;
+  if(options.stage>0)chamberGuides(this);
+  this.home();this.resize();if(keepCamera)this.restore(keepCamera);
+  this.renderer.domElement.setAttribute('aria-label','中央泡泡曲面放大示意：近似方盒，膜面弯曲。橙线贴着曲面，不是棍。可拖动旋转。');
+  this.draw();return;
+ }
  if(mode==='support-chain'){
   originalSet.call(this,'cube-film',{t:4});
   this.cubeNetworkMat.uniforms.highlight.value=options.stage===2?.95:0;
@@ -3092,14 +3242,15 @@ P.set=function(mode,options={}){
   this.cubeLineMat.color.set(options.stage===2?0xffbc7a:0x9edce9);
   this.cubeLineMat.opacity=options.stage===2?.95:.25;
   if(options.stage===1){
-   const f=BubbleCore.frame(),points=f.edges.flatMap(e=>[...f.points[e.a],...f.points[e.b]]);
-   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points,3));
-   const m=new T.LineBasicMaterial({color:0xffde9c,depthTest:false,transparent:true,opacity:.85});
-   this.transient.push(g,m);const lines=new T.LineSegments(g,m);lines.renderOrder=10;this.root.add(lines);
+   const f=BubbleCore.frame();f.edges.forEach(e=>guide(this,[f.points[e.a],f.points[e.b]],.06));
   }
   if(options.stage===2){
-   const data=BubbleCore.cubeFilm(4),outer=BubbleCore.frame().points,g=new T.SphereGeometry(.085,10,8),m=new T.MeshBasicMaterial({color:0xffe6b0,depthTest:false});this.transient.push(g,m);
-   outer.forEach((p,i)=>{for(const t of [.25,.5,.75]){const dot=new T.Mesh(g,m);dot.position.fromArray(p.map((v,k)=>v+(data.inner[i][k]-v)*t));dot.renderOrder=10;this.root.add(dot)}});
+   const data=BubbleCore.cubeFilm(4),outer=BubbleCore.frame().points,g=new T.SphereGeometry(.13,10,8),m=new T.MeshBasicMaterial({color:0xffe6b0,depthTest:false});this.transient.push(g,m);
+   outer.forEach((p,i)=>{const end=BubbleFilmShape.round(data,data.inner[i]);for(const t of [.25,.5,.75]){const dot=new T.Mesh(g,m);dot.name='connection-marker';dot.position.fromArray(p.map((v,k)=>v+(end[k]-v)*t));dot.renderOrder=10;this.root.add(dot)}});
+  }
+  if(options.stage===3){
+   const d=BubbleCore.cubeFilm(4);BubbleCore.frame().edges.forEach(e=>guide(this,Array.from({length:13},(_,j)=>BubbleFilmShape.round(d,d.inner[e.a].map((v,k)=>v+(d.inner[e.b][k]-v)*j/12))),.04));
+   chamberGuides(this);
   }
   this.renderer.domElement.setAttribute('aria-label','正方体与膜网连接关系示意。高亮不是膜的真实颜色或受力大小。');
   this.draw();return;
@@ -3122,7 +3273,7 @@ P.set=function(mode,options={}){
  }
  this.parts=visible.balls.length+visible.edges.length;
  const ext=[0,1,2].map(k=>Math.max(...f.points.map(p=>p[k]))-Math.min(...f.points.map(p=>p[k])));
- this.frameHeight=ext[1];this.frameHalf=Math.max(5.2,...ext.map(x=>x*.75));
+ this.frameHeight=ext[1];this.frameHalf=Math.max(5.2,...ext.map(x=>x*.75))*(options.fitPadding||1);
  if(mode==='frame-lab')this.makeLabTray(ext);
  this.home();this.resize();
  if(mode==='frame-lab')this.updateLab(this.labT);
@@ -3170,6 +3321,9 @@ P.updateLab=function(t){
 P.home=function(){
  originalHome.call(this);
  if(this.fallback)return;
+ if(this.mode==='curved-bubble'){
+  this.camera.position.set(9,6.5,26);this.controls.target.set(0,0,0);this.controls.update();this.draw();
+ }
  if(this.mode==='cube-closeup'){
   this.camera.position.set(9,6.5,26);this.camera.zoom=2.6;this.controls.target.set(0,0,0);this.camera.updateProjectionMatrix();this.controls.update();this.draw();
  }
@@ -3181,6 +3335,7 @@ P.home=function(){
 P.resize=function(){
  if(!['native-frame','frame-lab'].includes(this.mode)||!this.frameHalf){originalResize.call(this);return}
  const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;
+ BubbleAppearance.resize(this);
  const aspect=w/h,half=this.frameHalf*(aspect<1?1.12/aspect:1);this.camera.left=-half*aspect;this.camera.right=half*aspect;this.camera.top=half;this.camera.bottom=-half;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);this.draw();
 };
 })();
@@ -3281,7 +3436,7 @@ function state(){return states[current().id]??=C.initial()}
 function last(p=current()){return p.kind==='recap'?p.questions.length:(p.steps?.length||1)-1}
 function stopSound(){CourseSound.stop()}
 function beep(undo=false){CourseSound.play(undo?'undo':'select')}
-const enteredPages=new Set(),entrancePages=new Set(['cube-guess','shape-compare','homework','homework-green']);
+const enteredPages=new Set(),entrancePages=new Set(['cube-guess','shape-compare','offset-explore','homework','homework-green']);
 function enterCurrent(){const id=current().id;if(!entrancePages.has(id)||enteredPages.has(id))return;enteredPages.add(id);pool.slice(0,active).forEach(x=>x.view.enter())}
 // Treat a model comparison as one entrance: touching either model settles both
 // cameras before OrbitControls handles the user's gesture.
@@ -3337,10 +3492,12 @@ function playCube(){
 }
 function syncSphere(){
  if(current().kind!=='sphere')return;
- const s=state(),t=s.sphereT??0;syncProcess('sphere',t,1,sphereAnimation);const play=page.querySelector('.sphere-play'),prev=page.querySelector('.sphere-prev');if(play)play.hidden=s.step===2&&t>=1;if(prev)prev.hidden=s.step===0;syncDots(s.step);
+ const s=state(),t=s.step===0?(s.tensionT??0):(s.sphereT??0);syncProcess('sphere',t,1,sphereAnimation);const play=page.querySelector('.sphere-play'),prev=page.querySelector('.sphere-prev');if(play)play.hidden=s.step===2&&t>=1;if(prev)prev.hidden=s.step===0&&t===0;syncDots(s.step);
 }
 function drawSphere(t){
- const s=state();s.sphereT=Math.max(0,Math.min(1,t));
+ const s=state();t=Math.max(0,Math.min(1,t));
+ if(s.step===0){s.tensionT=t;const x=315-125*(t*t*(3-2*t));const rod=page.querySelector('.tension-rod'),film=page.querySelector('.tension-film');if(rod){rod.setAttribute('d',`M${x} 43V254`);film.setAttribute('width',x-64)}syncSphere();return}
+ s.sphereT=t;
  const [x,y,z]=C.bubbleScale(s.sphereT),ellipse=page.querySelector('.shape-bubble');
  if(ellipse){
   ellipse.setAttribute('rx',86*x);ellipse.setAttribute('ry',86*y);ellipse.dataset.depth=86*z;
@@ -3353,13 +3510,13 @@ function drawSphere(t){
 }
 function stopSphere(){if(sphereAnimation)cancelAnimationFrame(sphereAnimation.raf);sphereAnimation=null;syncSphere()}
 function animateSphere(){
- stopSphere();const from=state().sphereT??0;if(from>=1)return;
+ stopSphere();const from=(state().step===0?state().tensionT:state().sphereT)??0;if(from>=1)return;
  if(reducedMotion.matches){drawSphere(1);return}
  const run={start:performance.now(),from,raf:0};sphereAnimation=run;syncSphere();
  function tick(now){if(sphereAnimation!==run)return;const f=Math.min(1,(now-run.start)/(2400*(1-from)||1));drawSphere(from+(1-from)*f);if(f<1)run.raf=requestAnimationFrame(tick);else stopSphere()}
  run.raf=requestAnimationFrame(tick);
 }
-function playSphere(){if(sphereAnimation){stopSphere();return}const s=state();if(s.step<2){s.step++;s.sphereT=0;render();if(s.step===2)animateSphere()}else animateSphere()}
+function playSphere(){if(sphereAnimation){stopSphere();return}const s=state();if(s.step===0&&(s.tensionT??0)<1){animateSphere();return}if(s.step<2){s.step++;s.sphereT=0;render();if(s.step===2)animateSphere()}else animateSphere()}
 function sphereCards(){
  const s=state();s.sphereT??=0;const box=node('div','sphere-simple'),visual=node('div','sphere-visual');
  visual.innerHTML=`<svg viewBox="0 0 420 310" role="img" aria-label="包住空气的泡泡，在体积不变的示意中逐渐变圆">
@@ -3368,7 +3525,7 @@ function sphereCards(){
  <ellipse class="shape-meridian" cx="210" cy="145" rx="46.2" ry="66.95" fill="none" stroke="#c9e8ee" stroke-width="1" stroke-dasharray="4 5" opacity=".35"/>
  <path class="shape-highlight" d="M-60-42Q-43-70-16-75" fill="none" stroke="#fff6e4" stroke-width="5" stroke-linecap="round" opacity=".75"/>
  <g class="contained-air">${[[-38,-25],[5,-40],[39,-20],[-52,12],[-12,8],[35,25],[-26,43],[14,48]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#ffd09a" opacity=".85"/>`).join('')}</g></svg>`;
- if(s.step===0)visual.innerHTML=`<svg viewBox="0 0 420 310" role="img" aria-label="膜拉动可动杆，膜的面积减小的示意"><defs><linearGradient id="tension-film"><stop stop-color="#78c9e5" stop-opacity=".55"/><stop offset="1" stop-color="#e6b8df" stop-opacity=".35"/></linearGradient></defs><path d="M340 52H64V245H340" fill="none" stroke="#9ec6da" stroke-width="8" stroke-linecap="round"/><rect x="64" y="56" width="162" height="185" fill="url(#tension-film)"/><path d="M226 43V254" stroke="#fff5df" stroke-width="10" stroke-linecap="round"/><path d="M315 43V254" stroke="#fff5df" stroke-width="3" stroke-dasharray="7 8" opacity=".4"/><path d="M196 115H112l16-12m-16 12 16 12M196 186H112l16-12m-16 12 16 12" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round"/></svg>`;
+ if(s.step===0)visual.innerHTML=`<svg viewBox="0 0 420 310" role="img" aria-label="膜拉动可动杆，膜的面积减小的示意"><defs><linearGradient id="tension-film"><stop stop-color="#78c9e5" stop-opacity=".55"/><stop offset="1" stop-color="#e6b8df" stop-opacity=".35"/></linearGradient></defs><path d="M340 52H64V245H340" fill="none" stroke="#9ec6da" stroke-width="8" stroke-linecap="round"/><rect class="tension-film" x="64" y="56" width="251" height="185" fill="url(#tension-film)"/><path class="tension-rod" d="M315 43V254" stroke="#fff5df" stroke-width="10" stroke-linecap="round"/><path d="M315 43V254" stroke="#fff5df" stroke-width="3" stroke-dasharray="7 8" opacity=".4"/><path d="M196 115H112l16-12m-16 12 16 12M196 186H112l16-12m-16 12 16 12" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round"/></svg>`;
  const side=node('div','sphere-copy');side.append(progressDots(3,s.step),node('p','sphere-message',current().steps[s.step]));box.append(visual,side);return box;
 }
 function syncBlowing(){
@@ -3449,8 +3606,8 @@ function render(){
   const box=node('div','chapter-body');box.innerHTML='<div class="chapter-copy"><div class="chapter-num">'+p.number+'</div><h1>'+(p.titleLines||[p.title]).map(t=>'<span>'+esc(t)+'</span>').join('')+'</h1></div>';
   if(p.frame){const scene=model(p.frame==='square'?'square':'native-frame',{frameKind:p.frame});scene.classList.add('chapter-model');box.append(scene)}else{const img=node('img','chapter-art');img.src=asset(p.image);img.alt='带着问题开始探究';box.append(img)}page.append(box);
  }else{
-  page.append(node('h1','',p.kind==='frame-hub'&&s.frameChoice?'拼搭：'+p.frames.find(f=>f.kind===s.frameChoice).label:p.kind==='frame-hub'&&s.hubPhase===2?'这个呢？':p.title));
-  const hasCaption=!!(p.steps||p.hint||p.prompt)&&!['sphere','inflate','video','trace','reflection','contrast','cube-process','frame-lab','support-chain','model-steps','square-build'].includes(p.kind);
+  page.append(node('h1','',p.kind==='frame-hub'&&s.frameChoice?'拼搭：'+p.frames.find(f=>f.kind===s.frameChoice).label:p.title));
+  const hasCaption=!!(p.steps||p.hint||p.prompt)&&!['sphere','inflate','video','trace','reflection','contrast','cube-process','frame-lab','support-chain','curved-bubble','model-steps','square-build'].includes(p.kind);
   const body=node('div','body'+(hasCaption?' has-caption':''));page.append(body);
   if(p.kind==='orange-summary'){
    const title=page.querySelector('h1');title.replaceChildren();
@@ -3463,10 +3620,10 @@ function render(){
     const side=node('div','step-side');side.append(node('div','step-index',String(stage+1).padStart(2,'0')+' / 03'),node('p','step-text',f.steps[stage]));body.append(side);
    }else{
     const cards=node('div','frame-cards');
-    const visibleFrames=p.frames.filter(f=>s.hubPhase===2?f.kind===p.extension:p.initialFrames.includes(f.kind));if(s.hubPhase===2)cards.classList.add('extension-card');
+    const visibleFrames=p.frames.filter(f=>p.initialFrames.includes(f.kind));
     visibleFrames.forEach(f=>{
      const card=node('button','frame-card');card.dataset.frame=f.kind;card.setAttribute('aria-label','拼搭'+f.label);
-     const view=model('native-frame',{frameKind:f.kind});card.append(view,node('h2','',f.label));if(s.hubPhase===1)card.append(node('p','hub-result',p.results[f.kind]));
+     const view=model('native-frame',{frameKind:f.kind});card.append(view);if(!p.hideLabels)card.append(node('h2','',f.label));
      card.onclick=()=>{s.frameChoice=f.kind;s.builds[f.kind]??=0;render();beep()};cards.append(card);
     });body.append(cards);
    }
@@ -3474,10 +3631,10 @@ function render(){
    if(p.specimens.length===1)page.classList.add('single-specimen');
    const cards=node('div','specimen-cards');
    p.specimens.forEach((f,i)=>{
-    const card=node('section','specimen-card');card.append(node('h2','',f.label),model('native-frame',{frameKind:f.frame}));
+    const card=node('section','specimen-card');if(!p.hideLabels)card.append(node('h2','',f.label));card.append(model('native-frame',{frameKind:f.frame,fitPadding:p.specimens.length>1?1.18:1}));
     const shape=node('div','specimen-shape');
-    if(s.showContours){
-     shape.innerHTML='<svg class="reference-outline" viewBox="0 0 360 240" role="img" aria-label="'+esc(f.caption)+'，参考照片的二维轮廓示意"><defs><linearGradient id="contour-'+i+'" x2="1" y2="1"><stop stop-color="#8de6ec" stop-opacity=".3"/><stop offset=".5" stop-color="#c8aae4" stop-opacity=".12"/><stop offset="1" stop-color="#ffd1a2" stop-opacity=".3"/></linearGradient></defs><path d="'+esc(f.outline)+'" fill="url(#contour-'+i+')" stroke="#bcebf0" stroke-width="3.5"/></svg>';
+    if(p.directContours||s.showContours){
+     shape.innerHTML='<svg class="reference-outline" viewBox="0 0 360 240" role="img" aria-label="'+esc(f.caption)+'，二维轮廓示意"><defs><linearGradient id="contour-'+i+'" x2="1" y2="1"><stop stop-color="#8de6ec" stop-opacity=".3"/><stop offset=".5" stop-color="#c8aae4" stop-opacity=".12"/><stop offset="1" stop-color="#ffd1a2" stop-opacity=".3"/></linearGradient></defs><path d="'+esc(f.outline)+'" fill="url(#contour-'+i+')" stroke="#bcebf0" stroke-width="3.5"/></svg>';
      shape.append(node('p','contour-caption',f.caption));
     }else shape.append(node('span','contour-wait','？'));
     card.append(shape);cards.append(card);
@@ -3504,11 +3661,11 @@ function render(){
    page.classList.add(p.options.length===3?'vote-three':'vote-two');
    const box=node('div','prediction-options voting');
    p.options.forEach((text,i)=>{const b=node('button','vote-card '+['yes','no','third'][i]+(s.choices.includes(i)?' selected':''));b.setAttribute('aria-pressed',s.choices.includes(i));b.setAttribute('aria-label',String.fromCharCode(65+i)+'：'+text);b.append(node('span','opt',String.fromCharCode(65+i)),node('b','',p.voteLabels[i]));b.onclick=()=>{C.toggleChoice(s,i);render();beep();$('#status').textContent='已记录猜想，不判正误'};box.append(b)});body.append(box);
-  }else if(p.kind==='support-chain'){
-   body.append(model('support-chain',{stage:s.step}));
+  }else if(p.kind==='support-chain'||p.kind==='curved-bubble'){
+   body.append(model(p.kind,{stage:s.step}));
    const notes=node('div','support-notes');
    notes.append(progressDots(p.steps.length,s.step));
-   p.annotations.slice(0,s.step).forEach(text=>notes.append(node('p','support-annotation',text)));
+   p.annotations.slice(0,s.step).forEach(text=>notes.append(node('p',p.kind==='curved-bubble'?'curved-annotation':'support-annotation',text)));
    body.append(notes);
   }else if(p.kind==='frame-lab'){
    s.labT??=0;body.append(model('frame-lab',{frameKind:p.frame,t:s.labT}));
@@ -3571,11 +3728,9 @@ function render(){
   if(stage>0)controls.append(button('撤回一组','−',()=>advance(-1),false));
   if(stage<2)controls.append(button('增加一组','＋',()=>advance(1),false));
  }else if(p.kind==='frame-hub'){
-  if(s.hubPhase>0)controls.append(button('返回上个问题','−',()=>{s.hubPhase--;render()}));
-  if(!s.hubPhase)controls.append(button('揭示两种框的观察',eye,()=>{s.hubPhase=1;render()}));
-  if(s.hubPhase===1)controls.append(button('看看截角框','▶',()=>{s.hubPhase=2;render()},'reveal'));
+  // Three clickable frames only; observations are on the following page.
  }else if(p.kind==='specimen-compare'){
-  controls.append(button(s.showContours?'收起参考轮廓':'显示参考轮廓',eye,()=>{s.showContours=!s.showContours;render()}));
+  if(!p.directContours)controls.append(button(s.showContours?'收起参考轮廓':'显示参考轮廓',eye,()=>{s.showContours=!s.showContours;render()}));
  }else if(p.kind==='survey'){
   const undo=button('撤回一条想法','−',()=>page.querySelector('.survey-area').undo());undo.classList.add('wall-undo');undo.hidden=!s.wallHistory.length;controls.append(undo);
  }else if(['sphere','cube-process','contrast','frame-lab'].includes(p.kind)){
@@ -3584,18 +3739,18 @@ function render(){
   prev.classList.add(prefix+'-prev');play.classList.add(prefix+'-play');controls.append(prev,play);if(p.kind==='contrast'){const reveal=button('揭示结论',eye,revealStamp);reveal.classList.add('stamp-reveal');reveal.hidden=(s.blowT??0)<3;controls.append(reveal)}
  }else{
   if(s.step>0)controls.append(button('撤回一步','−',()=>advance(-1),false));
-  if(last()>s.step)controls.append(button(['build','square-build'].includes(p.kind)?'增加一组':p.kind==='support-chain'?'下一步图示':'推进观察',['build','square-build'].includes(p.kind)?'＋':p.kind==='support-chain'?'▶':eye,()=>advance(1),false));
+  if(last()>s.step)controls.append(button(['build','square-build'].includes(p.kind)?'增加一组':['support-chain','curved-bubble'].includes(p.kind)?'下一步图示':'推进观察',['build','square-build'].includes(p.kind)?'＋':['support-chain','curved-bubble'].includes(p.kind)?'▶':eye,()=>advance(1),false));
  }
  if(active&&p.kind!=='gallery'&&(p.kind!=='frame-hub'||s.frameChoice))controls.append(button('恢复模型视角','⌂',()=>pool.slice(0,active).forEach(x=>x.view.home())));
  if(controls.children.length)page.append(controls);
  syncBlowing();
  syncCube();
  syncLab();
- if(p.kind==='sphere')drawSphere(s.sphereT);
+ if(p.kind==='sphere')drawSphere(s.step===0?(s.tensionT??0):s.sphereT);
  $('#count').textContent=(index+1)+' / '+L.pages.length;$('#progress').max=L.pages.length;$('#progress').value=index+1;$('#prev').disabled=index===0;$('#next').disabled=index===L.pages.length-1;
  $('#notes h2').textContent=(index+1)+' · '+p.title;$('#notes .note-body').textContent=p.notes+(p.tag?'\n\n【示意性质】'+p.tag+'；参数几何与参考轮廓用于教学观察，不是精确流体仿真或本班实测结果。':'')+'\n\n【课堂状态】翻回保留进度；刷新回到本页初态并清空本次记录。重置与导出位于讲师工具内；导出只下载到本地。\n【原稿页】'+p.sourcePages.join('、');document.title=L.title+' · '+(index+1)+'/'+L.pages.length;resize();requestAnimationFrame(()=>pool.slice(0,active).forEach(x=>x.view.resize()));
 }
-function advance(d){const s=state();if(current().kind==='sphere'){if(d<0){stopSphere();s.step=Math.max(0,s.step-1);s.sphereT=0;render()}else playSphere();beep(d<0);return}if(current().kind==='frame-hub'){if(s.frameChoice){const frame=s.frameChoice;s.builds[frame]=Math.max(0,Math.min(2,(s.builds[frame]??0)+d));render()}else{s.hubPhase=Math.max(0,Math.min(2,(s.hubPhase??0)+d));render()}CourseSound.play(d>0&&s.frameChoice?'add':'select');return}if(current().kind==='frame-lab'){animateLab(BubbleLab.next(s.labT??0,d));beep(d<0);return}if(current().kind==='cube-process'){const t=s.cubeT??0,to=d>0?Math.min(4,Math.floor(t+1e-8)+1):Math.max(0,Math.ceil(t-1e-8)-1);animateCube(to);beep(d<0);return}if(current().kind==='contrast'){const t=s.blowT??0,to=d>0?Math.min(3,Math.floor(t+1e-8)+1):Math.max(0,Math.ceil(t-1e-8)-1);animateBlowing(to);beep(d<0);return}const n=s.step;C.step(s,d,last());if(n!==s.step){if(current().kind==='sphere')s.sphereT=d>0?0:1;render();if(current().kind==='sphere'&&d>0)animateSphere();CourseSound.play(d>0&&['build','square-build'].includes(current().kind)?'add':'select')}}
+function advance(d){const s=state();if(current().kind==='sphere'){if(d<0){stopSphere();if(s.step===0)s.tensionT=0;else{s.step--;s.sphereT=0;if(s.step===0)s.tensionT=1}render()}else playSphere();beep(d<0);return}if(current().kind==='frame-hub'){if(s.frameChoice){const frame=s.frameChoice;s.builds[frame]=Math.max(0,Math.min(2,(s.builds[frame]??0)+d));render()}else return;CourseSound.play(d>0?'add':'select');return}if(current().kind==='frame-lab'){animateLab(BubbleLab.next(s.labT??0,d));beep(d<0);return}if(current().kind==='cube-process'){const t=s.cubeT??0,to=d>0?Math.min(4,Math.floor(t+1e-8)+1):Math.max(0,Math.ceil(t-1e-8)-1);animateCube(to);beep(d<0);return}if(current().kind==='contrast'){const t=s.blowT??0,to=d>0?Math.min(3,Math.floor(t+1e-8)+1):Math.max(0,Math.ceil(t-1e-8)-1);animateBlowing(to);beep(d<0);return}const n=s.step;C.step(s,d,last());if(n!==s.step){if(current().kind==='sphere')s.sphereT=d>0?0:1;render();if(current().kind==='sphere'&&d>0)animateSphere();CourseSound.play(d>0&&['build','square-build'].includes(current().kind)?'add':'select')}}
 function reset(){states[current().id]=C.initial();enteredPages.delete(current().id);render();pool.slice(0,active).forEach(x=>x.view.home());enterCurrent();beep(true)}
 function go(n){n=Math.max(0,Math.min(L.pages.length-1,n));if(!$('#directory').hidden)directory(false);if(n===index)return;pause();state().camera=pool.slice(0,active).map(x=>x.view.capture());index=n;location.hash='p'+(index+1);render();pool.slice(0,active).forEach((x,i)=>{if(state().camera?.[i])x.view.restore(state().camera[i]);else x.view.home()});enterCurrent();CourseSound.page(current(),index===L.pages.length-1,active>0)}
 function exportRecords(){const data={lesson:L.title,exportedAt:new Date().toISOString(),note:'课堂原话与观察记录；空项表示未填写；不是预设实验结果。',guesses:L.pages.filter(p=>p.kind==='survey').map(p=>({id:p.id,question:p.title,ideas:states[p.id]?.wall||[]})),predictions:L.pages.filter(p=>p.kind==='prediction'||p.kind==='choices').map(p=>({id:p.id,question:p.title,selected:(states[p.id]?.choices||[]).map(i=>p.options[i])})),experiments:states.record?.records||[],statements:states['say-evidence']?.sayings||[]};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='方形泡泡-课堂记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
@@ -3603,7 +3758,7 @@ function directory(show=$('#directory').hidden){
  const d=$('#directory');d.hidden=!show;page.inert=show;$('#toc').setAttribute('aria-pressed',show);if(!show){$('#toc').focus();return}pause();d.replaceChildren(node('h2','','目录'));const close=button('关闭目录','×',()=>directory(false));close.classList.add('close-dir');d.append(close);
  for(const section of [...new Set(L.pages.map(p=>p.section))]){d.append(node('h3','',section));const grid=node('div','directory-grid');L.pages.forEach((p,i)=>{if(p.section!==section)return;const b=node('button','directory-card'+(i===index?' current':''));b.innerHTML='<span>'+String(i+1).padStart(2,'0')+(p.optional?' · 选看':'')+'</span>'+esc(p.title);b.onclick=()=>{directory(false);go(i)};grid.append(b)});d.append(grid)}requestAnimationFrame(()=>{const c=d.querySelector('.current');c.focus();c.scrollIntoView({block:'nearest'})})
 }
-function resize(){const v=$('#viewport');$('#stage').style.transform='scale('+Math.min(v.clientWidth/1600,v.clientHeight/900)+')'}
+function resize(){const v=$('#viewport');$('#stage').style.transform='scale('+Math.min(v.clientWidth/1600,v.clientHeight/900)+')';pool.slice(0,active).forEach(x=>x.view.resize())}
 $('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);$('#toc').onclick=()=>directory();
 $('#note').onclick=()=>{pause();$('#notes').showModal()};
 $('#teacher-reset').onclick=()=>{$('#notes').close();reset()};$('#teacher-export').onclick=exportRecords;$('#notes header button').onclick=()=>$('#notes').close();
