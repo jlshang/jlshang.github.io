@@ -2318,15 +2318,55 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleCore=api;
       if(Math.abs(Math.hypot(...sub(points[b],points[a]))-BLUE)<1e-8)edges.push(rod(points,a,b,'b0'));
     return {points:center(points),edges};
   }
-  function offsetCubes() {
-    // Two complete rigid cubes, placed diagonally; no shared face or bridge.
-    // Gap is a display placement from the supplied illustration, not a new rod.
-    const cube=parallelepiped([[BLUE,0,0],[0,BLUE,0],[0,0,BLUE]],['b0','b0','b0']);
-    const offset=BLUE+1.7; // Native ball radius is ~1.06; keep the two balls apart.
-    const points=center([...cube.points,...cube.points.map(p=>[p[0]+offset,p[1]+offset,p[2]])]);
-    const edges=[...cube.edges,...cube.edges.map(e=>({...e,a:e.a+8,b:e.b+8}))];
-    return {points,edges};
+  function fourCubes() {
+    // Four unit cells in one 2 × 2 layer; shared faces occur only once.
+    const points=[];
+    for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<2;z++)points.push([x*BLUE,y*BLUE,z*BLUE]);
+    const edges=[];
+    for(let a=0;a<points.length;a++)for(let b=a+1;b<points.length;b++)
+      if(Math.abs(Math.hypot(...sub(points[b],points[a]))-BLUE)<1e-8)edges.push(rod(points,a,b,'b0'));
+    return {points:center(points),edges};
   }
+  function dodecahedron() {
+    // The regular dual: one vertex at each icosahedron face center.
+    const ico=icosahedron(),pairs=new Set(ico.edges.map(e=>[e.a,e.b].sort((a,b)=>a-b).join(',')));
+    let points=[];
+    for(let a=0;a<12;a++)for(let b=a+1;b<12;b++)for(let c=b+1;c<12;c++){
+      if(pairs.has(a+','+b)&&pairs.has(b+','+c)&&pairs.has(a+','+c))
+        points.push([0,1,2].map(k=>(ico.points[a][k]+ico.points[b][k]+ico.points[c][k])/3));
+    }
+    let edgeLength=Infinity;
+    for(let a=0;a<20;a++)for(let b=a+1;b<20;b++)edgeLength=Math.min(edgeLength,Math.hypot(...sub(points[b],points[a])));
+    points=points.map(p=>p.map(x=>x*BLUE/edgeLength));
+    const edges=[];
+    for(let a=0;a<20;a++)for(let b=a+1;b<20;b++){
+      const delta=sub(points[b],points[a]);if(Math.abs(Math.hypot(...delta)-BLUE)>1e-8)continue;
+      const forward=ROTATIONS.some(m=>same(apply(m,ENDS.b0),delta));
+      edges.push(rod(points,forward?a:b,forward?b:a,'b0'));
+    }
+    return {points:center(points),edges};
+  }
+  function offsetCubes() {
+    // Two diagonally adjacent cubes share the endpoints of one edge.
+    // Merge those nodes, then remove BOTH copies of the shared rod.
+    const cube=parallelepiped([[BLUE,0,0],[0,BLUE,0],[0,0,BLUE]],['b0','b0','b0']);
+    const points=[],edgesByPair=new Map();
+    for(const offset of [0,BLUE]){
+      const indices=cube.points.map(p=>{
+        const point=[p[0]+offset,p[1]+offset,p[2]];
+        let index=points.findIndex(q=>same(q,point));
+        if(index<0){index=points.length;points.push(point)}
+        return index;
+      });
+      for(const e of cube.edges){
+        const a=indices[e.a],b=indices[e.b],key=[a,b].sort((a,b)=>a-b).join(',');
+        if(edgesByPair.has(key))edgesByPair.set(key,null);
+        else edgesByPair.set(key,{...e,a,b});
+      }
+    }
+    return {points:center(points),edges:[...edgesByPair.values()].filter(Boolean)};
+  }
+
   function icosahedron() {
     // This permutation aligns all 30 edges with the existing native blue holes.
     const points=[];
@@ -2363,9 +2403,9 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleCore=api;
         limitations=['用中蓝杆替换全部短蓝杆；不是放大网格。未完成实物泡泡实验。'];
         break;
       case 'offset-cubes':
-        geometry=offsetCubes();label='错位摆放的两个正方体';
-        specifications='16 balls; 24 b0; two disconnected cube components, no shared vertices or joining rods.';
-        limitations=['按用户图示重建两个完整框的错位摆放；不添加放大镜或连杆。两框间距为示意排布，非照片标定。','展示空框，不预设内部膜网或泡泡结果；未实搭。'];
+        geometry=offsetCubes();label='错位相连并去掉共用棍的双正方体';
+        specifications='14 balls; 22 b0; one connected component; two shared nodes; shared edge removed.';
+        limitations=['按用户确认合并共用棱端点、去掉共用棍；无放大镜或额外连杆。去棍后的结构稳定性待实搭验证。','展示空框，不预设内部膜网或泡泡结果；未实搭。'];
         break;
       case 'cube':
         geometry = parallelepiped([[BLUE, 0, 0], [0, BLUE, 0], [0, 0, BLUE]], ['b0', 'b0', 'b0']);
@@ -2405,6 +2445,17 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleCore=api;
         geometry=doubleCube();label='两个共面相连的正方体';
         specifications='12 balls; 20 b0; two equal cubes share one complete four-edge face, with no duplicate rods.';
         limitations=['只展示课后观察用空框；不预设内部会出现几个气泡。'];
+        break;
+      case 'four-cubes':
+        geometry=fourCubes();label='四个正方体（2×2）';
+        specifications='18 balls; 33 b0; 2 by 2 by 1 cells; shared-face rods retained once.';
+        limitations=['按用户要求2×2排列并共面连接，保留连接面棍；不是四个分离框或一字长排。','只展示空框，内部膜与泡泡需实物观察。'];
+        break;
+      case 'dodecahedron':
+        geometry=dodecahedron();label='正十二面体';
+        specifications='20 balls; 30 b0; 12 regular pentagonal faces; degree 3 at every vertex.';
+        sources=[{type:'university-model',url:'https://www.ruhr-uni-bochum.de/ffm/Lehrstuehle/Thaele/dodecaeder.html',checked:'2026-12-01'}];
+        limitations=['原生短蓝杆，20节点、30棍、12五边形面数值核验；不是正二十面体。','未实物试搭或进行泡泡实验，不预置内部膜网。'];
         break;
       case 'icosahedron':
         geometry=icosahedron();label='正二十面体';
@@ -2448,7 +2499,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleCore=api;
     f.balls=[...new Set(f.edges.flatMap(e=>[e.a,e.b]))].sort((a,b)=>a-b);
     return f;
   }
-  return { get, build, kinds: Object.freeze(['cube','cube-large', 'long', 'slant', 'truncated','double-cube','offset-cubes','icosahedron','tetra-green','octa-green']) };
+  return { get, build, kinds: Object.freeze(['cube','cube-large', 'long', 'slant', 'truncated','double-cube','offset-cubes','four-cubes','dodecahedron','icosahedron','tetra-green','octa-green']) };
 });
 </script><script>(function(root){
 'use strict';
@@ -2809,49 +2860,29 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
     {
       "id": "stretch-guess",
       "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
-      "kind": "frame-hub",
+      "kind": "model-choices",
       "title": "哪个框能形成、留下方形泡泡？",
       "sourcePages": [
         23,
         24,
         25
       ],
-      "notes": "【初态】标题不变，只显示三个原生空框：大正方体、长方体、黄色斜棱柱。不显示图名、解释小字、答案或揭示按钮。\n\n【拼搭】点任一框进入同页的三组拼搭；＋增加、−撤回，返回箭头回到三框选择。各框进度独立，翻回保留、刷新清空；重置本页清除各框进度。固定视角与比例，不缩放杆件。大正方体为8球12中蓝杆（b1），长方体为8短蓝杆4中蓝杆，黄色斜棱柱为12中黄杆。\n\n【教学】先猜想，拼搭后实际蘸液观察，再翻到下一页对比内部轮廓示意。不在本页给成功结论，也不提前展示截角框；截角框和错位双框进入后面的拓展探索。\n\n【边界】原生孔向与闭合通过数值检验，但不等于已实搭。三框并非严格单变量实验，请记录气量与操作条件。",
-      "frames": [
+      "notes": "【画面】标题不变，直接并列展示大正方体、长方体、黄色斜棱柱三个完整空框，不显示图名、选择按钮、分支拼搭或答案。孩子照着模型实物拼搭。大正方体为8球12中蓝杆，长方体为8短蓝杆4中蓝杆，斜棱柱为12中黄杆。\n\n【操作】首次旋转入场，拖动或离页停止；回翻不重播，重置可重播，减少动态模式不旋转。三个模型可分别拖动查看，回正按钮统一恢复视角。空格不推进、不泄露文字。\n\n【实验】实物拼搭、蘸液观察后，下一页直接看三个轮廓示意，不再旋转入场。数值闭合不等于已实搭，三框并非严格单变量实验。",
+      "hideLabels": true,
+      "scenes": [
         {
-          "kind": "cube-large",
-          "label": "大正方体",
-          "steps": [
-            "用中蓝棍搭底圈",
-            "接上四根中蓝棍",
-            "补上顶部方框"
-          ]
+          "mode": "native-frame",
+          "frameKind": "cube-large"
         },
         {
-          "kind": "long",
-          "label": "长方体",
-          "steps": [
-            "先搭底部方框",
-            "接上四根长竖棍",
-            "补上顶部方框"
-          ]
+          "mode": "native-frame",
+          "frameKind": "long"
         },
         {
-          "kind": "slant",
-          "label": "黄色斜棱柱",
-          "steps": [
-            "先搭黄色的底圈",
-            "接上同向的四根侧棍",
-            "补上黄色的顶圈"
-          ]
+          "mode": "native-frame",
+          "frameKind": "slant"
         }
-      ],
-      "initialFrames": [
-        "cube-large",
-        "long",
-        "slant"
-      ],
-      "hideLabels": true
+      ]
     },
     {
       "id": "shape-compare",
@@ -2911,57 +2942,39 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "caption": "中央轮廓近方盒"
         }
       ],
-      "notes": "【操作】先只看截角正方体框与问号，让孩子提出猜想。点击眼睛显示参考轮廓，再点收起。翻回保留本页揭示状态，重置或刷新重新开始；与前一页三框对比独立。\n\n【重要证据边界】右侧是依据11.27原稿第24页image38整理的二维参考轮廓，不是求解得到的完整三维膜网，也不是本班实验结果。原稿采用不同材料，非本课Zometool框的实测结果。左侧为可旋转的原生框架，轮廓独立展示，不强行贴入模型，不据此测量空间角、体积或证明膜网拓扑。照片的杆长、镜头与气量未标定，不能保证本模型得到相同形状，以实物观察为准。\n\n【拓展】使用原有截角正方体，继续先问后看。下页再比较两个完整正方体错位组合，不把两种构造合并成同一个实验。",
+      "notes": "【操作】先只看截角正方体框与问号，让孩子提出猜想。点击眼睛显示参考轮廓，再点收起。翻回保留本页揭示状态，重置或刷新重新开始；与前一页三框对比独立。\n\n【重要证据边界】右侧是依据11.27原稿第24页image38整理的二维参考轮廓，不是求解得到的完整三维膜网，也不是本班实验结果。原稿采用不同材料，非本课Zometool框的实测结果。左侧为可旋转的原生框架，轮廓独立展示，不强行贴入模型，不据此测量空间角、体积或证明膜网拓扑。照片的杆长、镜头与气量未标定，不能保证本模型得到相同形状，以实物观察为准。\n\n【拓展】使用原有截角正方体，继续先问后看。下页再比较两个正方体共用节点并去掉共用棍的组合，不把两种构造合并成同一个实验。",
       "tag": "参考轮廓示意"
     },
     {
       "id": "offset-explore",
       "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
-      "kind": "model-choices",
+      "kind": "specimen-compare",
       "title": "拓展探索：组合后会有什么泡泡？",
       "sourcePages": [],
-      "hideLabels": true,
-      "scenes": [
+      "notes": "【构造】依用户确认，两个正方体沿对角错位相连：合并共用棱两端的节点，去掉这根共用棍。14个白球、22根短蓝棍，构成一个连通结构；不是隔开摆放的两个完整立方框，也不是共面的双立方框。无放大镜或标记圈。\n\n【布局】沿用上一页：左边可旋转的原生模型，右边问号待填区。首次旋转入场，离页停止、回翻不重播。右侧只留观察位置，不预置轮廓，也不设无结果的揭示按钮；空格、重置、刷新均不生成虚构答案。\n\n【探索】实际搭建、蘸液后，画下或讨论看到的膜和泡泡。本页不是物理仿真或已验证实物结果。孔向与杆长数值校验不替代实搭；去掉共用棍后结构稳定性需课前检验。",
+      "pendingObservation": true,
+      "specimens": [
         {
-          "mode": "native-frame",
-          "frameKind": "offset-cubes",
-          "label": "错位摆放的两个正方体"
+          "frame": "offset-cubes",
+          "label": "两个正方体组合",
+          "evidenceType": "pending-observation"
         }
-      ],
-      "notes": "【构造】按用户2026-12-01截图重建两个完整的正方体：一左下、一右上错位摆放。共16白球、24短蓝杆；中间未连接处保留间隙，不合并节点、不添加连接杆，也不做成共面双正方体。无需放大镜、标记圈、气泡提示框或卡通角色。\n\n【操作】展示可拖动旋转的原生球棍结构；首次短旋转入场，离页和手动拖动正确停止；回正恢复初始视角。两个框各自闭合，摆放间距是图示重建而非照片标定，不声称两框组成一个刚性整体。\n\n【探索】组合以后，里面的膜与泡泡会怎样？先观察实物，不虚构内部膜网或成功结果。可由成人固定两框的相对位置，操作与记录由教师引导。未完成实物试搭和泡泡实验。"
+      ]
     },
     {
       "id": "homework",
       "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
       "kind": "model-choices",
-      "title": "课后挑战1：里面会有什么泡泡？",
+      "title": "课后挑战1：拼搭造型，观察泡泡形状",
       "sourcePages": [
         33
       ],
-      "notes": "【课后任务】观察正二十面体里的膜与泡泡。蘸液提起，先看膜的连接；需要时由成人用湿吸管轻吹，区分膜与封闭气泡。拍照或画下自己的观察，不要求成功，不预设数量和形状。双正方体组合已移到前面的拓展探索，且改为用户图中的错位未连接结构，不在作业中重复。\n\n【模型】12球、30短蓝杆，20个等边三角形面；不是正十二面体。沿用原生模型，孔向、杆长、闭合通过数值检验，不等于已实物试搭。课前核对容器、材料与成人协助。\n\n【来源】沿用Zometool官方蓝杆正二十面体和鲁尔大学几何模型资料。",
       "optional": false,
       "scenes": [
         {
           "mode": "native-frame",
-          "frameKind": "icosahedron",
-          "label": "正二十面体"
-        }
-      ],
-      "tag": "模型示意"
-    },
-    {
-      "id": "homework-green",
-      "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
-      "kind": "model-choices",
-      "title": "课后挑战2：绿框里会有什么泡泡？",
-      "sourcePages": [
-        33
-      ],
-      "scenes": [
-        {
-          "mode": "native-frame",
           "frameKind": "tetra-green",
-          "label": "正三棱锥"
+          "label": "正四面体"
         },
         {
           "mode": "native-frame",
@@ -2969,7 +2982,29 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "label": "正八面体"
         }
       ],
-      "notes": "【观察任务】用绿杆搭正三棱锥和正八面体，蘸液后看里面的膜和泡泡，拍照或画下来。这里只给空框，不猜画内部膜网。\n\n【材料】正三棱锥按正四面体搭：4白球、6短绿杆；正八面体6白球、12短绿杆。沿用原生弯绿杆和孔向，杆件不能强掰或拉长；成人协助，课前核对绿杆安装方向。两款可任选一款先做。\n\n【来源与验证】Zometool官方Green Lines说明书明确给出两种绿杆正多面体；本课检查原生杆端、闭合、等边与连接数，但未完成实物试搭和泡泡试验。内部结果以真实观察为准。"
+      "notes": "【课后任务】用绿杆拼搭正四面体和正八面体，蘸液后观察膜和泡泡，拍照或画下所见。不预置实验结果。\n\n【材料】正四面体4球6短绿杆，正八面体6球12短绿杆。沿用原生弯绿杆和正确孔向，不强掰或拉长杆件；由成人协助，课前实搭核对。两款可任选一款先做。\n\n【操作】两个空框并列，保留旋转入场与拖动查看；回翻不重播，减少动态模式不旋转。\n\n【来源与边界】沿用Zometool官方Green Lines说明书的两种绿杆多面体；原生杆端、等边、闭合与连接数已数值核对，未进行实物试搭或泡泡实验。"
+    },
+    {
+      "id": "homework-green",
+      "section": "第三部分 · 换个框，还能留住方形泡泡吗？",
+      "kind": "model-choices",
+      "title": "课后挑战2：拼搭造型，观察泡泡形状",
+      "sourcePages": [
+        33
+      ],
+      "scenes": [
+        {
+          "mode": "native-frame",
+          "frameKind": "four-cubes",
+          "label": "四个正方体（2×2）"
+        },
+        {
+          "mode": "native-frame",
+          "frameKind": "dodecahedron",
+          "label": "正十二面体"
+        }
+      ],
+      "notes": "【课后任务】用蓝杆拼搭四正方体组合和正十二面体，蘸液后观察内部膜与泡泡，拍照或画下结果。不是预测答案页，不预置膜网或气泡数量。\n\n【四正方体】按用户确认，四个单元组成2×2×1的一层结构；相邻共面连接，连接面的棍保留且不重复。18球33短蓝杆，不是一字排列，也不是四个独立框。\n\n【正十二面体】20球30短蓝杆，12个正五边形面，区别于之前的正二十面体。采用原生蓝杆孔向，数值核验不等于已经实搭；模型说明见frame-models.js。\n\n【操作】两个完整空框并列、旋转入场，可拖动查看。成人协助，先检查杆件和连接稳定性，再做泡泡观察。\n\n【来源】用户本轮指定四正方体组合；正十二面体参考鲁尔大学Dodecahedron模型资料，支持20球30蓝杆及短蓝杆规格。"
     }
   ],
   "presentation": "model-only-with-supplied-cover"
@@ -3329,7 +3364,11 @@ P.home=function(){
  }
  if(this.mode==='native-frame'||this.mode==='frame-lab'){
   const drop=this.mode==='frame-lab'?(this.labDrop||0):0;
-  this.camera.position.set(13,9+drop,24);this.controls.target.set(0,drop,0);this.controls.update();this.draw();
+  // Open all three adjacent yellow faces; the generic pose nearly aligns
+  // two slanted edges in projection. Home and entrance share this target.
+  if(this.frameKind==='slant')this.camera.position.set(22,14+drop,18);
+  else this.camera.position.set(13,9+drop,24);
+  this.controls.target.set(0,drop,0);this.controls.update();this.draw();
  }
 };
 P.resize=function(){
@@ -3436,7 +3475,7 @@ function state(){return states[current().id]??=C.initial()}
 function last(p=current()){return p.kind==='recap'?p.questions.length:(p.steps?.length||1)-1}
 function stopSound(){CourseSound.stop()}
 function beep(undo=false){CourseSound.play(undo?'undo':'select')}
-const enteredPages=new Set(),entrancePages=new Set(['cube-guess','shape-compare','offset-explore','homework','homework-green']);
+const enteredPages=new Set(),entrancePages=new Set(['cube-guess','stretch-guess','offset-explore','homework','homework-green']);
 function enterCurrent(){const id=current().id;if(!entrancePages.has(id)||enteredPages.has(id))return;enteredPages.add(id);pool.slice(0,active).forEach(x=>x.view.enter())}
 // Treat a model comparison as one entrance: touching either model settles both
 // cameras before OrbitControls handles the user's gesture.
@@ -3633,7 +3672,7 @@ function render(){
    p.specimens.forEach((f,i)=>{
     const card=node('section','specimen-card');if(!p.hideLabels)card.append(node('h2','',f.label));card.append(model('native-frame',{frameKind:f.frame,fitPadding:p.specimens.length>1?1.18:1}));
     const shape=node('div','specimen-shape');
-    if(p.directContours||s.showContours){
+    if(!p.pendingObservation&&(p.directContours||s.showContours)){
      shape.innerHTML='<svg class="reference-outline" viewBox="0 0 360 240" role="img" aria-label="'+esc(f.caption)+'，二维轮廓示意"><defs><linearGradient id="contour-'+i+'" x2="1" y2="1"><stop stop-color="#8de6ec" stop-opacity=".3"/><stop offset=".5" stop-color="#c8aae4" stop-opacity=".12"/><stop offset="1" stop-color="#ffd1a2" stop-opacity=".3"/></linearGradient></defs><path d="'+esc(f.outline)+'" fill="url(#contour-'+i+')" stroke="#bcebf0" stroke-width="3.5"/></svg>';
      shape.append(node('p','contour-caption',f.caption));
     }else shape.append(node('span','contour-wait','？'));
@@ -3730,7 +3769,7 @@ function render(){
  }else if(p.kind==='frame-hub'){
   // Three clickable frames only; observations are on the following page.
  }else if(p.kind==='specimen-compare'){
-  if(!p.directContours)controls.append(button(s.showContours?'收起参考轮廓':'显示参考轮廓',eye,()=>{s.showContours=!s.showContours;render()}));
+  if(!p.directContours&&!p.pendingObservation)controls.append(button(s.showContours?'收起参考轮廓':'显示参考轮廓',eye,()=>{s.showContours=!s.showContours;render()}));
  }else if(p.kind==='survey'){
   const undo=button('撤回一条想法','−',()=>page.querySelector('.survey-area').undo());undo.classList.add('wall-undo');undo.hidden=!s.wallHistory.length;controls.append(undo);
  }else if(['sphere','cube-process','contrast','frame-lab'].includes(p.kind)){
