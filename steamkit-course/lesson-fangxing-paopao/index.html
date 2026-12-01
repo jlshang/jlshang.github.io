@@ -2875,7 +2875,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
         24,
         25
       ],
-      "notes": "【画面】标题不变，直接并列展示大正方体、长方体、黄色斜棱柱三个完整空框，不显示图名、选择按钮、分支拼搭或答案。孩子照着模型实物拼搭。大正方体为8球12中蓝杆，长方体为8短蓝杆4中蓝杆，斜棱柱为12中黄杆。\n\n【操作】首次旋转入场，拖动或离页停止；回翻不重播，重置可重播，减少动态模式不旋转。三个模型可分别拖动查看，回正按钮统一恢复视角。空格不推进、不泄露文字。\n\n【实验】实物拼搭、蘸液观察后，下一页直接看三个轮廓示意，不再旋转入场。数值闭合不等于已实搭，三框并非严格单变量实验。",
+      "notes": "【画面】标题不变，直接并列展示大正方体、长方体、黄色斜棱柱三个完整空框，不显示图名、选择按钮、分支拼搭或答案。孩子照着模型实物拼搭。大正方体为8球12中蓝杆，长方体为8短蓝杆4中蓝杆，斜棱柱为12中黄杆。\n\n【操作】每次从其他页进入时旋转入场，回翻也重播；页内点击不重播，拖动或离页停止，重置可重播，减少动态模式不旋转。三个模型可分别拖动查看，回正按钮统一恢复视角。空格不推进、不泄露文字。\n\n【实验】实物拼搭、蘸液观察后，下一页点击眼睛看三个轮廓示意，不再旋转入场。数值闭合不等于已实搭，三框并非严格单变量实验。",
       "hideLabels": true,
       "scenes": [
         {
@@ -2995,7 +2995,7 @@ if(typeof module!=='undefined')module.exports=api;root.BubbleLab=api;
           "label": "正八面体"
         }
       ],
-      "notes": "【课后任务】用绿杆拼搭正四面体和正八面体，蘸液后观察膜和泡泡，拍照或画下所见。不预置实验结果。\n\n【材料】正四面体4球6短绿杆，正八面体6球12短绿杆。沿用原生弯绿杆和正确孔向，不强掰或拉长杆件；由成人协助，课前实搭核对。两款可任选一款先做。\n\n【操作】两个空框并列，保留旋转入场与拖动查看；回翻不重播，减少动态模式不旋转。\n\n【来源与边界】沿用Zometool官方Green Lines说明书的两种绿杆多面体；原生杆端、等边、闭合与连接数已数值核对，未进行实物试搭或泡泡实验。"
+      "notes": "【课后任务】用绿杆拼搭正四面体和正八面体，蘸液后观察膜和泡泡，拍照或画下所见。不预置实验结果。\n\n【材料】正四面体4球6短绿杆，正八面体6球12短绿杆。沿用原生弯绿杆和正确孔向，不强掰或拉长杆件；由成人协助，课前实搭核对。两款可任选一款先做。\n\n【操作】两个空框并列，每次从其他页进入时旋转入场，回翻也重播；页内点击不重播，可拖动查看，重置可重播，减少动态模式不旋转。\n\n【来源与边界】沿用Zometool官方Green Lines说明书的两种绿杆多面体；原生杆端、等边、闭合与连接数已数值核对，未进行实物试搭或泡泡实验。"
     },
     {
       "id": "homework-green",
@@ -3564,7 +3564,8 @@ function last(p=current()){return p.kind==='recap'?p.questions.length:(p.steps?.
 function stopSound(){CourseSound.stop()}
 function beep(undo=false){CourseSound.play(undo?'undo':'select')}
 const enteredPages=new Set(),entrancePages=new Set(['cube-guess','stretch-guess','offset-explore','homework','homework-green']);
-function enterCurrent(){const id=current().id;if(!entrancePages.has(id)||enteredPages.has(id))return;enteredPages.add(id);pool.slice(0,active).forEach(x=>x.view.enter())}
+const repeatEntrancePages=new Set(['stretch-guess','homework']);
+function enterCurrent(){const id=current().id;if(!entrancePages.has(id)||(enteredPages.has(id)&&!repeatEntrancePages.has(id)))return;enteredPages.add(id);pool.slice(0,active).forEach(x=>x.view.enter())}
 // Treat a model comparison as one entrance: touching either model settles both
 // cameras before OrbitControls handles the user's gesture.
 page.addEventListener('pointerdown',e=>{if(e.target.closest('.model-slot'))pool.slice(0,active).forEach(x=>x.view.finishEntrance())},{capture:true});
