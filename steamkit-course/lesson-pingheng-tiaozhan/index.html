@@ -543,23 +543,19 @@ h1.title-parts>span{display:inline}
 #page[data-page-id="part-shape"] .section-heading h1{width:790px!important;max-width:790px!important;white-space:normal!important;line-height:1.18!important}
 #page[data-page-id="part-shape"] .section-heading h1 span{display:block!important;white-space:nowrap}
 #page[data-page-id="center-intro"] .scene{position:absolute;left:106.7px;right:106.7px;top:205px;height:570px;display:block}
-.center-drop{width:100%;height:570px;position:relative;overflow:hidden;border-radius:18px;isolation:isolate}
+.center-drop{touch-action:none;width:100%;height:570px;position:relative;overflow:hidden;border-radius:18px;isolation:isolate}
 .center-drop canvas{display:block;width:100%!important;height:100%!important}
 .drop-center-label{position:absolute;z-index:2;transform:translate(-50%,-100%);margin-top:-28px;padding:7px 18px;border:2px solid #ffda75;border-radius:12px;background:#1e2a44eb;color:#ffe095;font-size:35px;line-height:1.2;font-weight:700;pointer-events:none}
 .drop-center-label::after{content:"";position:absolute;top:100%;left:50%;height:28px;border-left:2px solid #ffda75}
 .drop-center-label[hidden]{display:none}
-/* P10: gravity and movable support are distinct, revealed only by the teacher. */
-.earth-gravity-layer{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;pointer-events:none}
-.support-grip{pointer-events:all;cursor:ew-resize;touch-action:none;outline:none}
-.support-grip:focus-visible rect:not(.support-hit){stroke:#fff1b0;stroke-width:5}
-.support-grip.dragging rect:not(.support-hit){fill:#267b99}
-.drop-force-legend{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;gap:24px;z-index:3;pointer-events:none}
-.drop-force-legend[hidden]{display:none}
-.drop-force-legend span{font-size:27px;font-weight:650;line-height:1.25;padding:8px 17px;border-radius:12px;background:#1e2a44ed}
-.drop-force-legend .gravity-tag{color:#ffdb7e;border:2px solid #ffcf68}
-.drop-force-legend .gravity-tag::before{content:"↓";margin-right:9px}
-.drop-force-legend .support-tag{color:#9ceaff;border:2px solid #6cdbf7}
-.drop-force-legend .support-tag::before{content:"↑";margin-right:9px}
+/* P10: grab the body itself; low supports are independent stationary objects. */
+.object-placement-layer{touch-action:none;user-select:none;position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.object-lift-target{pointer-events:all;cursor:grab;touch-action:none;outline:none}
+.object-lift-hit{stroke:transparent;stroke-width:3}
+.object-lift-target:hover .object-lift-hit{stroke:#aeeeff88;stroke-dasharray:8 8}
+.object-lift-target:focus-visible .object-lift-hit{stroke:#ffe095;stroke-dasharray:8 8}
+.object-lift-target.held{cursor:grabbing}
+.object-lift-target.held .object-lift-hit{stroke:#8ce8ff;stroke-dasharray:8 8}
 
 /* Compact observation wall on the left, two smaller native tops on the right. */
 #page[data-page-id="opening-questions"] .scene{position:absolute;left:106.7px;right:106.7px;top:250px;height:500px;display:grid;grid-template-columns:520px repeat(2,minmax(0,1fr));gap:30px;align-items:center}
@@ -39288,7 +39284,7 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
     {
       "id": "discoveries-wall",
       "kind": "wall",
-      "title": "能转起来的陀螺有什么共同点？",
+      "title": "这两个陀螺有什么共同点？",
       "section": "01 什么样的陀螺才能转起来？",
       "wallLayout": "survey",
       "largeHorizontal": true,
@@ -39330,7 +39326,7 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
         6,
         4
       ],
-      "symmetryTitle": "能转起来的陀螺有什么共同点？",
+      "symmetryTitle": "这两个陀螺有什么共同点？",
       "contentLayout": "models-left-survey-right"
     },
     {
@@ -39360,7 +39356,7 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
       "kind": "center-intro",
       "title": "重心：地球控制物品的抓点",
       "section": "02 旋转的关键藏在哪里？",
-      "notes": "“抓点”是比喻：近地面均匀重力场中，可把各处重力的合力看作作用在这个点，并非真的存在抓钩或所有质量集中在一点。左侧立体木块，右侧不规则石块，从画面上方掉落到蓝绿地球表面，轻微碰撞后落稳。木块与石块按均匀密度理想化，用闭合三角网格的体积积分计算各自重心，不用外接框中心代替；真实石块若密度不均，重心会不同。地球表面是放大的视觉比喻，并非真实比例；落地动画是定性演示，不是实测或严格碰撞仿真，重心不是物体受地球吸引后才出现的。落稳后点击眼睛，物体半透明、重心亮起，并由青色小支点托起；黄色地球小手与向下箭头表示地球往下拉，青色支点表示从下方托住，不能把两者视作同一种力。可左右拖动支点；支点在重心正下方时演示理想平衡，偏离后物体朝重心一侧倾斜。物体形状与密度未改变，重心相对物体的位置始终不变；移动的只是支点。为便于操作，小范围内有对中吸附；方向键微调，Home对中，End移到右端。角度是定性演示，限制倾斜幅度便于比较，不是持续自由倾倒的物理求解；理想对中不表示受到扰动后一定能自行回正，也不是陀螺动态稳定的完整条件。页面只留“地球往下拉／支点托住”两个短标签。再点眼睛收起，重播恢复对中、重新下落并隐藏重心；回翻保留支点和揭示状态，刷新清空。打开目录、备注或切到后台暂停动画并结束拖动；减少动态效果时直接到位，仍须点击才揭示。无需先猜对才能揭示。"
+      "notes": "“重心：地球控制物品的抓点”是近地面均匀重力场中合力作用点的比喻，不是实际抓钩。木块与石块保留立体纹理、体积积分重心与下落入场；地球保持宽广平缓。两只矮支点从初态就在各自物品外侧，不会在揭示时自动顶起物品。眼睛只切换重心与半透明显示，不再出现小手、力线或“支点托住”小字。揭示后可直接拎起物品：鼠标或手指拖动、松手放下；键盘聚焦物品后用空格或回车拎起／放下，方向键移动，Esc取消。重心竖直投影落在矮支点有限的顶面范围内时示意保持平衡；超出支撑范围时先下落接触支点，再朝重心偏离的一侧倾斜，直到接触地面；没放到支点上则落回地面。不是把支点塞进物品内部、触碰重心，也不是稍偏一点就必然倒下。支点高度0.65场景单位（较旧版1.85明显降低），静止放置是理想化接触演示；不模拟真实石块所有微小曲率、摩擦或扰动，不能替代实物实验或解释陀螺动态稳定。重心始终随物体刚性移动，不因换支撑位置而改变。可再次拎起尝试；重播恢复物体原位、重新下落并隐藏重心。隐藏重心保留已放置的位置；离页返回保留，刷新清空。拖动中取消、打开备注或离页撤回未完成的拖动；下落和倾倒在备注、目录、后台暂停，回来继续；减少动态效果直接到相应终态。"
     },
     {
       "id": "center-support",
@@ -40257,146 +40253,152 @@ function supportPose(center,contact,pivot,angle){
  const origin=pivot.map((v,i)=>v-rotatedContact[i]),worldCenter=origin.map((v,i)=>v+rotatedCenter[i]);
  return {origin,center:worldCenter,lever:worldCenter[0]-pivot[0]};
 }
-const api={volumeCentroid,dropPose,supportAngle,supportPose};
+// A finite top has a small support area, not a zero-width magical snap point.
+function placementOutcome(offset,hasContact=true,radius=.28){
+ if(!hasContact)return 'ground';
+ return Math.abs(offset)<=radius?'balanced':'tip';
+}
+function placementFall(fromY,toY,ms,reduced=false){
+ const distance=Math.max(0,fromY-toY),fall=12*(Math.max(0,ms)/1000)**2;
+ return {y:reduced?toY:Math.max(toY,fromY-fall),done:reduced||fall>=distance};
+}
+const api={volumeCentroid,dropPose,supportAngle,supportPose,placementOutcome,placementFall};
 if(typeof module!=='undefined')module.exports=api;else root.CenterDropCore=api;
 })(typeof window==='undefined'?globalThis:window);
-</script><script>/* P10 only: gravity remains attached to the COM; students move the support, not gravity. */
+</script><script>/* P10 only: lift the object, release it onto a low, stationary support. */
 (function(){'use strict';
-const T=THREE,C=CenterDropCore,NS='http://www.w3.org/2000/svg';
-function svg(tag,attributes={},parent){
- const el=document.createElementNS(NS,tag);
- for(const [k,v]of Object.entries(attributes))el.setAttribute(k,v);
- parent?.append(el);return el;
-}
-function mount({host,scene,camera,objects,state,width,height,radius,onChange}){
- state.dropSupport??={offsets:[0,0],angles:[0,0],lift:0};
- const data=state.dropSupport,ray=new T.Raycaster(),plane=new T.Plane();
+const T=THREE,C=CenterDropCore,NS='http://www.w3.org/2000/svg',STAND_HEIGHT=.65,TOP_RADIUS=.28;
+function svg(tag,attributes={},parent){const e=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attributes))e.setAttribute(k,v);parent?.append(e);return e;}
+function mount({host,scene,camera,objects,state,width,height,radius,groundY,onChange}){
+ if(state.dropSupport?.version!==2)state.dropSupport={version:2,items:objects.map(()=>({mode:'rest'}))};
+ const data=state.dropSupport,ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,0,1),0);
  let drag=null;
- const layer=svg('svg',{class:'earth-gravity-layer',viewBox:`0 0 ${width} ${height}`});
- host.append(layer);
- const defs=svg('defs',{},layer);
- const arrow=svg('marker',{id:'earth-force-arrow',markerWidth:8,markerHeight:8,refX:6,refY:4,orient:'auto',markerUnits:'strokeWidth'},defs);
- svg('path',{d:'M0 0 8 4 0 8Z',fill:'#ffce66'},arrow);
- const legend=document.createElement('div');legend.className='drop-force-legend';
- legend.innerHTML='<span class="gravity-tag">地球往下拉</span><span class="support-tag">支点托住</span>';host.append(legend);
+ const layer=svg('svg',{class:'object-placement-layer',viewBox:`0 0 ${width} ${height}`});host.append(layer);
  const surface=(x,z=0)=>Math.sqrt(Math.max(0,radius*radius-x*x-z*z))-radius;
  const screen=v=>{const p=v.clone().project(camera);return [(p.x*.5+.5)*width,(-p.y*.5+.5)*height];};
- const probeMaterial=new T.MeshBasicMaterial({side:T.DoubleSide});
  const items=objects.map((o,i)=>{
-  const yaw=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),o.mesh.rotation.y);
-  const center=new T.Vector3(...o.center).applyQuaternion(yaw),baseX=o.mesh.position.x;
-  const probe=new T.Mesh(o.mesh.geometry,probeMaterial);probe.quaternion.copy(yaw);probe.updateMatrixWorld(true);
-  const stand=new T.Group(),mat=new T.MeshStandardMaterial({color:0x53d3f0,roughness:.5});
-  const pole=new T.Mesh(new T.CylinderGeometry(.11,.15,1,20),mat);
-  const tip=new T.Mesh(new T.ConeGeometry(.31,.35,24),mat);
-  const foot=new T.Mesh(new T.CylinderGeometry(.43,.5,.12,32),mat);
-  [pole,tip,foot].forEach(m=>{m.castShadow=true;stand.add(m);});scene.add(stand);
-  const group=svg('g',{class:'gravity-object'},layer);
-  const line=svg('path',{class:'earth-force-line',fill:'none',stroke:'#ffce66','stroke-width':4,'marker-end':'url(#earth-force-arrow)'},group);
-  const tail=svg('path',{fill:'none',stroke:'#ffce66','stroke-width':2.5,'stroke-dasharray':'5 7',opacity:.85},group);
-  const hand=svg('g',{class:'earth-grab','aria-hidden':'true'},group);
-  // A small side-gripping glove: the cuff emerges from Earth, not from the support.
-  svg('path',{d:'M10 30 8 18 Q-4 12 -6 4 Q-9 -4 -3 -7 Q2 -9 9 -2 L13 3 13 -16 Q13 -23 19 -23 Q25 -23 25 -16 L25 -9 Q30 -16 36 -10 Q42 -13 47 -6 L49 8 Q50 21 37 30 L37 43 10 43Z',fill:'#ffe6a4',stroke:'#b66f29','stroke-width':2.5,'stroke-linejoin':'round'},hand);
-  svg('path',{d:'M10 31H38V43H10Z',fill:'#f3a642',stroke:'#b66f29','stroke-width':2.5},hand);
-  svg('path',{d:'M25 -8V9M36 -7V10M9 2Q20 8 22 17',fill:'none',stroke:'#b66f29','stroke-width':2.5,'stroke-linecap':'round'},hand);
-  const grip=svg('g',{class:'support-grip',role:'slider',tabindex:0,'aria-label':(i?'石块':'木块')+'的支点，左右拖动或按方向键','aria-orientation':'horizontal','aria-valuemin':-110,'aria-valuemax':110},layer);
-  const hitArea=svg('rect',{class:'support-hit',fill:'transparent',stroke:'none'},grip);
-  svg('rect',{x:-34,y:-20,width:68,height:40,rx:20,fill:'#165977',stroke:'#7be4ff','stroke-width':2.5},grip);
-  svg('path',{d:'M-8 -6 -16 0 -8 6M8 -6 16 0 8 6M-15 0H15',fill:'none',stroke:'#c2f5ff','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},grip);
-  const item={o,yaw,center,baseX,probe,stand,pole,tip,foot,group,line,tail,hand,grip,hitArea,contact:null,offset:null,pivot:new T.Vector3(),lever:0,contactError:0};
-  function change(value){
-   const bounded=Math.max(-1.1,Math.min(1.1,value));
-   data.offsets[i]=Math.abs(bounded)<.065?0:bounded;onChange();
-  }
-  function pointerX(e){
-   const r=layer.getBoundingClientRect(),ndc=new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);
-   ray.setFromCamera(ndc,camera);plane.set(new T.Vector3(0,0,1),-center.z);
-   return ray.ray.intersectPlane(plane,new T.Vector3())?.x;
-  }
-  grip.addEventListener('pointerdown',e=>{
-   if(!state.centerRevealed||!state.dropLanded)return;
-   e.preventDefault();e.stopPropagation();stopDrag();
-   const x=pointerX(e);if(x===undefined)return;
-   drag={id:e.pointerId,grip,i,anchor:x-(baseX+center.x+data.offsets[i])};
-   grip.setPointerCapture(e.pointerId);grip.classList.add('dragging');grip.focus({preventScroll:true});
+  const yaw=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),o.baseYaw),center=new T.Vector3(...o.center).applyQuaternion(yaw);
+  const standX=i?7.1:-7.1,standZ=center.z,standY=surface(standX,standZ),stand=new T.Group();stand.position.set(standX,standY,standZ);
+  const mat=new T.MeshStandardMaterial({color:0x53cde7,roughness:.58});
+  const foot=new T.Mesh(new T.CylinderGeometry(.40,.46,.1,32),mat);foot.position.y=.05;
+  const pole=new T.Mesh(new T.CylinderGeometry(.14,.20,.5,24),mat);pole.position.y=.32;
+  const top=new T.Mesh(new T.CylinderGeometry(TOP_RADIUS,TOP_RADIUS,.10,32),mat);top.position.y=STAND_HEIGHT-.05;
+  [foot,pole,top].forEach(m=>{m.castShadow=true;m.receiveShadow=true;stand.add(m);});scene.add(stand);
+  const target=svg('g',{class:'object-lift-target',role:'button',tabindex:0,'aria-label':(i?'石块':'木块')+'：拖动拎起，松手放下；空格拎起或放下，方向键移动，Esc取消'},layer);
+  const hit=svg('rect',{class:'object-lift-hit',rx:20,fill:'transparent'},target);
+  const item={o,yaw,center,stand,standX,standZ,standY,target,hit,i,contactError:0,standClearance:0};
+  const pointer=e=>{const r=layer.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);return ray.ray.intersectPlane(plane,new T.Vector3());};
+  target.addEventListener('pointerdown',e=>{
+   if(!active())return;e.preventDefault();e.stopPropagation();stopDrag();const p=pointer(e);if(!p)return;
+   begin(item);drag={i,id:e.pointerId,anchor:p.clone(),origin:new T.Vector2(data.items[i].x,data.items[i].y),target};
+   target.setPointerCapture(e.pointerId);target.focus({preventScroll:true});onChange();
   });
-  grip.addEventListener('pointermove',e=>{
-   if(!drag||drag.grip!==grip||drag.id!==e.pointerId)return;
-   e.preventDefault();const x=pointerX(e);if(x!==undefined)change(x-drag.anchor-baseX-center.x);
-  });
-  for(const event of ['pointerup','pointercancel','lostpointercapture'])grip.addEventListener(event,e=>{if(drag?.id===e.pointerId)stopDrag();});
-  grip.addEventListener('keydown',e=>{
-   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
-   e.preventDefault();e.stopPropagation();
-   change(e.key==='Home'?0:e.key==='End'?1.1:data.offsets[i]+(['ArrowLeft','ArrowDown'].includes(e.key)?-.1:.1));
+  target.addEventListener('pointermove',e=>{if(!drag||drag.i!==i||drag.id!==e.pointerId)return;e.preventDefault();const p=pointer(e);if(!p)return;move(item,drag.origin.x+p.x-drag.anchor.x,drag.origin.y+p.y-drag.anchor.y);onChange();});
+  target.addEventListener('pointerup',e=>{if(!drag||drag.i!==i||drag.id!==e.pointerId)return;e.preventDefault();e.stopPropagation();release(item);endCapture();onChange();});
+  for(const event of ['pointercancel','lostpointercapture'])target.addEventListener(event,e=>{if(drag?.id===e.pointerId){stopDrag();onChange();}});
+  target.addEventListener('keydown',e=>{
+   if(!active()||![' ','Enter','Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+   e.preventDefault();e.stopPropagation();let d=data.items[i];
+   if(e.key==='Escape'){if(d.mode==='held')cancel(item);endCapture();onChange();return;}
+   if(e.key===' '||e.key==='Enter'){if(d.mode==='held')release(item);else{stopDrag();begin(item);}onChange();return;}
+   if(d.mode!=='held'){stopDrag();begin(item);d=data.items[i];}
+   move(item,d.x+(e.key==='ArrowLeft'?-.15:e.key==='ArrowRight'?.15:0),d.y+(e.key==='ArrowDown'?-.18:e.key==='ArrowUp'?.18:0));onChange();
   });
   return item;
  });
- function stopDrag(){
-  if(!drag)return;const old=drag;drag=null;old.grip.classList.remove('dragging');
-  if(old.grip.hasPointerCapture(old.id))old.grip.releasePointerCapture(old.id);
- }
  function active(){return !!(state.dropLanded&&state.centerRevealed);}
- function resizeTargets(){
-  const scale=layer.getBoundingClientRect().width/width||1,w=Math.max(74,46/scale),h=Math.max(50,46/scale);
-  items.forEach(({hitArea})=>{for(const [k,v]of Object.entries({x:-w/2,y:-h/2,width:w,height:h}))hitArea.setAttribute(k,v);});
+ function endCapture(){if(!drag)return;const old=drag;drag=null;if(old.target.hasPointerCapture(old.id))old.target.releasePointerCapture(old.id);}
+ function cancel(item){const d=data.items[item.i];if(d.mode==='held')data.items[item.i]=d.before||{mode:'rest'};}
+ function stopDrag(){items.forEach(cancel);endCapture();}
+ function begin(item){
+  const {o,i}=item,old=data.items[i];o.mesh.updateMatrixWorld(true);
+  data.items[i]={mode:'held',x:o.mesh.position.x,y:o.mesh.position.y+.85,angle:0,before:JSON.parse(JSON.stringify(old))};
+  move(item,data.items[i].x,data.items[i].y);
  }
- window.addEventListener('resize',resizeTargets);
- function needsFrame(){
-  const target=active()?1:0;
-  return Math.abs(data.lift-target)>.0001||(target&&data.angles.some((a,i)=>Math.abs(a-C.supportAngle(data.offsets[i]))>.0001));
+ function move(item,x,y){const d=data.items[item.i];d.x=Math.max(item.i?2.25:-7.9,Math.min(item.i?7.9:-2.25,x));d.y=Math.max(.5,Math.min(4.65,y));}
+ function pose(item,d){item.o.mesh.position.set(d.x,d.y,0);item.o.mesh.quaternion.copy(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),d.angle||0).multiply(item.yaw));item.o.mesh.updateMatrixWorld(true);}
+ function under(item,x,z){ray.set(new T.Vector3(x,-20,z),new T.Vector3(0,1,0));return ray.intersectObject(item.o.mesh,false)[0]?.point;}
+ function contacts(item){
+  const {standX:x,standZ:z,standY:y}=item;let best=null;
+  for(const [r,h]of [[TOP_RADIUS,STAND_HEIGHT],[.4,.1]])for(let j=-1;j<8;j++){
+   const a=j*Math.PI/4,px=x+(j<0?0:r*Math.cos(a)),pz=z+(j<0?0:r*Math.sin(a)),hit=under(item,px,pz);
+   if(hit){const delta=y+h-hit.y;if(!best||delta>best.delta)best={delta,point:hit,top:h===STAND_HEIGHT};}
+  }
+  return best;
  }
+ function constrain(item,d){
+  const mesh=item.o.mesh,floor=groundY(mesh)+.008;
+  mesh.position.y=Math.max(d.y,floor+(d.mode==='held'?.65:0));mesh.updateMatrixWorld(true);
+  const contact=contacts(item);
+  if(contact&&contact.delta>0)mesh.position.y+=contact.delta+.008;
+  mesh.updateMatrixWorld(true);
+  return {contact,grounded:mesh.position.y-(floor-.008)<=.014};
+ }
+ function release(item){
+  const d=data.items[item.i];if(d.mode!=='held')return;pose(item,d);
+  const floor=groundY(item.o.mesh)+.008,contact=contacts(item),cap=contact?.top&&d.y+contact.delta>floor+.01;
+  const target=Math.max(floor,contact?d.y+contact.delta+.008:-Infinity),lever=d.x+item.center.x-item.standX;
+  const result=C.placementOutcome(lever,!!cap,TOP_RADIUS),sign=lever>=0?1:-1;
+  // Tilt about the rim on the COM side, not around a point inside the material.
+  const rim=under(item,item.standX+sign*TOP_RADIUS,item.standZ)||contact?.point;
+  const pivot=rim?[rim.x,item.standY+STAND_HEIGHT,rim.z]:null;
+  const cp=rim?rim.clone().sub(item.o.mesh.position).toArray():null;
+  data.items[item.i]={mode:'lowering',x:d.x,y:d.y,angle:0,fromY:d.y,targetY:target,t:0,result,sign,pivot,contact:cp};
+ }
+ function tip(item,d,t){
+  const angle=-d.sign*Math.min(1.15,.10*t+1.8*t*t),p=C.supportPose(item.center.toArray(),d.contact,d.pivot,angle);
+  d.x=p.origin[0];d.y=p.origin[1];d.angle=angle;
+ }
+ function needsFrame(){return data.items.some(d=>d.mode==='lowering'||d.mode==='tipping');}
  function step(dt,immediate=false){
-  const factor=immediate?1:1-Math.exp(-Math.max(dt,0)/110),target=active()?1:0;
-  data.lift+=(target-data.lift)*factor;
-  if(Math.abs(data.lift-target)<.0001)data.lift=target;
-  data.angles.forEach((v,i)=>{
-   const t=C.supportAngle(data.offsets[i]);data.angles[i]=v+(t-v)*factor;
-   if(Math.abs(data.angles[i]-t)<.0001)data.angles[i]=t;
+  items.forEach(item=>{const d=data.items[item.i];
+   if(d.mode==='lowering'){
+    d.t+=dt;const fall=C.placementFall(d.fromY,d.targetY,d.t,immediate);d.y=fall.y;
+    if(fall.done){if(d.result==='tip'&&d.contact){d.mode='tipping';d.t=0;}else d.mode=d.result==='balanced'?'balanced':'fallen';}
+   }
+   if(d.mode==='tipping'){
+    // Both playback and reduced motion use small contact steps, independent of frame rate.
+    const count=immediate?100:Math.ceil(Math.max(0,dt)/(1000/120)),delta=immediate?1000/120:(count?dt/count:0);
+    for(let n=0;n<count;n++){
+     d.t+=delta;tip(item,d,d.t/1000);pose(item,d);
+     if(d.y<=groundY(item.o.mesh)+.013&&constrain(item,d).grounded)break;
+    }
+   }
   });
  }
  function apply(){
-  const shown=active();layer.style.display=shown?'':'none';legend.hidden=!shown;
-  resizeTargets();
-  items.forEach((item,i)=>{
-   const {o,baseX,center,probe,yaw,stand,pole,tip,foot,grip}=item,offset=data.offsets[i],lift=data.lift;
-   if(item.offset!==offset||!item.contact){
-    // Intersect the actual underside, never the bounding box.
-    ray.set(new T.Vector3(center.x+offset,-8,center.z),new T.Vector3(0,1,0));
-    const hit=ray.intersectObject(probe,false)[0];
-    if(!hit)throw Error('Support point must remain on the object surface');
-    item.contact=hit.point.clone();item.offset=offset;
+  const shown=active();layer.style.display=shown?'':'none';
+  items.forEach(item=>{
+   const {o,i,target,hit}=item,d=data.items[i];item.stand.visible=true;
+   if(d.mode!=='rest'){
+    pose(item,d);const {contact,grounded}=constrain(item,d);
+    item.standClearance=contact?Math.max(0,-contact.delta):null;
+    if(d.mode==='held')d.y=o.mesh.position.y;
+    if(d.mode==='tipping'&&grounded){
+     // Final contact must be on the ground; a rim-to-floor rest is allowed.
+     d.x=o.mesh.position.x;d.y=o.mesh.position.y;d.mode='fallen';
+    }
+    if(d.mode==='balanced'||d.mode==='fallen'){d.x=o.mesh.position.x;d.y=o.mesh.position.y;}
    }
-   // Clearance covers both solids at both ends of the allowed tilt/offset range.
-   const cp=item.contact,x=baseX+cp.x,ground=surface(x,cp.z),pivot=[x,ground+1.85,cp.z];
-   const pose=C.supportPose(center.toArray(),cp.toArray(),pivot,data.angles[i]);
-   const groundPosition=o.mesh.position.clone(),groundRotation=o.mesh.quaternion.clone();
-   o.mesh.position.lerpVectors(groundPosition,new T.Vector3(...pose.origin),lift);
-   const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),data.angles[i]).multiply(yaw);
-   o.mesh.quaternion.slerpQuaternions(groundRotation,q,lift);
-   o.mesh.updateMatrixWorld(true);
-   const actualCenter=o.mesh.localToWorld(new T.Vector3(...o.center));
-   const contactLocal=cp.clone().applyQuaternion(yaw.clone().invert());
-   const actualContact=o.mesh.localToWorld(contactLocal),tipHeight=actualContact.y-ground;
-   item.pivot.copy(actualContact);item.lever=actualCenter.x-actualContact.x;
-   item.contactError=lift===1?actualContact.distanceTo(new T.Vector3(...pivot)):0;
-   stand.visible=shown;
-   stand.position.set(actualContact.x,ground,actualContact.z);
-   foot.position.y=.06;pole.scale.y=Math.max(.01,tipHeight-.2);pole.position.y=(tipHeight-.2)/2;
-   tip.position.y=tipHeight-.175;
-   const [cx,cy]=screen(actualCenter),end=screen(new T.Vector3(actualCenter.x,surface(actualCenter.x,actualCenter.z)-.12,actualCenter.z));
-   item.line.setAttribute('d',`M${cx} ${cy+10}L${cx} ${Math.min(cy+62,end[1]-25)}`);
-   item.tail.setAttribute('d',`M${cx} ${cy+72}L${end[0]} ${end[1]+3}`);
-   item.hand.setAttribute('transform',`translate(${end[0]-4} ${end[1]+4}) scale(.72)`);
-   const [gx,gy]=screen(actualContact.clone().add(new T.Vector3(0,-.48,0)));
-   grip.setAttribute('transform',`translate(${gx} ${gy})`);
-   grip.setAttribute('aria-valuenow',Math.round(offset*100));
-   grip.setAttribute('aria-valuetext',offset===0?'支点在重心正下方':offset>0?'支点偏右':'支点偏左');
+   const held=d.mode==='held';target.classList.toggle('held',held);target.setAttribute('aria-pressed',String(held));
+   target.setAttribute('aria-disabled',String(!shown));target.setAttribute('tabindex',shown?'0':'-1');
+   target.setAttribute('aria-description',d.mode==='balanced'?'已放稳':d.mode==='fallen'?'已落下，可再次拎起':'拎起后放到旁边的矮支点上');
+   if(shown){
+    o.mesh.updateMatrixWorld(true);const b=o.mesh.geometry.boundingBox,points=[];
+    for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])points.push(screen(o.mesh.localToWorld(new T.Vector3(x,y,z))));
+    const scale=host.getBoundingClientRect().width/width||1,min=46/scale;
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys),w=Math.max(min,right-left),h=Math.max(min,bottom-top);
+    for(const [k,v]of Object.entries({x:(left+right-w)/2,y:(top+bottom-h)/2,width:w,height:h}))hit.setAttribute(k,v);
+   }
   });
  }
- function reset(){stopDrag();data.offsets.fill(0);data.angles.fill(0);data.lift=0;}
- function destroy(){stopDrag();window.removeEventListener('resize',resizeTargets);probeMaterial.dispose();layer.remove();legend.remove();}
- return {apply,step,needsFrame,stopDrag,reset,destroy,debug:()=>({lift:data.lift,dragging:!!drag,objects:items.map((item,i)=>({offset:data.offsets[i],angle:data.angles[i],lever:item.lever,contactError:item.contactError}))})};
+ function reset(){stopDrag();data.items=objects.map(()=>({mode:'rest'}));}
+ function destroy(){stopDrag();layer.remove();}
+ function debug(){return {dragging:data.items.some(d=>d.mode==='held'),lift:0,objects:items.map(item=>{
+  const d=data.items[item.i],center=item.o.mesh.localToWorld(new T.Vector3(...item.o.center)),standScreen=screen(new T.Vector3(item.standX,item.standY+STAND_HEIGHT,item.standZ));
+  return {mode:d.mode,angle:d.angle||0,position:item.o.mesh.position.toArray(),worldCenter:center.toArray(),lever:center.x-item.standX,stand:{x:item.standX,z:item.standZ,height:STAND_HEIGHT,radius:TOP_RADIUS,top:item.standY+STAND_HEIGHT,screen:standScreen},standClearance:item.standClearance,t:d.t||0};
+ })};}
+ return {apply,step,needsFrame,stopDrag,reset,destroy,debug};
 }
 window.GravitySupportView={mount};
 })();
@@ -40470,7 +40472,7 @@ function rockGeometry(){
 }
 function mount(host,state,{onLand=()=>{}}={}){
  host.classList.add('center-drop');host.setAttribute('role','group');
- host.setAttribute('aria-label','立体木块与不规则石块落到地球表面，点击眼睛可揭示重心和地球引力，拖动支点观察倾斜');
+ host.setAttribute('aria-label','立体木块与不规则石块落到地球表面，矮支点放在旁边；点击眼睛揭示重心，再拎起物品放到支点上');
  let renderer;
  try{renderer=new T.WebGLRenderer({alpha:true,antialias:true});}
  catch(e){host.textContent='当前设备无法显示立体场景，请启用 WebGL 后重试。';return {destroy(){},stop(){},resume(){},reveal(){},replay(){},debug:()=>({fallback:true})};}
@@ -40479,6 +40481,8 @@ function mount(host,state,{onLand=()=>{}}={}){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  host.append(renderer.domElement);
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-10.22,10.22,4.2,-4.2,.1,100);
+ // Leave room for outward tipping while preserving the orthographic aspect ratio.
+ camera.zoom=.88;camera.updateProjectionMatrix();
  camera.position.set(0,6,28);camera.lookAt(0,2.5,0);camera.updateMatrixWorld();
  scene.add(new T.HemisphereLight(0xe4f4ff,0x5e6144,.7));
  const key=new T.DirectionalLight(0xfff1d3,1.5);key.position.set(-5,12,9);key.castShadow=true;
@@ -40503,7 +40507,7 @@ function mount(host,state,{onLand=()=>{}}={}){
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  let raf=0,last=null,destroyed=false;
  state.dropElapsed??=0;
- const support=GravitySupportView.mount({host,scene,camera,objects,state,width:WIDTH,height:HEIGHT,radius:RADIUS,onChange:()=>{support.step(0,reduced());render();resume();}});
+ const support=GravitySupportView.mount({host,scene,camera,objects,state,width:WIDTH,height:HEIGHT,radius:RADIUS,groundY:contactY,onChange:()=>{support.step(0,reduced());render();resume();}});
  function contactY(mesh){
   const p=mesh.geometry.attributes.position,v=new T.Vector3();let required=-Infinity;
   for(let i=0;i<p.count;i++){
@@ -40545,7 +40549,7 @@ function mount(host,state,{onLand=()=>{}}={}){
   support.step(dt,reduced());render();
   if(!state.dropLanded||support.needsFrame())raf=requestAnimationFrame(frame);else last=null;
  }
- function stop(){cancelAnimationFrame(raf);raf=0;last=null;support.stopDrag();}
+ function stop(){cancelAnimationFrame(raf);raf=0;last=null;support.stopDrag();render();}
  function resume(){
   if(destroyed||raf||document.hidden)return;
   if(reduced()){land();support.step(0,true);render();return;}
@@ -40561,7 +40565,7 @@ function mount(host,state,{onLand=()=>{}}={}){
  render();
  // Delay mounting start until application controls have been appended.
  queueMicrotask(()=>{if(!destroyed)resume();});
- return {stop,resume,reveal,replay,destroy,debug:()=>({fallback:false,elapsed:state.dropElapsed,landed:!!state.dropLanded,revealed:!!state.centerRevealed,running:!!raf,lift:support.debug().lift,dragging:support.debug().dragging,objects:objects.map((o,i)=>({height:o.height,clearance:o.clearance,depth:o.depth,center:o.center,...support.debug().objects[i]}))})};
+ return {stop,resume,reveal,replay,destroy,debug:()=>({fallback:false,viewWidth:(camera.right-camera.left)/camera.zoom,elapsed:state.dropElapsed,landed:!!state.dropLanded,revealed:!!state.centerRevealed,running:!!raf,lift:support.debug().lift,dragging:support.debug().dragging,objects:objects.map((o,i)=>({height:o.height,clearance:o.clearance,depth:o.depth,center:o.center,...support.debug().objects[i]}))})};
 }
 window.CenterDropView={mount};
 })();
