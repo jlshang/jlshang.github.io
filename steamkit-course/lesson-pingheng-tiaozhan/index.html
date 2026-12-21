@@ -929,6 +929,159 @@ Apache License
    limitations under the License.
 
 -->
+<style id="sk-presentation-preview-style">
+/*
+ * STEAMKit 十讲 · 演示预览统一收拢层（2026-12-21）
+ * 只改变最底层工具栏的呈现：默认收起，左下角“⋯”展开为悬浮面板。
+ * 不改变课程正文、舞台比例、模型数据与原有按钮事件。
+ * 适用：空间大力士、陀螺稳稳转、盐粒的形状、吹出方形泡泡、
+ *       生命的螺旋楼梯、影子侦探、病毒的盔甲、屋顶的秘密。
+ */
+
+#presentationTools {
+  position: fixed !important;
+  left: max(12px, env(safe-area-inset-left)) !important;
+  bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  right: auto !important;
+  top: auto !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 10px !important;
+  z-index: 81 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 1px solid #8795ad55 !important;
+  border-radius: 50% !important;
+  background: #172237cc !important;
+  color: #d5ddea !important;
+  box-shadow: none !important;
+  line-height: 0 !important;
+  opacity: .48;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity .16s ease, color .16s ease, border-color .16s ease;
+}
+#presentationTools svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  fill: currentColor !important;
+  pointer-events: none;
+}
+#presentationTools:hover,
+#presentationTools:focus-visible,
+#presentationTools[aria-expanded="true"] {
+  opacity: 1;
+}
+#presentationTools[aria-expanded="true"] {
+  color: #ffb676 !important;
+  border-color: #e8742a !important;
+}
+
+/* 把各讲原有的底部工具栏从普通布局流中取出，作为同一个悬浮面板呈现。 */
+html[data-sk-preview] :is(#rail, #bar, footer.footer, footer.bottom, .shell > .controls) {
+  position: fixed !important;
+  left: max(12px, env(safe-area-inset-left)) !important;
+  right: max(12px, env(safe-area-inset-right)) !important;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px) !important;
+  top: auto !important;
+  z-index: 80 !important;
+  display: flex !important;
+  flex: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 1120px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 100px) !important;
+  margin: 0 auto !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  overflow: auto !important;
+  border: 1px solid #52627c !important;
+  border-radius: 16px !important;
+  background: #152036f5 !important;
+  color: #ebeff7 !important;
+  box-shadow: 0 8px 32px #0005 !important;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* 默认收起：不占舞台空间，也不进入辅助技术的可访问树。 */
+html[data-sk-preview]:not([data-sk-preview="open"]) :is(#rail, #bar, footer.footer, footer.bottom, .shell > .controls) {
+  display: none !important;
+}
+
+html[data-sk-preview] :is(#rail, #bar, footer.footer, footer.bottom, .shell > .controls) button {
+  min-height: 44px !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  touch-action: manipulation !important;
+}
+
+html[data-sk-preview] :is(#rail, #bar, footer.footer, footer.bottom, .shell > .controls) :is(#progress, progress, .player-progress, .progress-track) {
+  flex: 1 1 80px !important;
+  width: auto !important;
+  min-width: 60px !important;
+  max-width: 180px !important;
+  margin: 0 8px !important;
+}
+
+html[data-sk-preview] :is(#rail, #bar, footer.footer, footer.bottom, .shell > .controls) :is(.keys, .keyhints, .bar-shortcut, .key-caption) {
+  display: none !important;
+}
+
+/* 生命的螺旋楼梯的播放器由课程脚本动态生成；展开时让两组控制自然分排。 */
+html[data-sk-preview] .shell > .controls > .step-controls {
+  flex: 0 0 auto !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-sk-preview] .shell > .controls[data-sk-has-step] > .step-controls {
+  flex-basis: 100% !important;
+}
+
+/* 陀螺/屋顶原先把 74px 底栏写进了视口定位；预览收拢后把整屏还回舞台。 */
+html[data-sk-preview] body > #viewport {
+  inset: 0 !important;
+}
+
+/* 影子侦探的底栏原为块级容器，展开时让内部播放器行占满面板。 */
+html[data-sk-preview] footer.bottom > .player-row {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 900px) {
+  html[data-sk-preview] :is(#rail, #bar, footer.footer, footer.bottom, .shell > .controls) {
+    gap: 6px !important;
+    padding: 10px !important;
+  }
+  html[data-sk-preview] :is(#rail, #bar, footer.footer, footer.bottom, .shell > .controls) button {
+    padding: 10px 12px !important;
+  }
+  html[data-sk-preview] :is(#rail, #bar, footer.footer, footer.bottom, .shell > .controls) :is(#progress, progress, .player-progress, .progress-track) {
+    display: none !important;
+  }
+}
+
+</style>
+<script id="sk-presentation-preview-init">document.documentElement.dataset.skPreview="closed";</script>
 </head><body>
 <main id="viewport"><div id="stage"><article id="page"></article><div class="course-logo" role="img" aria-label="ZOMETOOL"></div><section id="directory" aria-label="课内目录" hidden></section><div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="放大图片" tabindex="0"><img alt=""></div></div></main>
 <nav id="bar" aria-label="课件播放器"><button id="previous">← 上一页</button><span id="page-count"></span><button id="next">下一页 →</button><progress id="progress"></progress><button id="directory-button" aria-pressed="false">目录</button><button id="notes-button">讲师备注</button><button id="sound-button" aria-pressed="true">声音：开</button><button id="fullscreen">全屏</button><span class="bar-shortcut">← → 翻页 · 空格推进</span></nav>
@@ -3951,4 +4104,233 @@ function render(newPage=false){dropView?.destroy();dropView=null;huntView?.destr
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{cancelTrial();stopMassDrag();stopCelebration();if(L.pages[index].kind==='balance')render();pool.forEach(x=>x.view.stop(!hasRestingPose()));if(document.hidden||!$('#directory').hidden||$('#notes').open)return;dropView?.resume();pool.slice(0,active).forEach(x=>{if(x.view.pressureModel)x.view.setPressure(!!state().pressed,false)})});
  window.LessonApp={go,step,reset,debug:()=>({id:L.pages[index].id,index,buildFirst,order:L.pages.map(p=>p.id),state:state(),records,sound,massDragging:!!solidView?.state().dragging,solid:solidView?.state()||null,hunt:huntView?.debug()||null,drop:dropView?.debug()||null,timerRunning:!!timerInterval,viewers:pool.slice(0,active).map(x=>({model:x.view.id,fallback:x.view.no3d,camera:x.view.capture(),running:x.view.running,pose:x.view.lastPose,pivotError:x.view.pivotError(),entering:!!x.view.entering,support:x.view.supportDragState?{point:x.view.supportDragState.data.local,distance:x.view.supportDragState.distance,dragging:!!x.view.supportDragState.dragging,revealed:x.view.supportDragState.revealed}:null,bounds:x.view.bounds()}))})};render(true);startEntrance();
 })();
-</script></body></html>
+</script><button id="presentationTools" type="button" aria-label="展开演示工具" aria-expanded="false" title="演示工具（T）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+<script id="sk-presentation-preview-runtime">
+/*
+ * STEAMKit 十讲 · 演示预览统一收拢层（2026-12-21）
+ * 复用第一讲的交互约定：左下角“⋯”开合、4.5 秒自动收起、Esc 收起、T 开合。
+ * 只控制工具栏显隐；原有翻页、目录、讲师备注、声音、全屏与页内互动全部走原实现。
+ * 动态重建的工具栏（生命的螺旋楼梯）通过轻量轮询重新绑定，不缓存旧节点。
+ */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const trigger = document.getElementById('presentationTools');
+  if (!trigger || root.dataset.skPreviewBound === '1') return;
+  root.dataset.skPreviewBound = '1';
+
+  const BAR_SELECTOR = '#rail, #bar, footer.footer, footer.bottom, .shell > .controls';
+  const COUNTER_SELECTOR = '#count, #pagecount, #page-counter, #page-count, #pageCounter, .status, .counter';
+  const EDITABLE = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+  const NAV_KEYS = ['arrowleft', 'arrowright', 'pageup', 'pagedown', 'home', 'end', ' '];
+  const KEEP_OPEN_IDS = new Set([
+    'btnSound', 'sound', 'sound-button', 'soundBtn',
+    'btnFull', 'full', 'fullscreen', 'fullscreen-button', 'fullBtn'
+  ]);
+
+  let bar = null;
+  let counter = null;
+  let hideTimer = 0;
+  let holdingTool = false;
+  let syncTimer = 0;
+  let counterObserver = null;
+
+  const isOpen = () => root.dataset.skPreview === 'open';
+  const getBar = () => document.querySelector(BAR_SELECTOR);
+
+  function elementVisible(el) {
+    if (!el) return false;
+    if (el.tagName === 'DIALOG') return el.open;
+    if (el.hidden) return false;
+    const style = getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  }
+
+  function overlayOpen() {
+    if (root.classList.contains('gate-locked')) return true;
+    const candidates = document.querySelectorAll(
+      'dialog[open], #notes, #overview, #directory, #lightbox, .panel, .player-overview, [role="dialog"], [aria-modal="true"]'
+    );
+    for (const el of candidates) {
+      if (elementVisible(el)) return true;
+    }
+    return false;
+  }
+
+  function requestStageFit() {
+    // Make sure the original course fit logic centers the unchanged 16:9 stage.
+    dispatchEvent(new Event('resize'));
+    requestAnimationFrame(() => dispatchEvent(new Event('resize')));
+  }
+
+  function scheduleHide() {
+    clearTimeout(hideTimer);
+    hideTimer = 0;
+    if (!isOpen()) return;
+    hideTimer = setTimeout(() => {
+      hideTimer = 0;
+      if (!isOpen()) return;
+      // Never hide a tool a keyboard user is still operating.
+      const focusedInside = !!bar && bar.contains(document.activeElement);
+      if (holdingTool || focusedInside) scheduleHide();
+      else closeTools();
+    }, 4500);
+  }
+
+  function closeTools(returnFocus = false) {
+    clearTimeout(hideTimer);
+    hideTimer = 0;
+    const focusedInside = !!bar && bar.contains(document.activeElement);
+    if (isOpen()) {
+      root.dataset.skPreview = 'closed';
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-label', '展开演示工具');
+      requestStageFit();
+    }
+    if (returnFocus || focusedInside) trigger.focus({ preventScroll: true });
+  }
+
+  function openTools() {
+    syncTarget();
+    if (!bar) return;
+    root.dataset.skPreview = 'open';
+    trigger.setAttribute('aria-expanded', 'true');
+    trigger.setAttribute('aria-label', '收起演示工具');
+    requestStageFit();
+    scheduleHide();
+  }
+
+  function toggleTools() {
+    if (isOpen()) closeTools();
+    else openTools();
+  }
+
+  function observeCounter() {
+    if (counterObserver) counterObserver.disconnect();
+    counter = null;
+    if (!bar || typeof MutationObserver === 'undefined') return;
+    counter = bar.querySelector(COUNTER_SELECTOR);
+    if (!counter) return;
+    counterObserver = new MutationObserver(() => {
+      if (isOpen()) closeTools();
+    });
+    counterObserver.observe(counter, { childList: true, characterData: true, subtree: true });
+  }
+
+  function syncTarget() {
+    const next = getBar();
+    if (next !== bar) {
+      // 生命的螺旋楼梯每次换页/步骤都会重建 .controls；视为翻页并收起。
+      if (isOpen() && bar) closeTools();
+      bar = next;
+      if (bar) {
+        if (!bar.id) bar.id = 'presentationToolbar';
+        trigger.setAttribute('aria-controls', bar.id);
+        const steps = bar.querySelector(':scope > .step-controls');
+        if (steps) bar.toggleAttribute('data-sk-has-step', steps.childElementCount > 0);
+      }
+      observeCounter();
+    } else if (bar) {
+      const steps = bar.querySelector(':scope > .step-controls');
+      if (steps) {
+        const hasStep = steps.childElementCount > 0;
+        if (bar.hasAttribute('data-sk-has-step') !== hasStep) bar.toggleAttribute('data-sk-has-step', hasStep);
+      }
+    }
+  }
+
+  trigger.addEventListener('click', toggleTools);
+
+  document.addEventListener('pointerdown', event => {
+    const target = event.target;
+    if (target.closest('#presentationTools')) return;
+    if (isOpen() && bar && bar.contains(target)) {
+      holdingTool = true;
+      scheduleHide();
+      return;
+    }
+    if (isOpen()) closeTools();
+  }, true);
+
+  document.addEventListener('pointermove', event => {
+    if (isOpen() && bar && bar.contains(event.target)) scheduleHide();
+  }, { capture: true, passive: true });
+
+  for (const type of ['pointerup', 'pointercancel']) {
+    document.addEventListener(type, () => {
+      if (!holdingTool) return;
+      holdingTool = false;
+      scheduleHide();
+    }, true);
+  }
+
+  document.addEventListener('focusin', event => {
+    if (isOpen() && bar && bar.contains(event.target)) scheduleHide();
+  }, true);
+  document.addEventListener('focusout', () => {
+    if (isOpen()) scheduleHide();
+  }, true);
+
+  document.addEventListener('click', event => {
+    if (!isOpen() || !bar || !bar.contains(event.target)) return;
+    const control = event.target.closest('button, a');
+    if (!control) return;
+    if (KEEP_OPEN_IDS.has(control.id) || ['sound', 'fullscreen'].includes(control.dataset.action)) {
+      scheduleHide();
+      return;
+    }
+    // Let the course's own handler finish first, then collapse the panel.
+    setTimeout(() => {
+      if (isOpen()) closeTools();
+    }, 0);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.target.closest && event.target.closest(EDITABLE)) return;
+    const key = event.key.toLowerCase();
+    if (key === 'escape') {
+      closeTools();
+      return;
+    }
+    if (key === 't' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      toggleTools();
+      return;
+    }
+    if (isOpen()) scheduleHide();
+    if (overlayOpen() && NAV_KEYS.includes(key)) {
+      // Space still activates a focused close/directory button normally.
+      if (key === ' ' && event.target.closest && event.target.closest('button')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+
+  addEventListener('blur', () => {
+    holdingTool = false;
+    closeTools();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      holdingTool = false;
+      closeTools();
+    }
+  });
+
+  // Initialize as collapsed and keep the reference fresh for dynamically rebuilt toolbars.
+  root.dataset.skPreview = 'closed';
+  trigger.setAttribute('aria-expanded', 'false');
+  syncTarget();
+  syncTimer = setInterval(() => {
+    syncTarget();
+    if (isOpen() && overlayOpen()) closeTools();
+  }, 200);
+  requestStageFit();
+})();
+
+</script>
+<!-- /STEAMKit 十讲 · 演示预览统一收拢层（2026-12-21） -->
+</body></html>
