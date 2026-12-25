@@ -418,6 +418,15 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--orange);outline
 .science-talk h2,.science-talk h3{margin:0;font:400 44px/1.3 var(--display);color:var(--paper)}
 .science-talk h2{left:106.7px;top:106.7px;font-size:53.3px;line-height:61.3px}
 .science-talk .z3dmini{width:340px;height:190px;position:relative}
+
+/* Paired geometry and force experiments share a 1600 x 900 stage. */
+.stability-title{position:absolute;left:106.7px;top:106.7px;margin:0;color:var(--ink);font:400 53.3px/61.3px var(--display)}
+.ssslab svg,.force-lab svg{display:block;width:100%;height:100%;overflow:visible;touch-action:none}
+.ssslab,.force-lab{left:107px;top:250px;width:1386px;height:520px}
+.force-slide .push-right{touch-action:manipulation;display:grid;place-items:center}
+.force-slide .push-right::before{content:none}
+.force-slide .push-right svg{display:block;width:42px;height:42px;pointer-events:none}
+.force-slide .push-right:active .force-push-arrow{transform:translateX(2px)}
 </style>
 
 <div id="app">
@@ -514,9 +523,20 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--orange);outline
 <div class="el sp in-pop" style="left:110px;top:300px;width:900px;height:300px"><div class="tx" style="justify-content:center;padding:0"><p style="text-align:left;line-height:1.35"><span style="font-size:76px;color:#FBF6EC;font-family:var(--display);font-weight:900">为什么三角形是</span><br><span style="font-size:96px;color:#FFC60A;font-family:var(--display);font-weight:900">稳定性之王</span><span style="font-size:96px;color:#FBF6EC;font-family:var(--display);font-weight:900">呢？</span></p></div></div>
 <div class="el pic in-pop d3 floaty tap" style="left:1020px;top:230px;width:520px;height:440px"><img class="im" src="a/image13.webp" alt="" draggable="false" style="width:520px;height:440px;left:0;top:0;object-fit:contain"></div>
 </section>
-<section class="slide" data-n="25" style="background:#FBF6EC"  hidden>
-<div class="el sp " data-k="0"  style="left:106.7px;top:106.7px;width:1802.7px;height:61.3px;"><div class="tx" style="justify-content:flex-start;padding:0.0px 0.0px 0.0px 0.0px;white-space:nowrap;"><p style="text-align:left;line-height:61.3px;"><span style="font-size:53.3px;color:#1E2A44;font-family:var(--display);font-weight:400;">稳定性原理：三条边一定，形状就锁住了</span></p></div></div>
-<div class="el ssslab" style="left:107px;top:250px;width:1386px;height:520px"></div><div class="ctl"><button class="go ptri" aria-label="推三角形" title="推三角形">推三角形</button><button class="go pquad" aria-label="推四边形" title="推四边形">推四边形</button><button class="again preset" aria-label="重来" title="重来">重来</button></div>
+<section class="slide" data-n="25" style="background:#FBF6EC" hidden>
+<h2 class="stability-title" data-k="0">稳定性原理（几何形状）</h2>
+<div class="el ssslab"></div><div class="ctl"><button class="go ptri" aria-label="推三角形" title="推三角形">推三角形</button><button class="go pquad" aria-label="推四边形" title="推四边形">推四边形</button><button class="again preset" aria-label="重来" title="重来">重来</button></div>
+</section>
+<section class="slide force-slide" data-n="25.5" style="background:#FBF6EC" hidden>
+<h2 class="stability-title" data-k="0">稳定性原理（物理受力）</h2>
+<div class="el force-lab"></div>
+<div class="ctl"><button class="go push-right" type="button" aria-label="向右推" title="向右推（P）">
+  <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+    <path class="force-push-arrow" fill="var(--orange)" d="M5 17.5H17V10L31 22 17 34V26.5H5a4.5 4.5 0 0 1 0-9Z"/>
+    <path stroke="#2F6BD8" stroke-width="5" d="M36 7V37"/>
+    <g fill="white" stroke="var(--ink)" stroke-width="2.6"><circle cx="36" cy="7" r="4.3"/><circle cx="36" cy="37" r="4.3"/></g>
+  </svg>
+</button></div>
 </section>
 <section class="slide" data-n="26" style="background:#FBF6EC"  hidden>
 <div class="el sp " data-k="3"  style="left:283.1px;top:715.2px;width:393.7px;height:59.1px;"><div class="tx" style="justify-content:flex-start;padding:0.0px 0.0px 0.0px 0.0px;"><p style="text-align:center;line-height:1.20;"><span style="font-size:36.7px;color:#1E2A44;font-family:var(--body);font-weight:900;">正方形</span></p></div></div>
@@ -617,7 +637,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--orange);outline
     <div id="overview" hidden></div>
   </div></div>
   <nav id="rail" aria-label="翻页和工具">
-    <button id="prev">← 上一页</button><span id="count">1 / 29</span><button id="next">下一页 →</button>
+    <button id="prev">← 上一页</button><span id="count">1 / 30</span><button id="next">下一页 →</button>
     <div id="progress"><i></i></div>
     <button id="btnGrid" aria-pressed="false">目录</button>
     <button id="btnNotes" aria-pressed="false">讲师备注</button>
@@ -626,7 +646,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--orange);outline
     <span class="keys">← → 翻页 · P 推一下 · N 备注 · G 目录 · F 全屏</span>
   </nav>
 </div>
-<script>const META=[{"n": 1, "title": "空间大力士", "sec": "开场", "notes": "开场 30 秒。话术：欢迎来到 SteamKit！今天这一节叫「空间大力士」。什么样的形状最能扛、最不怕推？今天我们自己动手，找出「稳定性之王」，最后还要亲自造一座桥。"}, {"n": 4, "title": "它们都用到了哪个图形？", "sec": "开场", "notes": "桥梁欣赏 + 提问（约 2 分钟），原来的 3 页合成了这 1 页。\n先带孩子看一圈：苏格兰福斯铁路桥（1890 年通车，今天还在跑火车）、桁架桥、南京长江大桥（1968 年通车）、钱塘江大桥（1937 年建成）、英国旧铁路桥（现在是步行道）、加拿大魁北克大桥。照片可以点一下放大，看清钢架。\n话术：中国的、外国的，新的、一百多年前的，请盯着钢架看：它们都用到了哪个图形？请孩子先在评论区说。\n点右下角的眼睛或按 P，六张原图上会同时描出三角形。请孩子沿着黄色边框指一圈，再找找别处有没有大小、方向不同的三角形。追问：这么多大桥为什么偏偏用三角形？\n图片：Wikimedia Commons。南京长江大桥 Juan Gutierrez Andres（CC BY-SA 4.0）、魁北克大桥 Sébastien Savard（CC BY-SA 2.5），桁架桥为公有领域。"}, {"n": 6, "title": "1", "sec": "第一部分 · 为什么是三角形", "notes": "进入第一部分，10 秒过渡。话术：工程师造桥为什么都爱用三角形？今天我们自己当小工程师，动手找答案。"}, {"n": 6.5, "title": "什么样的图形最不怕推？", "sec": "第一部分 · 为什么是三角形", "notes": "【新增页 · 开放回答】这一页只问不答，给孩子留足思考和表达的时间（约 2 分钟）。\n话术：什么样的图形最不怕推？先想一想，再在评论区说说你的猜想，能说出理由就更棒了！\n孩子说一个，老师就在下面的框里记一个：点 ▲（或点进输入框）弹出常见图形，直接选；孩子说了别的（比如星形、梯形），就直接打字，点上传按钮。同一个答案再记一次，会显示 ×2、×3。\n收尾话术：这些都是大家的猜想，到底谁最厉害？我们请几位选手上场，用手推一推就知道了！\n提示：先不评价对错，鼓励说理由（“因为它尖尖的”“因为大桥上很多”都要肯定）。点「清空」可以重来。"}, {"n": 7, "title": "三角形？四边形？五边形？谁会是稳定性之王呢？", "sec": "第一部分 · 为什么是三角形", "notes": "先投票，不揭晓。话术：三角形、四边形、五边形，三个选手都来了，谁会是稳定性之王呢？请在评论区投票。（三个卡通选手可以点一点，会有反应。）\n接下来分两个回合比一比：第一回合三角形对正方形，第二回合三角形对五边形。"}, {"n": 8, "title": "Round 1", "sec": "第一部分 · 为什么是三角形", "notes": "第一回合：三角形 vs 正方形。话术：先请两位选手上场，我们用手推一推，看谁更不怕推。"}, {"n": 9, "title": "动手搭：三角形和正方形", "sec": "第一部分 · 为什么是三角形", "notes": "【可旋转 3D】正方形先出场，接着三角形正对着摆好出场；两个模型分开，各自都能拖动旋转、滚轮/双指放大缩小；点「回正面」两个一起复位。\n接下来我们先搭三角形和四边形，三角形孔朝上的时候是三角形，长方形孔朝上的时候是正方形。"}, {"n": 10, "title": "推一推①：竖着压", "sec": "第一部分 · 为什么是三角形", "notes": "【可推的模型】拖「力气」滑块选力气，点「推一下！」（或直接用手拖动模型）：正方形和三角形同时被从顶上往下压。正方形的表情会从淡定变成着急、慌张，三角形一直很镇定。点「再来」复原，可以换个力气再推一次。建议顺序：孩子先在桌上自己推，说出手感，老师再在屏幕上推给大家看。\n一只手按住底下那根棍，另一只手从顶上往下压。哪个硬？哪个晃？轻轻用力就够了。\n【说一说】推完请一两个孩子开麦或在评论区说手感：哪个硬？哪个晃？老师复述，鼓励用自己的话说。"}, {"n": 12, "title": "推一推②：横着推", "sec": "第一部分 · 为什么是三角形", "notes": "【可推的模型】拖「力气」滑块选力气，点「推一下！」（或直接用手拖动模型）：正方形和三角形同时被从侧面横着推。正方形的表情会从淡定变成着急、慌张，三角形一直很镇定。点「再来」复原，可以换个力气再推一次。建议顺序：孩子先在桌上自己推，说出手感，老师再在屏幕上推给大家看。\n这次从侧面横着推，眼睛盯着棍子，看它弯没弯。\n预期：正方形整个往旁边晃，竖棍会弯；三角形整体不晃，只是被推的那根棍会被按弯一点点（推在棍子中间，不是推在球上）。\n【说一说】推完请一两个孩子开麦或在评论区说手感：哪个硬？哪个晃？老师复述，鼓励用自己的话说。"}, {"n": 14, "title": "推一推③：斜着推一个角", "sec": "第一部分 · 为什么是三角形", "notes": "【可推的模型】拖「力气」滑块选力气，点「推一下！」（或直接用手拖动模型）：正方形和三角形同时被斜着推一个角。正方形的表情会从淡定变成着急、慌张，三角形一直很镇定。点「再来」复原，可以换个力气再推一次。建议顺序：孩子先在桌上自己推，说出手感，老师再在屏幕上推给大家看。\n按住底边，两个形状都从左上方斜着往下推：正方形推左上角，三角形推顶点，方向一样。哪个会动？\n预期：正方形会晃；三角形不动。\n【说一说 · 三次推完小结】请三四个孩子说说推的感受：两个的手感有什么不同？哪个更结实？哪个容易变形？\n常见回答：正方形横着推、斜着推都会晃，竖着的棍子会弯；三角形不管从哪个方向推都很硬。如果有孩子说“三角形也动了一点点”，一定要表扬：这是很仔细的观察！讲稳定性原理时再回答。"}, {"n": 17, "title": "刚才发生了什么？", "sec": "第一部分 · 为什么是三角形", "notes": "动画自动循环（变形放大示意）：左边推正方形，右边推三角形，竖着压、横着推、斜着推一个角，轮流来。唤起孩子刚才亲手推的记忆。\n话术：还记得刚才推正方形的感觉吗？我们把它放大、放慢看一看。竖着压，顶上的棍子被压弯一点；横着推，整个晃了，竖着的棍子弯成了 S 形；斜着推一个角，也晃了。三角形呢？纹丝不动。和你刚才的手感一样吗？\n先问「第一回合谁赢了？」，再点「揭晓！」：正方形吓得直发抖，三角形骄傲地站着。（两个角色都可以点一点。）"}, {"n": 20, "title": "猜想：五边形会更稳定还是更不稳定？拼搭出来试一试！", "sec": "第一部分 · 为什么是三角形", "notes": "【可旋转 3D】入场时模型慢慢转一圈亮相；之后可以拖动模型，从各个角度看，滚轮/双指可放大缩小；点「回正面」复位。\n先猜，不急着揭晓。\n三角形很稳，正方形会晃。那边更多的五边形呢？会更稳，还是更不稳？\n可以动手验证：5 个白球、5 根长蓝棍连成五边形（五边形孔朝上），立在桌上推一推。\n预期：五边形也会晃，而且常常比正方形晃得更厉害。"}, {"n": 21, "title": "Round 2", "sec": "Round 2", "notes": "第二回合：三角形 vs 五边形。孩子刚才已经搭了五边形、推过了，话术：五边形边更多，它能打败三角形吗？我们放大看一看。"}, {"n": 22, "title": "刚才发生了什么？", "sec": "Round 2", "notes": "动画自动循环（变形放大示意）：左边推三角形，右边推五边形。三角形不管怎么推都不变形；五边形一推就歪，晃得比正方形还厉害。\n话术：和你刚才推五边形的手感一样吗？边越多，是不是越稳？不是！五边形反而更容易变形。\n先问「第二回合谁赢了？」，再点「揭晓！」：五边形哭着背上小包袱走了，三角形骄傲地站着。（两个角色都可以点一点。）"}, {"n": 24, "title": "稳定性之王", "sec": "Round 2", "notes": "宣布结果（页面会撒花）：三角形、正方形、五边形，一样的球、一样长的棍子，两个回合推下来，不管从哪个方向推，三角形都不变形，它就是稳定性之王！正方形和五边形都会晃。画面居中。点一下三角形国王有音效。\n请孩子跟着说一遍：三角形最稳定！所以大桥都爱用三角形。"}, {"n": 24.5, "title": "为什么三角形是稳定性之王呢？", "sec": "原理和改造", "notes": "抛出问题，10 秒过渡，先别讲答案。话术：三角形明明和正方形、五边形一样，都是球和棍子搭的，为什么只有它推不动？请孩子先在评论区猜一猜。下一页我们用数学来找答案：三角形和四边形到底差在哪儿？"}, {"n": 25, "title": "稳定性原理：三条边一定，形状就锁住了", "sec": "原理和改造", "notes": "【可互动】三角形为什么推不动？这一页用数学讲清楚：三条边一定，形状就锁住了。\n① 点「推三角形」（或直接拖最上面的顶点）：顶点想往旁边跑，红色虚线提示：要到那里，一条边得变长、一条边得变短。可边的长度是固定的，所以动不了。\n话术：三条边的长度定了，三角形就只能有这一种样子，数学上叫「边边边」（SSS）。想让它变形，除非把边拉长或压短，所以它推不动。\n② 点「推四边形」（或拖上面的顶点）：四条边一条都没变长变短，可角从 90° 变成了 60 多度、110 多度。留下的淡蓝影子，都是同样四条边拼出来的不同形状。\n话术：四边形的四条边都不变，形状还能变，所以一推就歪。五边形能变的方式更多，所以更晃。\n回答「三角形也动了一点点」：数学上的三角形一点都不能动，可真的棍子会被压弯一丁点，插在球里的地方也有一点点松，所以手里的三角形会动一丁点，比四边形的晃动小得多。\n点「重来」复原。"}, {"n": 26, "title": "如果要用这些图形，如何更稳定？", "sec": "原理和改造", "notes": "【情景 + 加棍子 + 推一推实验】把上一页的原理用起来（约 5 分钟）。\n情景话术（读页面标题）：正方形和五边形想当大桥的零件，可一推就歪，怎么办？上一页我们发现：边定了，角还能变。只许加棍子，不许换形状，你会把棍子加在哪里？\n① 先点「推一推」（或按 P）：两个都晃起来，提示「晃起来了！再想想办法」。\n② 请孩子说办法（评论区或在纸上画），再请孩子指挥，老师在屏幕上加棍子：点一个球（亮起黄圈），再点另一个球，就加上一根绿棍；点一下绿棍可以拿掉。\n· 正方形加 1 根对角线 → 切成 2 个三角形。\n· 五边形只加 1 根 → 提示「还有一块不是三角形」；从同一个球出发再加 1 根 → 切成 3 个三角形。\n· 两根棍子交叉 → 提示「中间没有球连着」，引导孩子从同一个球出发。\n也可以直接点「加棍子」：正方形加上 1 根长绿棍，五边形从顶上的球出发加上 2 根（长蓝棍 + 中蓝棍，中间接一个白球），和孩子手里搭的一样。\n③ 再点「推一推」验证：切成三角形的纹丝不动，撒花庆祝；还没切完的照样晃。\n话术：为什么切成三角形就稳了？每个三角形三条边都定了，被锁住了；三角形一块挨一块，整个形状也就锁住了。\n孩子动手：正方形拿 1 根长绿棍（长蓝棍正方形的对角线，正好是一根长绿棍），斜着连住两个对角。五边形从同一个顶点出发，连到对面的两个顶点；五边形的对角线是边长的 1.618 倍（黄金比例），一根长蓝棍不够长，要用一根长蓝棍和一根中蓝棍，中间用一个白球接起来（长棍那头接在出发的顶点上）。连好后推一推。\n追问：三角形要加几根？0 根。正方形 1 根，五边形 2 根。那六边形呢？请孩子在纸上画一画……3 根！规律：边数减 3。\n点「重来」清空。"}, {"n": 28, "title": "切成三角形，真的有人这么做", "sec": "原理和改造", "notes": "紧接着刚才加斜棍，看真实运用。\n话术：刚才我们发现，正方形加一根斜棍、切成三角形就不歪了。你看，农场的木门钉一根斜木条，伦敦老储气罐的钢架每一格拉一个「×」，都是这个办法。\n追问：为什么都斜着放？横着放、竖着放行不行？引导：只有斜着放，才能把四边形切成三角形；横的竖的只是切成更小的长方形，还是会歪。"}, {"n": 29, "title": "2", "sec": "第二部分 · 亲自造一座桥", "notes": "进入第二部分。\n知道了三角形的秘密，我们来当一回工程师，亲自造一座能走的桥！"}, {"n": 30, "title": "第 1 步：搭一个绿色等边三角形", "sec": "第二部分 · 亲自造一座桥", "notes": "【可旋转 3D】入场会先转一圈亮相；之后拖动模型，从各个角度看，滚轮/双指可放大；点「回正面」复位。孩子搭好后点「搭好啦！」撒花庆祝。\n搭桥先从最稳的形状开始：用 3 根长绿棍，搭一个等边三角形，平放在桌上推一推，稳不稳？稳！它待会儿就是四棱锥的一个侧面。\n零件：搭桥全程用长绿棍，一座三节的桥共用白球 11 个、长绿棍 24 根（按套件说明，长绿棍有 48 根，够用；课前核对）。\n提示：绿棍插五边形的孔；先插好底边，再从两头找能汇到一起的孔，碰不到就转一转小球。\n【按钮】右下角加号是「支架」：点一下，三角形上会出现 3 根互相垂直的中蓝棍，三根端点正好连成现在这个绿三角形，帮孩子看清怎么搭。再点一次收起。回正面复位视角。「搭好啦」撒花庆祝。下一页始终翻页。"}, {"n": 31, "title": "第 2 步：变成四棱锥", "sec": "第二部分 · 亲自造一座桥", "notes": "【可旋转 3D】入场会先转一圈亮相；之后拖动模型，从各个角度看，滚轮/双指可放大；点「回正面」复位。孩子搭好后点「搭好啦！」撒花庆祝。\n把刚才的三角形斜着立起来，它的底边就是正方形的一条边。在桌上把底边接成一个正方形，这就是桥的走道。\n正方形新的两个角，各插一根绿棍斜着往上，都汇到三角形的顶点上。搭好了推一推底下的正方形：还歪吗？不歪了！因为四个侧面都是三角形，把正方形撑住了。这个形状叫四棱锥，就是我们空间桥的第一节。\n提示：斜棍要从正方形“里面那一圈”的孔往上插，才能汇到一起。\n【按钮】右下角加号是「支架」：点一下，棱锥里面会出现底面正方形的两条对角线（4 根中蓝棍交于中心）和一根竖直通到顶点的中蓝棍。再点一次收起。回正面复位视角。「搭好啦」撒花庆祝。下一页始终翻页。"}, {"n": 32, "title": "第 3 步：再拼两节", "sec": "第二部分 · 亲自造一座桥", "notes": "【可旋转 3D】入场会先转一圈亮相；之后拖动模型，从各个角度看，滚轮/双指可放大；点「回正面」复位。孩子搭好后点「搭好啦！」撒花庆祝。\n现在让桥再长两节。沿着走道的方向，再接出一个正方形；在新正方形上再立一个四棱锥；最后把两个尖用一根绿棍连起来。这样再做一次，桥就有三节了。\n好，看看两个四棱锥中间，多出来的那个空格是什么形状？数一数它有几个面……4 个面，全是三角形，是一个倒过来的三角锥，就是贝尔最爱的四面体！原来我们的桥，就是四棱锥和三角锥一个挨一个拼起来的，所以底下是平的能走路，上面也是平的。\n拿起来压一压，是不是很结实？再接下去，就是一座长长的空间桥，和印度那座真桥是同一种结构。"}, {"n": 33, "title": "稳定性测试", "sec": "第二部分 · 亲自造一座桥", "notes": "【挂砝码实验】左边是一格一格的长方形桥，右边是一格一格的三角形空间桥。点右下角加号，两座桥同时多挂 1 kg。上面一条进度条表示重量。桥用的是 vZome 真实零件（白球 + 蓝棍 / 绿棍），按真实比例画：箱子桥一格是正方形，空间桥一格是等边三角形。箱子桥会越挂越弯，空间桥几乎不动。点重来复原。\n话术：为什么空间桥不弯？因为它全是三角形，每个三角形都被三条边锁住了！"}, {"n": 34, "title": "真的有人这样造桥：印度「四面体桥」", "sec": "生活中的三角形", "notes": "这座桥叫「四面体桥」（The Tetrahedron），在印度加尔各答管理学院（IIM Calcutta）校园里，设计师是 Christopher Benninger 事务所；\n2011 年建成，长约 43 米，跨过校园里的池塘，用钢管一个接一个连成四面体。\n你们刚才搭的那一段，真的有人把它放大，用钢管造成了一座桥！从正面看是三角形，从侧面看是一排三角形，走进去，三角形一直排到远处。和你手里的比一比：一样的是全是三角形；不一样的是它用钢管、焊在一起，而且长得多。"}, {"n": 35, "title": "更多三角形的运用", "sec": "生活中的三角形", "notes": "更多三角形的运用：三张图一样大、并排居中。从左到右：输电铁塔、埃菲尔铁塔、老房子屋顶。点图可以放大看钢架。\n话术：不光是大桥，高高的塔、房子的屋顶，也都是一格一格的三角形。请盯着这张输电铁塔：你能数出多少个三角形？工程师为什么偏偏用三角形？换成正方形、五边形，行不行？（请孩子用今天学的话回答：三角形最稳定，正方形、五边形会变形。）\n输电铁塔会作为课后挑战2，回家用 Zometool 搭一座。\n图片：输电铁塔 Wikimedia Commons，Millepertuis Zhong（CC BY-SA 4.0）。"}, {"n": 38, "title": "课后挑战1：搭建不同的桥，测试稳定性并逐步改造", "sec": "试试看", "notes": "课后挑战1：回家搭建不同的桥，推一推、压一压，测试稳定性，再逐步改造，看能不能搭得更稳。页面上两座桥是参考造型，可以照着搭，也可以自己设计。下周带来分享：哪一座更稳？你是怎么改造的？\n页面左下角小字：以上造型来自 Zometool APP 造型库。"}, {"n": 39, "title": "课后挑战2：搭建稳定的塔吊和输电电塔", "sec": "试试看", "notes": "课后挑战2：对照页面上的 Zometool 模型（左边塔吊、右边高压塔），回家搭一座。塔身尽量用三角形格子。做不完的带回家继续，下周带来分享。\n感谢 Zometool 发烧友宁宁酱为造型提供创意。"}, {"n": 40, "title": "课后挑战3：拿着Zometool 讲出来", "sec": "试试看", "notes": "请孩子拿着自己的作品，指着模型，把三段话连起来讲给家人听。先听孩子说，再根据需要提示，不必背答案。\n① 我试了……回忆竖着压、横着推、斜推一个角，比较三种框架的形状怎么变。\n② 我发现……三根棍子的长度不变，三角形的形状就定了。给正方形、五边形加斜棍，分成三角形，再推一推。\n③ 我用这个办法……从一个三角形搭出四棱锥，再接成三节桥。请孩子指出哪些三角形撑住了桥，结合课堂挂砝码的对比或自己的测试，讲讲哪座桥变形更小。"}];</script>
+<script>const META=[{"n": 1, "title": "空间大力士", "sec": "开场", "notes": "开场 30 秒。话术：欢迎来到 SteamKit！今天这一节叫「空间大力士」。什么样的形状最能扛、最不怕推？今天我们自己动手，找出「稳定性之王」，最后还要亲自造一座桥。"}, {"n": 4, "title": "它们都用到了哪个图形？", "sec": "开场", "notes": "桥梁欣赏 + 提问（约 2 分钟），原来的 3 页合成了这 1 页。\n先带孩子看一圈：苏格兰福斯铁路桥（1890 年通车，今天还在跑火车）、桁架桥、南京长江大桥（1968 年通车）、钱塘江大桥（1937 年建成）、英国旧铁路桥（现在是步行道）、加拿大魁北克大桥。照片可以点一下放大，看清钢架。\n话术：中国的、外国的，新的、一百多年前的，请盯着钢架看：它们都用到了哪个图形？请孩子先在评论区说。\n点右下角的眼睛或按 P，六张原图上会同时描出三角形。请孩子沿着黄色边框指一圈，再找找别处有没有大小、方向不同的三角形。追问：这么多大桥为什么偏偏用三角形？\n图片：Wikimedia Commons。南京长江大桥 Juan Gutierrez Andres（CC BY-SA 4.0）、魁北克大桥 Sébastien Savard（CC BY-SA 2.5），桁架桥为公有领域。"}, {"n": 6, "title": "1", "sec": "第一部分 · 为什么是三角形", "notes": "进入第一部分，10 秒过渡。话术：工程师造桥为什么都爱用三角形？今天我们自己当小工程师，动手找答案。"}, {"n": 6.5, "title": "什么样的图形最不怕推？", "sec": "第一部分 · 为什么是三角形", "notes": "【新增页 · 开放回答】这一页只问不答，给孩子留足思考和表达的时间（约 2 分钟）。\n话术：什么样的图形最不怕推？先想一想，再在评论区说说你的猜想，能说出理由就更棒了！\n孩子说一个，老师就在下面的框里记一个：点 ▲（或点进输入框）弹出常见图形，直接选；孩子说了别的（比如星形、梯形），就直接打字，点上传按钮。同一个答案再记一次，会显示 ×2、×3。\n收尾话术：这些都是大家的猜想，到底谁最厉害？我们请几位选手上场，用手推一推就知道了！\n提示：先不评价对错，鼓励说理由（“因为它尖尖的”“因为大桥上很多”都要肯定）。点「清空」可以重来。"}, {"n": 7, "title": "三角形？四边形？五边形？谁会是稳定性之王呢？", "sec": "第一部分 · 为什么是三角形", "notes": "先投票，不揭晓。话术：三角形、四边形、五边形，三个选手都来了，谁会是稳定性之王呢？请在评论区投票。（三个卡通选手可以点一点，会有反应。）\n接下来分两个回合比一比：第一回合三角形对正方形，第二回合三角形对五边形。"}, {"n": 8, "title": "Round 1", "sec": "第一部分 · 为什么是三角形", "notes": "第一回合：三角形 vs 正方形。话术：先请两位选手上场，我们用手推一推，看谁更不怕推。"}, {"n": 9, "title": "动手搭：三角形和正方形", "sec": "第一部分 · 为什么是三角形", "notes": "【可旋转 3D】正方形先出场，接着三角形正对着摆好出场；两个模型分开，各自都能拖动旋转、滚轮/双指放大缩小；点「回正面」两个一起复位。\n接下来我们先搭三角形和四边形，三角形孔朝上的时候是三角形，长方形孔朝上的时候是正方形。"}, {"n": 10, "title": "推一推①：竖着压", "sec": "第一部分 · 为什么是三角形", "notes": "【可推的模型】拖「力气」滑块选力气，点「推一下！」（或直接用手拖动模型）：正方形和三角形同时被从顶上往下压。正方形的表情会从淡定变成着急、慌张，三角形一直很镇定。点「再来」复原，可以换个力气再推一次。建议顺序：孩子先在桌上自己推，说出手感，老师再在屏幕上推给大家看。\n一只手按住底下那根棍，另一只手从顶上往下压。哪个硬？哪个晃？轻轻用力就够了。\n【说一说】推完请一两个孩子开麦或在评论区说手感：哪个硬？哪个晃？老师复述，鼓励用自己的话说。"}, {"n": 12, "title": "推一推②：横着推", "sec": "第一部分 · 为什么是三角形", "notes": "【可推的模型】拖「力气」滑块选力气，点「推一下！」（或直接用手拖动模型）：正方形和三角形同时被从侧面横着推。正方形的表情会从淡定变成着急、慌张，三角形一直很镇定。点「再来」复原，可以换个力气再推一次。建议顺序：孩子先在桌上自己推，说出手感，老师再在屏幕上推给大家看。\n这次从侧面横着推，眼睛盯着棍子，看它弯没弯。\n预期：正方形整个往旁边晃，竖棍会弯；三角形整体不晃，只是被推的那根棍会被按弯一点点（推在棍子中间，不是推在球上）。\n【说一说】推完请一两个孩子开麦或在评论区说手感：哪个硬？哪个晃？老师复述，鼓励用自己的话说。"}, {"n": 14, "title": "推一推③：斜着推一个角", "sec": "第一部分 · 为什么是三角形", "notes": "【可推的模型】拖「力气」滑块选力气，点「推一下！」（或直接用手拖动模型）：正方形和三角形同时被斜着推一个角。正方形的表情会从淡定变成着急、慌张，三角形一直很镇定。点「再来」复原，可以换个力气再推一次。建议顺序：孩子先在桌上自己推，说出手感，老师再在屏幕上推给大家看。\n按住底边，两个形状都从左上方斜着往下推：正方形推左上角，三角形推顶点，方向一样。哪个会动？\n预期：正方形会晃；三角形不动。\n【说一说 · 三次推完小结】请三四个孩子说说推的感受：两个的手感有什么不同？哪个更结实？哪个容易变形？\n常见回答：正方形横着推、斜着推都会晃，竖着的棍子会弯；三角形不管从哪个方向推都很硬。如果有孩子说“三角形也动了一点点”，一定要表扬：这是很仔细的观察！讲稳定性原理时再回答。"}, {"n": 17, "title": "刚才发生了什么？", "sec": "第一部分 · 为什么是三角形", "notes": "动画自动循环（变形放大示意）：左边推正方形，右边推三角形，竖着压、横着推、斜着推一个角，轮流来。唤起孩子刚才亲手推的记忆。\n话术：还记得刚才推正方形的感觉吗？我们把它放大、放慢看一看。竖着压，顶上的棍子被压弯一点；横着推，整个晃了，竖着的棍子弯成了 S 形；斜着推一个角，也晃了。三角形呢？纹丝不动。和你刚才的手感一样吗？\n先问「第一回合谁赢了？」，再点「揭晓！」：正方形吓得直发抖，三角形骄傲地站着。（两个角色都可以点一点。）"}, {"n": 20, "title": "猜想：五边形会更稳定还是更不稳定？拼搭出来试一试！", "sec": "第一部分 · 为什么是三角形", "notes": "【可旋转 3D】入场时模型慢慢转一圈亮相；之后可以拖动模型，从各个角度看，滚轮/双指可放大缩小；点「回正面」复位。\n先猜，不急着揭晓。\n三角形很稳，正方形会晃。那边更多的五边形呢？会更稳，还是更不稳？\n可以动手验证：5 个白球、5 根长蓝棍连成五边形（五边形孔朝上），立在桌上推一推。\n预期：五边形也会晃，而且常常比正方形晃得更厉害。"}, {"n": 21, "title": "Round 2", "sec": "Round 2", "notes": "第二回合：三角形 vs 五边形。孩子刚才已经搭了五边形、推过了，话术：五边形边更多，它能打败三角形吗？我们放大看一看。"}, {"n": 22, "title": "刚才发生了什么？", "sec": "Round 2", "notes": "动画自动循环（变形放大示意）：左边推三角形，右边推五边形。三角形不管怎么推都不变形；五边形一推就歪，晃得比正方形还厉害。\n话术：和你刚才推五边形的手感一样吗？边越多，是不是越稳？不是！五边形反而更容易变形。\n先问「第二回合谁赢了？」，再点「揭晓！」：五边形哭着背上小包袱走了，三角形骄傲地站着。（两个角色都可以点一点。）"}, {"n": 24, "title": "稳定性之王", "sec": "Round 2", "notes": "宣布结果（页面会撒花）：三角形、正方形、五边形，一样的球、一样长的棍子，两个回合推下来，不管从哪个方向推，三角形都不变形，它就是稳定性之王！正方形和五边形都会晃。画面居中。点一下三角形国王有音效。\n请孩子跟着说一遍：三角形最稳定！所以大桥都爱用三角形。"}, {"n": 24.5, "title": "为什么三角形是稳定性之王呢？", "sec": "原理和改造", "notes": "抛出问题，10 秒过渡，先别讲答案。话术：三角形明明和正方形、五边形一样，都是球和棍子搭的，为什么只有它推不动？请孩子先在评论区猜一猜。下一页我们用数学来找答案：三角形和四边形到底差在哪儿？"}, {"n": 25, "title": "稳定性原理（几何形状）", "sec": "原理和改造", "notes": "【可互动】三角形为什么推不动？这一页用数学讲清楚：三条边一定，形状就锁住了。\n① 点「推三角形」（或直接拖最上面的顶点）：顶点想往旁边跑，红色虚线提示：要到那里，一条边得变长、一条边得变短。可边的长度是固定的，所以动不了。\n话术：三条边的长度定了，三角形就只能有这一种样子，数学上叫「边边边」（SSS）。想让它变形，除非把边拉长或压短，所以它推不动。\n② 点「推四边形」（或拖上面的顶点）：四条边一条都没变长变短，可角从 90° 变成了 60 多度、110 多度。留下的淡蓝影子，都是同样四条边拼出来的不同形状。\n话术：四边形的四条边都不变，形状还能变，所以一推就歪。五边形能变的方式更多，所以更晃。\n回答「三角形也动了一点点」：数学上的三角形一点都不能动，可真的棍子会被压弯一丁点，插在球里的地方也有一点点松，所以手里的三角形会动一丁点，比四边形的晃动小得多。\n点「重来」复原。\n过渡：我们看到了形状能不能变。现在按住底边，看看一推起来，哪根棍子在拉，哪根在撑。\n右图用四边形作例子。三角形也是多边形，这里比较三角形与四条边或更多边的可转动框架。"}, {"n": 25.5, "title": "稳定性原理（物理受力）", "sec": "原理和改造", "notes": "按住底边，从侧面推，谁能扛住？先让孩子猜，再点右下角箭头或按 P 向右推。先出现推力箭头，再出现受拉和受压，最后显示图下红绿线和结论。再点一次重播。\n橙色箭头是手的推力。三角形左斜棍受拉，右斜棍受压，一根拉、一根撑。四边形的接头能转，框架会歪。蓝色箭头向外表示受拉，红色箭头向内表示受压。\n追问：怎样让四边形也站稳？下一页再让孩子尝试加斜棍。\n教师提示：这是平面铰接框架的定性示意，底边两端固定，接头可转，忽略自重、弯曲、屈曲和杆长微小变化。成对箭头表示所标杆件两端的轴向受力，不是节点受力图，箭头长度不代表力的大小。未加固四边形的侧移为运动示意，并非静力平衡。"}, {"n": 26, "title": "如果要用这些图形，如何更稳定？", "sec": "原理和改造", "notes": "【情景 + 加棍子 + 推一推实验】把上一页的原理用起来（约 5 分钟）。\n情景话术（读页面标题）：正方形和五边形想当大桥的零件，可一推就歪，怎么办？刚才我们看到：四边形一推就歪，三角形却能保持形状。只许加棍子，不许换形状，你会把棍子加在哪里？\n① 先点「推一推」（或按 P）：两个都晃起来，提示「晃起来了！再想想办法」。\n② 请孩子说办法（评论区或在纸上画），再请孩子指挥，老师在屏幕上加棍子：点一个球（亮起黄圈），再点另一个球，就加上一根绿棍；点一下绿棍可以拿掉。\n· 正方形加 1 根对角线 → 切成 2 个三角形。\n· 五边形只加 1 根 → 提示「还有一块不是三角形」；从同一个球出发再加 1 根 → 切成 3 个三角形。\n· 两根棍子交叉 → 提示「中间没有球连着」，引导孩子从同一个球出发。\n也可以直接点「加棍子」：正方形加上 1 根长绿棍，五边形从顶上的球出发加上 2 根（长蓝棍 + 中蓝棍，中间接一个白球），和孩子手里搭的一样。\n③ 再点「推一推」验证：切成三角形的纹丝不动，撒花庆祝；还没切完的照样晃。\n话术：为什么切成三角形就稳了？每个三角形三条边都定了，被锁住了；三角形一块挨一块，整个形状也就锁住了。\n孩子动手：正方形拿 1 根长绿棍（长蓝棍正方形的对角线，正好是一根长绿棍），斜着连住两个对角。五边形从同一个顶点出发，连到对面的两个顶点；五边形的对角线是边长的 1.618 倍（黄金比例），一根长蓝棍不够长，要用一根长蓝棍和一根中蓝棍，中间用一个白球接起来（长棍那头接在出发的顶点上）。连好后推一推。\n追问：三角形要加几根？0 根。正方形 1 根，五边形 2 根。那六边形呢？请孩子在纸上画一画……3 根！规律：边数减 3。\n点「重来」清空。"}, {"n": 28, "title": "切成三角形，真的有人这么做", "sec": "原理和改造", "notes": "紧接着刚才加斜棍，看真实运用。\n话术：刚才我们发现，正方形加一根斜棍、切成三角形就不歪了。你看，农场的木门钉一根斜木条，伦敦老储气罐的钢架每一格拉一个「×」，都是这个办法。\n追问：为什么都斜着放？横着放、竖着放行不行？引导：只有斜着放，才能把四边形切成三角形；横的竖的只是切成更小的长方形，还是会歪。"}, {"n": 29, "title": "2", "sec": "第二部分 · 亲自造一座桥", "notes": "进入第二部分。\n知道了三角形的秘密，我们来当一回工程师，亲自造一座能走的桥！"}, {"n": 30, "title": "第 1 步：搭一个绿色等边三角形", "sec": "第二部分 · 亲自造一座桥", "notes": "【可旋转 3D】入场会先转一圈亮相；之后拖动模型，从各个角度看，滚轮/双指可放大；点「回正面」复位。孩子搭好后点「搭好啦！」撒花庆祝。\n搭桥先从最稳的形状开始：用 3 根长绿棍，搭一个等边三角形，平放在桌上推一推，稳不稳？稳！它待会儿就是四棱锥的一个侧面。\n零件：搭桥全程用长绿棍，一座三节的桥共用白球 11 个、长绿棍 24 根（按套件说明，长绿棍有 48 根，够用；课前核对）。\n提示：绿棍插五边形的孔；先插好底边，再从两头找能汇到一起的孔，碰不到就转一转小球。\n【按钮】右下角加号是「支架」：点一下，三角形上会出现 3 根互相垂直的中蓝棍，三根端点正好连成现在这个绿三角形，帮孩子看清怎么搭。再点一次收起。回正面复位视角。「搭好啦」撒花庆祝。下一页始终翻页。"}, {"n": 31, "title": "第 2 步：变成四棱锥", "sec": "第二部分 · 亲自造一座桥", "notes": "【可旋转 3D】入场会先转一圈亮相；之后拖动模型，从各个角度看，滚轮/双指可放大；点「回正面」复位。孩子搭好后点「搭好啦！」撒花庆祝。\n把刚才的三角形斜着立起来，它的底边就是正方形的一条边。在桌上把底边接成一个正方形，这就是桥的走道。\n正方形新的两个角，各插一根绿棍斜着往上，都汇到三角形的顶点上。搭好了推一推底下的正方形：还歪吗？不歪了！因为四个侧面都是三角形，把正方形撑住了。这个形状叫四棱锥，就是我们空间桥的第一节。\n提示：斜棍要从正方形“里面那一圈”的孔往上插，才能汇到一起。\n【按钮】右下角加号是「支架」：点一下，棱锥里面会出现底面正方形的两条对角线（4 根中蓝棍交于中心）和一根竖直通到顶点的中蓝棍。再点一次收起。回正面复位视角。「搭好啦」撒花庆祝。下一页始终翻页。"}, {"n": 32, "title": "第 3 步：再拼两节", "sec": "第二部分 · 亲自造一座桥", "notes": "【可旋转 3D】入场会先转一圈亮相；之后拖动模型，从各个角度看，滚轮/双指可放大；点「回正面」复位。孩子搭好后点「搭好啦！」撒花庆祝。\n现在让桥再长两节。沿着走道的方向，再接出一个正方形；在新正方形上再立一个四棱锥；最后把两个尖用一根绿棍连起来。这样再做一次，桥就有三节了。\n好，看看两个四棱锥中间，多出来的那个空格是什么形状？数一数它有几个面……4 个面，全是三角形，是一个倒过来的三角锥，就是贝尔最爱的四面体！原来我们的桥，就是四棱锥和三角锥一个挨一个拼起来的，所以底下是平的能走路，上面也是平的。\n拿起来压一压，是不是很结实？再接下去，就是一座长长的空间桥，和印度那座真桥是同一种结构。"}, {"n": 33, "title": "稳定性测试", "sec": "第二部分 · 亲自造一座桥", "notes": "【挂砝码实验】左边是一格一格的长方形桥，右边是一格一格的三角形空间桥。点右下角加号，两座桥同时多挂 1 kg。上面一条进度条表示重量。桥用的是 vZome 真实零件（白球 + 蓝棍 / 绿棍），按真实比例画：箱子桥一格是正方形，空间桥一格是等边三角形。箱子桥会越挂越弯，空间桥几乎不动。点重来复原。\n话术：为什么空间桥不弯？因为它全是三角形，每个三角形都被三条边锁住了！"}, {"n": 34, "title": "真的有人这样造桥：印度「四面体桥」", "sec": "生活中的三角形", "notes": "这座桥叫「四面体桥」（The Tetrahedron），在印度加尔各答管理学院（IIM Calcutta）校园里，设计师是 Christopher Benninger 事务所；\n2011 年建成，长约 43 米，跨过校园里的池塘，用钢管一个接一个连成四面体。\n你们刚才搭的那一段，真的有人把它放大，用钢管造成了一座桥！从正面看是三角形，从侧面看是一排三角形，走进去，三角形一直排到远处。和你手里的比一比：一样的是全是三角形；不一样的是它用钢管、焊在一起，而且长得多。"}, {"n": 35, "title": "更多三角形的运用", "sec": "生活中的三角形", "notes": "更多三角形的运用：三张图一样大、并排居中。从左到右：输电铁塔、埃菲尔铁塔、老房子屋顶。点图可以放大看钢架。\n话术：不光是大桥，高高的塔、房子的屋顶，也都是一格一格的三角形。请盯着这张输电铁塔：你能数出多少个三角形？工程师为什么偏偏用三角形？换成正方形、五边形，行不行？（请孩子用今天学的话回答：三角形最稳定，正方形、五边形会变形。）\n输电铁塔会作为课后挑战2，回家用 Zometool 搭一座。\n图片：输电铁塔 Wikimedia Commons，Millepertuis Zhong（CC BY-SA 4.0）。"}, {"n": 38, "title": "课后挑战1：搭建不同的桥，测试稳定性并逐步改造", "sec": "试试看", "notes": "课后挑战1：回家搭建不同的桥，推一推、压一压，测试稳定性，再逐步改造，看能不能搭得更稳。页面上两座桥是参考造型，可以照着搭，也可以自己设计。下周带来分享：哪一座更稳？你是怎么改造的？\n页面左下角小字：以上造型来自 Zometool APP 造型库。"}, {"n": 39, "title": "课后挑战2：搭建稳定的塔吊和输电电塔", "sec": "试试看", "notes": "课后挑战2：对照页面上的 Zometool 模型（左边塔吊、右边高压塔），回家搭一座。塔身尽量用三角形格子。做不完的带回家继续，下周带来分享。\n感谢 Zometool 发烧友宁宁酱为造型提供创意。"}, {"n": 40, "title": "课后挑战3：拿着Zometool 讲出来", "sec": "试试看", "notes": "请孩子拿着自己的作品，指着模型，把三段话连起来讲给家人听。先听孩子说，再根据需要提示，不必背答案。\n① 我试了……回忆竖着压、横着推、斜推一个角，比较三种框架的形状怎么变。\n② 我发现……三根棍子的长度不变，三角形的形状就定了。给正方形、五边形加斜棍，分成三角形，再推一推。\n③ 我用这个办法……从一个三角形搭出四棱锥，再接成三节桥。请孩子指出哪些三角形撑住了桥，结合课堂挂砝码的对比或自己的测试，讲讲哪座桥变形更小。"}];</script>
 <script>
 (()=>{
 "use strict";
@@ -1046,12 +1066,38 @@ class Weights{
 }
 
 /* ================= SSS principle: triangle locked, quadrilateral wobbles ================= */
+// Both experiments start with the same flat frames and fixed feet.
+const frameSide=220,triangleFeet=[[230,420],[450,420]],squareFeet=[[936,420],[1156,420]];
+function triangleTip(){return [340,420-frameSide*Math.sqrt(3)/2]}
+function squareCorners(th){
+  const [BL,BR]=squareFeet,TL=[BL[0]+frameSide*Math.cos(th),BL[1]-frameSide*Math.sin(th)];
+  return {BL,BR,TL,TR:[TL[0]+frameSide,TL[1]]};
+}
+function frameBoard(svg,leftCaption,rightCaption){
+  for(const x of [0,706]){
+    el('rect',{x,y:0,width:680,height:520,rx:24,fill:'#FFFDF8',stroke:'#E3D9C4','stroke-width':3},svg);
+
+  }
+  txt(svg,340,52,"三角形",{size:30,anchor:"middle"});
+  txt(svg,1046,52,"多边形",{size:30,anchor:"middle"});
+  if(leftCaption)frameCaptions(svg,leftCaption,rightCaption,false);
+}
+function frameCaptions(svg,leftCaption,rightCaption,matchColor){
+  for(const [x,text,color] of [[340,leftCaption,'#3A9A5B'],[1046,rightCaption,'#D64545']]){
+    el('line',{x1:x-250,y1:442,x2:x+250,y2:442,stroke:matchColor?color:'#B8975F','stroke-width':5,'stroke-linecap':'round'},svg);
+    txt(svg,x,493,text,{size:32,fill:color,anchor:'middle'});
+  }
+}
+function flatFrame(g,points){
+  el('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:'#DCEBFF',stroke:'#2F6BD8','stroke-width':12,'stroke-linejoin':'round'},g);
+  points.forEach(p=>dot(g,p));
+}
 class SSSLab{
-  constructor(host){const svg=el("svg",{viewBox:"0 0 1386 520",role:"img","aria-label":"三角形三边确定形状锁定，四边形四边确定还能摇摆"},host);this.svg=svg;sssDefs(svg);this.g=el("g",{},svg);
-    this.S=220;this.TB=[[230,420],[450,420]];this.QB=[[936,420],[1156,420]];
-    this.apex=this.apexRest();this.want=null;this.th=Math.PI/2;this.thv=0;this.ghosts=[];this.circ=0;this.circOn=false;this.anim=null;this.lockT=0;this.attach()}
-  apexRest(){const [a,b]=this.TB;return[(a[0]+b[0])/2,a[1]-Math.sqrt(this.S**2-((b[0]-a[0])/2)**2)]}
-  qPts(th=this.th){const [BL,BR]=this.QB,S=this.S,TL=[BL[0]+S*Math.cos(th),BL[1]-S*Math.sin(th)];return{BL,BR,TL,TR:[TL[0]+S,TL[1]]}}
+  constructor(host){const svg=el("svg",{viewBox:"0 0 1386 520",role:"img","aria-label":"三角形三边确定形状锁定，四边形四边确定还能摇摆"},host);this.svg=svg;sssDefs(svg);frameBoard(svg,"边长不变，只能拼出一种形状","边长不变，还能拼出无数种形状");this.g=el("g",{},svg);
+    this.S=frameSide;this.TB=triangleFeet;this.QB=squareFeet;
+    this.apex=this.apexRest();this.want=null;this.th=Math.PI/2;this.thv=0;this.ghosts=[];this.circ=0;this.circOn=false;this.anim=null;this.attach()}
+  apexRest(){return triangleTip()}
+  qPts(th=this.th){return squareCorners(th)}
   attach(){const svg=this.svg,toV=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
     svg.addEventListener("pointerdown",e=>{const v=toV(e);A();const ap=this.apex,q=this.qPts();
       if(Math.hypot(v.x-ap[0],v.y-ap[1])<90){this.drag="tri";this.anim=null}
@@ -1059,27 +1105,21 @@ class SSSLab{
       else return;svg.setPointerCapture(e.pointerId);e.preventDefault();this.move(v)});
     svg.addEventListener("pointermove",e=>{if(this.drag)this.move(toV(e))});
     const end=()=>{if(this.drag==="tri"){this.want=null;play("hmph")}this.drag=null};svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end)}
-  move(v){if(this.drag==="tri"){const r=this.apexRest(),dx=v.x-r[0],dy=v.y-r[1],m=Math.hypot(dx,dy),c=Math.min(m,160)/(m||1);this.want=[r[0]+dx*c,r[1]+dy*c];if(m>40)this.lockT=1}
+  move(v){if(this.drag==="tri"){const r=this.apexRest(),dx=v.x-r[0],dy=v.y-r[1],m=Math.hypot(dx,dy),c=Math.min(m,160)/(m||1);this.want=[r[0]+dx*c,r[1]+dy*c];}
     else{const BL=this.QB[0],x=v.x-this.dx0-BL[0],c=clamp(x/this.S,-.62,.62);this.setTh(Math.acos(c))}}
   setTh(th){const old=this.th;this.th=th;if(Math.abs(th-(this.lastG??th))>.18){this.ghosts.push({th:this.lastG??old,t:0});this.lastG=th;if(this.ghosts.length>5)this.ghosts.shift();play("tick")}}
   pushTri(){A();this.anim={k:"tri",t:0};play("whoosh")}
   pushQuad(){A();this.anim={k:"quad",t:0};this.lastG=this.th;play("whoosh")}
   toggleCirc(){A();this.circOn=!this.circOn;play(this.circOn?"reveal":"tick");return this.circOn}
-  reset(){this.th=Math.PI/2;this.ghosts=[];this.want=null;this.anim=null;this.circOn=false;this.circ=0;this.lockT=0}
+  reset(){this.th=Math.PI/2;this.ghosts=[];this.want=null;this.anim=null;this.circOn=false;this.circ=0}
   step(dt){const a=this.anim;
     if(a){a.t+=dt;const t=a.t;
-      if(a.k==="tri"){const r=this.apexRest(),f=t<.3?t/.3:t<1.5?1:t<1.8?1-(t-1.5)/.3:0;this.want=f>0?[r[0]+130*f+(t>.6?Math.sin(t*14)*12:0),r[1]+30*f]:null;if(f>.3)this.lockT=1;if(t>1.85){this.anim=null;this.want=null;play("hmph")}}
+      if(a.k==="tri"){const r=this.apexRest(),f=t<.3?t/.3:t<1.5?1:t<1.8?1-(t-1.5)/.3:0;this.want=f>0?[r[0]+130*f+(t>.6?Math.sin(t*14)*12:0),r[1]+30*f]:null;if(t>1.85){this.anim=null;this.want=null;play("hmph")}}
       else{const k=t/2.6;if(k>=1){this.anim=null;this.setTh(Math.PI/2);this.lastG=this.th}else{this.setTh(Math.PI/2+.62*Math.sin(k*Math.PI*2))}}}
-    this.circ+=((this.circOn?1:0)-this.circ)*Math.min(1,dt*3);this.lockT=Math.max(0,this.lockT-dt*.6);
+    this.circ+=((this.circOn?1:0)-this.circ)*Math.min(1,dt*3);
     this.ghosts.forEach(g=>g.t+=dt);this.ghosts=this.ghosts.filter(g=>g.t<4);
     const r=this.apexRest(),tgt=this.want?[r[0]+(this.want[0]-r[0])*.03,r[1]+(this.want[1]-r[1])*.03]:r;this.apex=[lerp(this.apex[0],tgt[0],Math.min(1,dt*20)),lerp(this.apex[1],tgt[1],Math.min(1,dt*20))]}
   draw(){const g=this.g;g.replaceChildren();
-    el("rect",{x:0,y:0,width:680,height:520,rx:24,fill:"#FFFDF8",stroke:"#E3D9C4","stroke-width":3},g);
-    el("rect",{x:706,y:0,width:680,height:520,rx:24,fill:"#FFFDF8",stroke:"#E3D9C4","stroke-width":3},g);
-    txt(g,340,52,"三角形：3 条边长度定了",{size:30,anchor:"middle"});txt(g,340,90,"→ 只能拼出 1 种形状",{size:28,fill:"#3A9A5B",anchor:"middle"});
-    txt(g,1046,52,"四边形：4 条边长度定了",{size:30,anchor:"middle"});txt(g,1046,90,"→ 还能拼出无数种形状",{size:28,fill:"#D64545",anchor:"middle"});
-    /* ground */
-    for(const [x0,x1] of [[90,590],[796,1296]])el("line",{x1:x0,y1:442,x2:x1,y2:442,stroke:"#B8975F","stroke-width":5,"stroke-linecap":"round"},g);
     /* triangle */
     const [BL,BR]=this.TB,ap=this.apex,r=this.apexRest(),S=this.S;
     if(this.circ>.02){const c=this.circ,len=2*Math.PI*S;
@@ -1091,18 +1131,76 @@ class SSSLab{
       el("circle",{cx:w[0],cy:w[1],r:14,fill:"none",stroke:"#D64545","stroke-width":4,"stroke-dasharray":"4 5"},g);
       const ln=[];if(Math.abs(d1)>6)ln.push("左边"+(d1>0?"要变长":"要变短"));if(Math.abs(d2)>6)ln.push("右边"+(d2>0?"要变长":"要变短"));
       ln.forEach((t,i)=>txt(g,Math.min(w[0],560),w[1]-34-(ln.length-1-i)*28,t+"！",{size:22,fill:"#D64545",anchor:"middle"}))}
-    el("polygon",{points:[BL,BR,ap].map(p=>p.join(",")).join(" "),fill:"#DCEBFF",stroke:"#2F6BD8","stroke-width":12,"stroke-linejoin":"round"},g);[BL,BR,ap].forEach(p=>dot(g,p));
-    if(this.lockT>.05){const k=this.lockT;const gg=el("g",{opacity:Math.min(1,k*2)},g);el("rect",{x:200,y:458,width:280,height:46,rx:23,fill:"#3A9A5B"},gg);txt(gg,340,490,"边长不变 → 动不了！",{size:22,fill:"#fff",anchor:"middle"})}
+    flatFrame(g,[BL,BR,ap]);
     
     /* quadrilateral */
     for(const gh of this.ghosts){const q=this.qPts(gh.th),o=.35*(1-gh.t/4);el("polygon",{points:[q.BL,q.BR,q.TR,q.TL].map(p=>p.join(",")).join(" "),fill:"none",stroke:"#1d6fd0","stroke-width":8,opacity:o,"stroke-linejoin":"round"},g)}
-    const q=this.qPts();el("polygon",{points:[q.BL,q.BR,q.TR,q.TL].map(p=>p.join(",")).join(" "),fill:"#DCEBFF",stroke:"#2F6BD8","stroke-width":12,"stroke-linejoin":"round"},g);[q.BL,q.BR,q.TR,q.TL].forEach(p=>dot(g,p));
+    const q=this.qPts();flatFrame(g,[q.BL,q.BR,q.TR,q.TL]);
     const deg=Math.round(this.th*180/Math.PI),R=58;el("path",{d:`M${q.BL[0]+R} ${q.BL[1]} A${R} ${R} 0 0 0 ${q.BL[0]+R*Math.cos(this.th)} ${q.BL[1]-R*Math.sin(this.th)}`,stroke:"#E8742A","stroke-width":5,fill:"none"},g);
     txt(g,q.BL[0]+100*Math.cos(this.th/2),q.BL[1]-100*Math.sin(this.th/2)+10,`${deg}°`,{size:28,fill:"#E8742A",anchor:"middle"});
-    if(Math.abs(deg-90)>3)txt(g,1046,490,"4 条边一根没变，角却变了 → 会晃",{size:22,fill:"#D64545",anchor:"middle"})}
+  }
 }
 const dot=(g,p)=>el("circle",{cx:p[0],cy:p[1],r:14,fill:"#fff",stroke:"#1E2A44","stroke-width":5},g);
 function sssDefs(svg){const d=el("defs",{},svg);const c=el("clipPath",{id:"sssclipL"},d);el("rect",{x:10,y:150,width:660,height:282},c)}
+
+/* Side loads on pin-jointed frames. Arrows show end forces ON a member. */
+class ForceLab {
+  constructor(slide){
+    this.slide=slide;
+    slide.querySelector('.push-right').addEventListener('click',()=>this.push());
+    this.svg=el('svg',{viewBox:'0 0 1386 520',role:'img','aria-label':'固定两个底角，比较三角形和四边形的受力'},slide.querySelector('.force-lab'));
+    frameBoard(this.svg);
+    this.layer=el('g',{},this.svg);
+    this.reset();
+  }
+  reset(){this.running=false;this.time=0;this.draw()}
+  push(){
+    if(this.slide.hidden||!ov.hidden||!notesEl.hidden)return;
+    A();play('pop');
+    this.reset();this.running=true;
+    if(reduce)this.step(1.5);
+  }
+  step(dt){
+    if(!this.running||document.hidden||!ov.hidden||!notesEl.hidden)return;
+    const t=this.time+=dt;
+    // Push, show the member forces, then reveal the two conclusions together.
+    this.draw(sstep(t/.27),sstep((t-.32)/.54),108*sstep((t-.22)/.76),sstep((t-1.02)/.28));
+    if(t>=1.30)this.running=false;
+  }
+  // Separate the two arrows for tension and point them inward for compression.
+  stress(a,b,tension,offset,labelX,labelY,k){
+    if(k<=0)return;
+    const color=tension?'#1856BF':'#CA3535',dx=b[0]-a[0],dy=b[1]-a[1];
+    const theta=Math.atan2(dy,dx),len=Math.hypot(dx,dy);
+    const g=el('g',{opacity:k,transform:`translate(${a[0]} ${a[1]}) rotate(${theta*180/Math.PI}) translate(${len/2} ${offset})`},this.layer);
+    for(const side of [-1,1]){
+      const d=side*(tension?1:-1),x=side*43+d*(k-.5)*16;
+      el('path',{d:'M-35 -4 H10 V-13 L36 0 10 13 V4 H-35 Z',fill:color,transform:`translate(${x} 0) scale(${d*.8} .8)`},g);
+    }
+    const label=txt(this.layer,labelX,labelY,tension?'受拉':'受压',{size:32,anchor:'middle',fill:color});
+    label.setAttribute('opacity',k);
+  }
+  draw(load=0,stress=0,dx=0,summary=0){
+    const g=this.layer;g.replaceChildren();
+    const tri=[...triangleFeet,triangleTip()];
+    const q=squareCorners(Math.acos(dx/frameSide));
+    if(dx>1)el('path',{d:'M936 420V200H1156V420',fill:'none',stroke:'#A7B9D2','stroke-width':5,'stroke-dasharray':'11 10'},g);
+    flatFrame(g,tri);
+    flatFrame(g,[q.BL,q.BR,q.TR,q.TL]);
+    if(load>0){
+      const arrows=el('g',{opacity:load},g);
+      for(const pt of [tri[2],q.TL]){
+        arrowEl(arrows,pt,0,{Lr:106,th:13,hl:31,hw:36,gap:48,shift:26*load});
+      }
+      this.stress(tri[0],tri[2],true,-30,190,335,stress);
+      this.stress(tri[2],tri[1],false,-30,490,335,stress);
+    }
+    if(summary>0){
+      const captions=el('g',{opacity:summary,class:'force-captions'},g);
+      frameCaptions(captions,'一边受拉，一边受压，形状不变','两侧一起倾斜，形状改变',true);
+    }
+  }
+}
 
 /* ================= answer wall: what shape do you think? ================= */
 const WALL_SHAPES=[["三角形","tri"],["正方形","sq"],["长方形","rect"],["五边形","pe"],["六边形","hex"],["圆形","circ"]];
@@ -1218,6 +1316,11 @@ slides.forEach((s,i)=>{
     s.querySelector(".preset").addEventListener("click",()=>{A();sss.reset();play("tick")});
     s._sssOff=()=>sss.reset();
     live.set(i,{step:dt=>sss.step(dt),draw:()=>sss.draw(),key:()=>sss.anim?null:(sss.anim===null&&sss.ghosts.length?sss.pushTri():sss.pushQuad())})}
+  if(s.classList.contains('force-slide')){
+    const lab=new ForceLab(s);
+    live.set(i,{step:dt=>lab.step(dt),draw:()=>{},key:()=>lab.push()});
+    s._forceOff=()=>lab.reset();
+  }
   setupWall(s);
   const aHost=s.querySelector(".addlab");if(aHost){const al=new AddStick(aHost);s.querySelector(".areset2").addEventListener("click",()=>{A();al.reset();play("tick")});s.querySelector(".apush").addEventListener("click",()=>al.doPush());s.querySelector(".aadd").addEventListener("click",()=>al.autoAdd());s._addOff=()=>al.reset();
     live.set(i,{step:dt=>al.step(dt),draw:()=>al.draw(1/60),key:()=>al.doPush()})}
@@ -1300,7 +1403,7 @@ function entranceSfx(s){entT.forEach(clearTimeout);entT=[];if(s.dataset.sfx==="b
 const countEl=document.getElementById("count"),bar=document.querySelector("#progress i"),notesEl=document.getElementById("notes"),ov=document.getElementById("overview"),nextBtn=document.getElementById("next");
 const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function go(i){i=Math.max(0,Math.min(N-1,i));if(i!==cur)play("page");
-  const old=slides[cur];old._z3dOff&&old._z3dOff();old._wOff&&old._wOff();old._wallOff&&old._wallOff();old._sssOff&&old._sssOff();old._addOff&&old._addOff();old._braceReset&&old._braceReset();old.querySelectorAll("video").forEach(v=>v.pause());old.classList.remove("on");
+  const old=slides[cur];old._forceOff?.();old._z3dOff&&old._z3dOff();old._wOff&&old._wOff();old._wallOff&&old._wallOff();old._sssOff&&old._sssOff();old._addOff&&old._addOff();old._braceReset&&old._braceReset();old.querySelectorAll("video").forEach(v=>v.pause());old.classList.remove("on");
   slides.forEach((s,k)=>s.hidden=k!==i);cur=i;const s=slides[i];void s.offsetWidth;s.classList.add("on");
   s.querySelectorAll("video").forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
   nextBtn.classList.remove("nudge");lb.hidden=true;
