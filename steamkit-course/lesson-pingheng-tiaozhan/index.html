@@ -589,12 +589,8 @@ h1.title-parts>span{display:inline}
 #page[data-page-id="center-support"] .pedestal-tilted{color:#e75b58;border-color:#e75b58}
 .pedestal-cue{position:absolute;right:106.7px;top:127px;font-size:25px;color:#c7d3e3}
 
-/* Round31: letter markers under the opening models; larger, no explanatory captions. */
-.model-letter{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:64px;padding:0 18px;border-radius:32px;background:#fbf6ec;color:#1e2a44;font:800 44px/1 Arial,sans-serif;letter-spacing:.02em;box-shadow:0 5px 0 #b8ad94;pointer-events:none}
-#page[data-page-id="zometool-tops"] .model-compare .model-slot{height:510px}
-#page[data-page-id="shape-transfer"] .model-compare .model-slot{height:380px}
-#page[data-page-id="shape-transfer"] .model-letter{top:396px;bottom:auto}
-#page[data-page-id="shape-transfer"] .trial-stamp-area{margin-top:148px}
+/* Round40: light orange alphabet labels on the actual trial and transfer pages. */
+.model-letter{position:absolute;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:44px;font-weight:500;line-height:1.15;letter-spacing:0;color:#e8742a;background:none;border:0;padding:0;margin:0;box-shadow:none;text-shadow:none}
 
 /* Round31: P14 is a three-category comparison; no centre target, axis cross, or per-model note. */
 #page[data-page-id="center-revisit"] .scene{position:absolute;left:106.7px;right:106.7px;top:190px;height:560px;display:block;gap:0}
@@ -614,6 +610,27 @@ h1.title-parts>span{display:inline}
 #page[data-page-id="center-support"] .support-placement-slot canvas{position:relative;z-index:1;width:100%;height:100%;pointer-events:auto}
 #page[data-page-id="center-support"] .placement-overlay{z-index:2;overflow:visible}
 #page[data-page-id="center-support"] .placement-result{pointer-events:none}
+
+/* Round40: label-free frames; P13 camera sits lower. The P14 category words are
+   visibility-hidden until the bottom-right eye reveals them, without shifting the models. */
+#page[data-page-id="center-revisit"] .category-label{visibility:hidden}
+#page.categories-revealed .category-label{visibility:visible}
+#page[data-page-id="height-distance"] .response{left:106.7px;right:260px;bottom:88px;top:auto;text-align:center;font-size:34px;font-weight:600;color:#ffe0a1;background:transparent}
+
+/* Round40: lower, roomier P6/P9 layouts. Letters sit below the models and the
+   trial stamps are overlaid on the lower blank part of each model slot. */
+#page[data-page-id="spin-compare"]{padding-top:134px}
+#page[data-page-id="spin-compare"] .comparison{align-items:flex-start}
+#page[data-page-id="spin-compare"] .model-compare{height:520px}
+#page[data-page-id="spin-compare"] .model-letter{top:409px}
+#page[data-page-id="spin-compare"] .trial-stamp-area{position:absolute;left:0;right:0;top:477px;height:90px;margin-top:0;pointer-events:none}
+#page[data-page-id="shape-transfer"]{padding-top:134px}
+#page[data-page-id="shape-transfer"] .scene{position:absolute;left:106.7px;right:106.7px;top:228px;height:560px;display:flex;align-items:flex-start;gap:60px;padding-top:0}
+#page[data-page-id="shape-transfer"] .model-compare{height:460px;margin:0;transform:none}
+#page[data-page-id="shape-transfer"] .model-slot{height:380px;transform:none}
+#page[data-page-id="shape-transfer"] .model-letter{top:362px}
+#page[data-page-id="shape-transfer"] .trial-stamp-area{position:absolute;left:0;right:0;top:458px;height:78px;margin-top:0;pointer-events:none}
+#page[data-page-id="shape-transfer"] .transfer-conclusion{top:720px}
 </style><!-- Third-party license notices:
 The MIT License
 
@@ -2500,13 +2517,8 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
           "autoFit": true
         }
       },
-      "notes": "按拼搭难易从左到右展示：A为0ir2cC6H.vZome（蓝色轮盘，13球22杆）→B为VQOaUjPQ (1).vZome（黄色多层造型，38球47杆）→C为QdTV9psT.vZome（大型网格造型，58球147杆）。三个造型陀螺轴的上端均已补上连接球。排序综合零件数、层次与连接复杂度，作为教师备课参考，并非实测拼搭难度。用本地vZome引擎重放完整历史，保留原始球位、连接和颜色；只调整展示朝向和取景。原文件及SHA256保留在models/page3-supplied；不改其他实验模型。首次进入时三个模型同时短暂旋转入场，减速停在统一观看角度；这是展示动画，不是实物试转证据。可拖动观察，回翻不重复播放，减少动态效果时直接显示终态；未实搭试转、未试教。\n评论区配合：模型下方用A、B、C对应三个造型。孩子评论不同内容时，先在评论区点明“A/B/C”再分别回复：谈A“像轮子、有辐条”时，肯定他看到了圆形轮盘和辐条；谈B“颜色多、像高塔”时，肯定他看到了多层结构；谈C“孔洞多、连得密”时，肯定他看到了大型网格和空间连接。不把所有评论笼统回成同一句，也不提前下“重心”结论。下一页用“认识陀螺：每个陀螺都有什么？”对照金属陀螺与Zometool陀螺，收集结构观察。",
-      "entrance": "spin",
-      "modelLetters": [
-        "A",
-        "B",
-        "C"
-      ]
+      "notes": "按拼搭难易从左到右展示：0ir2cC6H.vZome（蓝色轮盘，13球22杆）→VQOaUjPQ (1).vZome（黄色多层造型，38球47杆）→QdTV9psT.vZome（大型网格造型，58球147杆）。三个造型陀螺轴的上端均已补上连接球。排序综合零件数、层次与连接复杂度，作为教师备课参考，并非实测拼搭难度。用本地vZome引擎重放完整历史，保留原始球位、连接和颜色；只调整展示朝向和取景。原文件及SHA256保留在models/page3-supplied；不改其他实验模型。首次进入时三个模型同时短暂旋转入场，减速停在统一观看角度；这是展示动画，不是实物试转证据。可拖动观察，回翻不重复播放，减少动态效果时直接显示终态；未实搭试转、未试教。下一页用“认识陀螺：每个陀螺都有什么？”对照金属陀螺与Zometool陀螺，收集结构观察，不提前下“重心”结论。",
+      "entrance": "spin"
     },
     {
       "id": "opening-questions",
@@ -2562,7 +2574,7 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
       "kind": "observe",
       "title": "动手拼Zometool陀螺，哪些能转起来？",
       "section": "01 什么样的陀螺才能转起来？",
-      "notes": "动手拼搭并试转三款陀螺，先预测哪个能转，再看本次观察结果。保留原生六边形、等腰三角形、风轮，及原来的试转、快速倾倒与橙红标准章。试转结束后依次显示“能转／不能转／能转”，初态不泄露标签。本课“能转”指在给定支点和相近起转方式下维持陀螺式转动，“不能转”指本次未能维持、很快倾倒，不是完全不能发生短暂旋转。以实物试转为准，动画为定性示意，不生成实测秒数；本页不提前解释重心，下一页先收集共同点。\n【更鲜明的定性对比】两侧持续旋转，中间等腰三角形不足一圈便倾倒、停住；使用原生杆球接触地面的倾角约束，不穿地、不改结构。全部结束后统一盖章，正向结果少量撒花并播放短音效；不是实测时长，不用于量化比较。",
+      "notes": "动手拼搭并试转三款陀螺，先预测哪个能转，再看本次观察结果。保留原生六边形、等腰三角形、风轮，及原来的试转、快速倾倒与橙红标准章。试转结束后依次显示“能转／不能转／能转”，初态不泄露标签。本课“能转”指在给定支点和相近起转方式下维持陀螺式转动，“不能转”指本次未能维持、很快倾倒，不是完全不能发生短暂旋转。以实物试转为准，动画为定性示意，不生成实测秒数；本页不提前解释重心，下一页先收集共同点。\n【更鲜明的定性对比】两侧持续旋转，中间等腰三角形不足一圈便倾倒、停住；使用原生杆球接触地面的倾角约束，不穿地、不改结构。全部结束后统一盖章，正向结果少量撒花并播放短音效；不是实测时长，不用于量化比较。\n评论区配合：模型下方用A、B、C分别对应正六边形、等腰三角形、四叶风轮。评论区针对不同内容分别回应：猜A能转或说它对称的，肯定观察并请孩子用实物验证；猜B能转的，不急着否定，请他试一试并看会不会很快倒；猜C能转的，肯定观察并追问理由；说“B先着地”或“它向一边倒”的，肯定他注意到了倾斜，先记下这条线索。不同评论分别回应，不笼统回“对”或“错”，本页不提前讲重心。",
       "models": [
         [
           "hex",
@@ -2633,7 +2645,12 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
           "steady"
         ]
       },
-      "hideMotionNote": true
+      "hideMotionNote": true,
+      "modelLetters": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     {
       "id": "discoveries-wall",
@@ -2752,11 +2769,11 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
         "symmetry-predict",
         "other-shapes-trial"
       ],
-      "notes": "只保留原第1个星盾、第4个不规则树枝，沿用原生结构，不改坐标或配重；模型下方分别标记E（星盾）、F1（不规则树枝）。星盾陀螺轴上端已补一个连接球，其估算重心仍接近陀螺轴。初态无结论和重心；点击播放试转，结束后仅显示各自“能转起来”观察章。本页不再设“揭示结论”按钮，也不出现对应的重心叠加和结论章；下一页归纳“实验事实：转面不旋转对称，也可能转起来”，之后进入02寻找原因。重播清空观察章，重置回到初态；离页返回保留完成结果，刷新清空。本页初态与试转后都不揭示重心，不提前给出02的解释。教师说明：旋转对称不是配平的必要条件，星盾仅近似配平、树枝估算重心在陀螺轴上；实物复测为准，不把定性动画当实测证明。",
+      "notes": "只保留原第1个星盾、第4个不规则树枝，沿用原生结构，不改坐标或配重；模型下方分别标记E（星盾）、F（不规则树枝）。星盾陀螺轴上端已补一个连接球，其估算重心仍接近陀螺轴。初态无结论和重心；点击播放试转，结束后仅显示各自“能转起来”观察章。本页不再设“揭示结论”按钮，也不出现对应的重心叠加和结论章；下一页归纳“实验事实：转面不旋转对称，也可能转起来”，之后进入02寻找原因。重播清空观察章，重置回到初态；离页返回保留完成结果，刷新清空。本页初态与试转后都不揭示重心，不提前给出02的解释。教师说明：旋转对称不是配平的必要条件，星盾仅近似配平、树枝估算重心在陀螺轴上；实物复测为准，不把定性动画当实测证明。",
       "hideModelNames": true,
       "modelLetters": [
         "E",
-        "F1"
+        "F"
       ]
     },
     {
@@ -2825,7 +2842,7 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
       "uploadedSourceIds": [
         "center-practice"
       ],
-      "notes": "三棱锥底座放在画面下方中央，只保留一个底座，不要求搭三套。三个转面排在上方；学生分别拖动正六边形、四叶风轮、等腰三角形到三棱锥顶球上，页面不自动放置、不自动播放。松手位置接近顶球时吸附到顶球上方：正六边形和四叶风轮的连接球与顶球对齐后保持水平，显示“托住了”；等腰三角形的连接球对齐后，因估算重心不在陀螺轴线上，仍会朝偏心方向倾斜，显示“倾斜了”。一次只承托一个转面；把另一个放上去时，前一个回到台上。点击眼睛可同时显示三个转面的估算重心；重来恢复上方悬置并清空结果，回翻保留本次状态，刷新回初态。右上角不显示“承托示意”等提示字。放置和倾斜为定性示意，不是实物测量或刚体仿真；球杆重心沿用球=1、杆质量=长度×0.10的理想近似，未称量。平衡条件是重心的竖直投影通过支点，并非重心与接触点重合；圆球顶接触对微小扰动敏感，不能把理想水平状态说成抗扰动的稳定平衡，也不能用动画证明实物一定托得住。课前需试搭、试托。科学依据：OpenStax College Physics 2e §9.3 Stability。原生底座只用既有合法孔向和未伸缩棍型重建，未实搭。",
+      "notes": "三棱锥底座在画面左侧，三个转面在右侧。初态只有空的三棱锥，转面未放上去；每次进入本页都从空底座重新开始，翻回也重新开始。学生可以用鼠标或手指分别拖动正六边形、四叶风轮、等腰三角形到左侧三棱锥顶球上，页面不自动放置、不自动播放。松手位置接近顶球时吸附到顶球上方：正六边形和四叶风轮的连接球与顶球对齐后保持水平，显示“托住了”；等腰三角形的连接球对齐后，因估算重心不在陀螺轴线上，仍会朝偏心方向倾斜，显示“倾斜了”。一次只承托一个转面；把另一个放上去时，前一个回到右侧原位。放到别处或没对准，会回到右侧原位，可以再次拖动。三者都试过后，点击眼睛可同时显示三个转面的估算重心；重来恢复空底座并清空结果，刷新回初态。不显示“承托示意”提示字。放置和倾斜为定性示意，不是实物测量或刚体仿真；球杆重心沿用球=1、杆质量=长度×0.10的理想近似，未称量。平衡条件是重心的竖直投影通过支点，并非重心与接触点重合；圆球顶接触对微小扰动敏感，不能把理想水平状态说成抗扰动的稳定平衡，也不能用动画证明实物一定托得住。课前需试搭、试托。科学依据：OpenStax College Physics 2e §9.3 Stability。原生底座只用既有合法孔向和未伸缩棍型重建，未实搭。",
       "hideModelNames": true,
       "compactControls": true,
       "supportResults": [
@@ -2833,12 +2850,13 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
         "托住了",
         "倾斜了"
       ],
-      "supportPlacement": true
+      "supportPlacement": true,
+      "resetOnEnter": true
     },
     {
       "id": "center-revisit",
       "kind": "observe",
-      "title": "为什么能转起来",
+      "title": "陀螺变身，哪个陀螺转得更稳？",
       "section": "02 转起来的关键藏在哪里？",
       "models": [
         [
@@ -2881,9 +2899,8 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
       "uploadedSourceIds": [
         "center-effect"
       ],
-      "notes": "标题改为“为什么能转起来”。用三类分组直接呈现：重心在陀螺轴上（正六边形、四叶风轮）；重心接近陀螺轴（星盾，估算重心水平偏离陀螺轴约0.1282原生单位）；重心不在陀螺轴上（等腰三角形，当前陀螺轴位置的水平偏离约0.8245原生单位）。只在图形上方保留三类组名作解释，不在模型上标记重心位置，不画陀螺轴十字，也不逐件显示“重心在陀螺轴上”“重心接近陀螺轴”等说明小字。正六边形、四叶风轮、星盾的陀螺轴上端当前均有连接球。估算使用统一球杆质量模型（球=1、杆质量=长度×0.10），非实物称量；可拖动模型观察，回翻保留视角，刷新恢复初态。陀螺轴通过重心是本课近直立固定支点模型的配平关键，不是任何转速和支撑条件下持续转动的充分保证；分类只对应本页这些具体装配，不把三角形这一形状笼统说成绝对不能转。",
+      "notes": "标题为“陀螺变身，哪个陀螺转得更稳？”。初态只显示四个造型和分组留白，三组文字“重心在陀螺轴上”（正六边形、四叶风轮）、“重心接近陀螺轴”（星盾）、“重心不在陀螺轴上”（等腰三角形）全部隐藏；点击右下角眼睛“揭示分类”后三组名称一起出现，再点隐藏，重来恢复隐藏，回翻保留，刷新回初态。不在模型上标记重心位置，不画陀螺轴十字，也不逐件显示重心说明小字。正六边形、四叶风轮、星盾的陀螺轴上端当前均有连接球。估算使用统一球杆质量模型（球=1、杆质量=长度×0.10），非实物称量；可拖动模型观察。星盾水平偏离陀螺轴约0.1282原生单位，等腰三角形当前轴位偏离约0.8245原生单位。陀螺轴通过重心是本课近直立固定支点模型的配平关键，不是任何转速和支撑条件下持续转动的充分保证；分类只对应本页这些具体装配，不把三角形这一形状笼统说成绝对不能转。",
       "measureHeight": false,
-      "compactControls": true,
       "categories": [
         {
           "label": "重心在陀螺轴上",
@@ -2919,7 +2936,11 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
             ]
           ]
         }
-      ]
+      ],
+      "revealCategories": true,
+      "categoryRevealLabel": "揭示分类",
+      "categoryHideLabel": "隐藏分类",
+      "hideHomeControl": true
     },
     {
       "id": "axis-takeaway",
@@ -3019,7 +3040,7 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
     {
       "id": "height-distance",
       "kind": "observe",
-      "title": "重力力矩：重力产生的“推倒的力气”",
+      "title": "重力力矩：推倒陀螺的利器",
       "section": "03 重心高低的影响",
       "models": [
         [
@@ -3058,13 +3079,14 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
         {
           "inquiryMass": true,
           "evidenceMode": "lean",
-          "staticLean": 0.14
+          "staticLean": 0.14,
+          "inquiryText": "重心越高，偏移越大。"
         }
       ],
       "uploadedSourceIds": [
         "height-distance"
       ],
-      "notes": "合并原第17、18页，标题为“重力力矩：重力产生的‘推倒的力气’”。初态为同尺度正视的高矮陀螺，用图形显示估算重心与高度对照；两个按钮直接选择“初始位置”和“偏移位置”：初始位置恢复直立；偏移位置让两者围绕各自真实支点同时倾斜0.14弧度，显示竖直重力作用线与横向偏移。按本轮要求只保留图形：黄色重心点、黄色高度线、黄色竖直虚线与向下箭头、青色支点和青色虚线轴、橙色横向力臂都保留；去掉“重心”“重力”“支点”三个文字标签。只切换几何示意，不显示解释段落或高矮名称；不比较倒下时间。两种状态都维持原模型、支点基线和相机尺度。重复点选不累加，重置回直立，回翻保留，刷新回初态。降低重心是本课的改造线索，不把静态倾斜示意当作旋转稳定性的完整推导。未实搭试转、未试教。\n相对支点，重力力矩=重量×重力作用线到支点的垂直距离。同重量、同倾角时，重心离支点更远，力臂更长，重力力矩更大。“推倒的力气”是给孩子的直观说法，规范术语是重力力矩。本页两款实际球杆数量不同，只展示各自真实位置及力臂，不据此计算倒下时间或断言力矩大小比例；旋转中的重力力矩会改变角动量方向，并非简单地使它停止。",
+      "notes": "合并原第17、18页，标题为“重力力矩：推倒陀螺的利器”，“利器”是给孩子的直观比喻，规范术语是重力力矩。初态为同尺度正视的高矮陀螺，只显示估算重心黄点、青色陀螺轴虚线及青色支点等图形，不显示竖直黄色高度线，也不显示“重心”“重力”“支点”文字。两个按钮直接选择“初始位置”和“偏移位置”：初始位置恢复直立且不出现结论；偏移位置让两者围绕各自真实支点同时倾斜0.14弧度，保留黄色竖直虚线与向下箭头、橙色横向力臂，并在图下方显示一句话“重心越高，偏移越大。”。只切换几何示意，不显示高矮名称；不比较倒下时间。两种状态都维持原模型、支点基线和相机尺度。重复点选不累加，重置回直立并隐藏句子，回翻保留，刷新回初态。降低重心是本课的改造线索，不把静态倾斜示意当作旋转稳定性的完整推导。未实搭试转、未试教。\n相对支点，重力力矩=重量×重力作用线到支点的垂直距离。同重量、同倾角时，重心离支点更远，力臂更长，重力力矩更大。本页两款实际球杆数量不同，只展示各自真实位置及力臂，不据此计算倒下时间或断言力矩大小比例；旋转中的重力力矩会改变角动量方向，并非简单地使它停止。",
       "hideModelNames": true,
       "positionLabels": [
         "初始位置",
@@ -3424,8 +3446,7 @@ window.CenterHuntView={mount(root,state,{celebrate,clearCelebration,beep,announc
     const labels=v.evidenceLabels!==false,pivot=v.pivot(),support=new T.Vector3(pivot.x,v.groundLevel??pivot.y,pivot.z),[sx,sy]=project(support),[cx,cy]=project(c),labelX=Math.max(50,Math.min(w-80,sx+54));
     svg+=`<g class="support-evidence"><circle cx="${sx}" cy="${sy}" r="7" fill="#41e7f5"/>${labels?`<text x="${labelX}" y="${Math.min(h-12,sy+30)}" fill="#41e7f5" font-size="25" font-weight="700">支点</text>`:''}</g>`;
     if(v.evidenceMode==='distance'){
-     const dx=Math.min(w-30,Math.max(cx,sx)+60);
-     svg+=`<g class="distance-evidence" aria-label="重心到支点的高度对照"><path d="M${dx-9} ${cy}h18 M${dx} ${cy}V${sy} M${dx-9} ${sy}h18" fill="none" stroke="#ffe14d" stroke-width="4"/><path d="M${cx+20} ${cy}H${dx} M${sx+14} ${sy}H${dx}" stroke="#ffe14d" stroke-width="2" stroke-dasharray="4 5"/></g>`;
+     // The vertical clearance is intentionally not annotated in the upright view.
     }else if(v.evidenceMode==='lean'){
      const [gx,gy]=project(new T.Vector3(c.x,support.y,c.z)),arrowY=cy+Math.min(65,Math.max(25,(gy-cy)*.5));
      svg+=`<g class="lean-evidence" aria-label="重力始终竖直向下，比较作用线离支点的横向距离"><path d="M${cx} ${cy+20}V${gy}" stroke="#ffe14d" stroke-width="3" stroke-dasharray="6 5"/><path d="M${cx} ${cy+20}V${arrowY}m-7 -10l7 10 7-10" stroke="#ffe14d" stroke-width="4" fill="none"/>${labels?`<text x="${cx+14}" y="${arrowY}" fill="#ffe14d" font-size="24">重力</text>`:''}<path d="M${sx} ${sy}L${gx} ${gy}" stroke="#f29151" stroke-width="6"/><circle cx="${gx}" cy="${gy}" r="5" fill="#f29151"/></g>`;
@@ -3680,11 +3701,12 @@ P.paintSupportDrag=function(){
  'use strict';
  const T=window.THREE,P=NativeViewer.prototype;
  const clear=P.clearSupport,paint=P.paintSupport,stop=P.stop,view=P.view,dispose=P.dispose;
- const TARGET_Y=2,DRAG_Y=2.5,SNAP=8.5,TILT=.32;
+ const PEDESTAL_X=-36,PEDESTAL_Z=0,TARGET_Y=2,DRAG_Y=2.5,SNAP=8.5,TILT=.32;
+ const BOUNDS={minX:-39,maxX:42,minZ:-30,maxZ:24};
  const LAYOUT={
-  'support-hex':{x:-27,z:-17},
-  'support-fan':{x:0,z:-24},
-  'support-triangle':{x:27,z:-17}
+  'support-hex':{x:2.5,z:-24},
+  'support-fan':{x:28,z:-1.5},
+  'support-triangle':{x:2.5,z:18.5}
  };
  const ease=t=>{t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)};
  P.dispose=function(){this.clearSupport();dispose.call(this)};
@@ -3722,7 +3744,8 @@ P.paintSupportDrag=function(){
   this.setPlacementCamera();
   const s=state.placements??={},items=[],byId={};
   const y90=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.PI/2);
-  this.pedestalBase=this.createNativeAssembly(SUPPORT_PEDESTAL);this.scene.add(this.pedestalBase);
+  this.pedestalBase=this.createNativeAssembly(SUPPORT_PEDESTAL);
+  this.pedestalBase.position.set(PEDESTAL_X,0,PEDESTAL_Z);this.scene.add(this.pedestalBase);
   for(const [id,label] of p.models){
    const m=MODEL_DATA.models[id],layout=LAYOUT[id]||{x:0,z:-20};
    const rec=s[id]??={placed:false,observed:false,tilted:false,x:layout.x,z:layout.z};
@@ -3739,7 +3762,7 @@ P.paintSupportDrag=function(){
    const item={id,label,m,q,pivot,cgAssembly,delta,axis,root,tilt,assembly,rec,layout};
    root.traverse(o=>o.userData.placementId=id);
    if(rec.placed){
-    root.position.set(0,TARGET_Y,0);tilt.quaternion.identity();
+    root.position.set(PEDESTAL_X,TARGET_Y,PEDESTAL_Z);tilt.quaternion.identity();
     if(id==='support-triangle'){tilt.quaternion.setFromAxisAngle(axis,TILT);rec.tilted=true;}
    }else{
     root.position.set(rec.x,TARGET_Y,rec.z);tilt.quaternion.identity();
@@ -3800,7 +3823,7 @@ P.paintSupportDrag=function(){
    if(s.drag.pointerId!==e.pointerId)return;e.preventDefault();
    pointer(e);plane.setFromNormalAndCoplanarPoint(new T.Vector3(0,1,0),new T.Vector3(0,DRAG_Y,0));
    if(!ray.ray.intersectPlane(plane,hit))return;
-   const item=s.drag.item,x=Math.max(-33,Math.min(33,hit.x-s.drag.offsetX)),z=Math.max(-26,Math.min(10,hit.z-s.drag.offsetZ));
+   const item=s.drag.item,x=Math.max(BOUNDS.minX,Math.min(BOUNDS.maxX,hit.x-s.drag.offsetX)),z=Math.max(BOUNDS.minZ,Math.min(BOUNDS.maxZ,hit.z-s.drag.offsetZ));
    item.root.position.set(x,DRAG_Y,z);item.rec.x=x;item.rec.z=z;item.rec.placed=false;
    this.draw();
   };
@@ -3817,20 +3840,21 @@ P.paintSupportDrag=function(){
   if(e?.pointerId!==undefined&&e.pointerId!==pointerId)return;
   if(e){e.preventDefault?.();this.renderer.domElement.releasePointerCapture?.(pointerId);}
   s.drag=null;this.renderer.domElement.style.cursor='grab';
-  const distance=Math.hypot(item.root.position.x,item.root.position.z);
+  const distance=Math.hypot(item.root.position.x-PEDESTAL_X,item.root.position.z-PEDESTAL_Z);
   if(!cancelled&&distance<=SNAP){
    for(const other of s.items)if(other!==item&&other.rec.placed){
     other.rec.placed=false;other.rec.tilted=false;other.rec.x=other.layout.x;other.rec.z=other.layout.z;
     other.root.position.set(other.layout.x,TARGET_Y,other.layout.z);other.tilt.quaternion.identity();
    }
-   item.rec.placed=true;item.rec.observed=true;item.rec.x=0;item.rec.z=0;item.root.position.set(0,TARGET_Y,0);s.callbacks?.observed?.(item.id);
+   item.rec.placed=true;item.rec.observed=true;item.rec.x=PEDESTAL_X;item.rec.z=PEDESTAL_Z;item.root.position.set(PEDESTAL_X,TARGET_Y,PEDESTAL_Z);s.callbacks?.observed?.(item.id);
    const stable=item.id!=='support-triangle';
    if(stable){item.tilt.quaternion.identity();item.rec.tilted=false;this.draw();}
    else this.settleTriangle(item);
    s.callbacks?.sound?.(stable?'reveal':'wrong');
    s.callbacks?.announce?.(stable?'球对齐了，托住了':'球对齐了，但等腰三角形倾斜了');
   }else{
-   item.root.position.y=TARGET_Y;item.rec.placed=false;item.rec.tilted=false;item.tilt.quaternion.identity();this.draw();
+   item.rec.placed=false;item.rec.tilted=false;item.rec.x=item.layout.x;item.rec.z=item.layout.z;
+   item.root.position.set(item.layout.x,TARGET_Y,item.layout.z);item.tilt.quaternion.identity();this.draw();
    if(!cancelled)s.callbacks?.announce?.(distance<=SNAP*1.4?'再靠近顶球一点':'已放回，继续拖动');
   }
  };
@@ -3852,8 +3876,8 @@ P.paintSupportDrag=function(){
   const project=p=>{const n=p.clone().project(this.camera);return[(n.x+1)*w/2,(1-n.y)*h/2]};
   this.supportOverlay.setAttribute('viewBox',`0 0 ${w} ${h}`);
   let html='';
-  const [tx,ty]=project(new T.Vector3(0,TARGET_Y,0));
-  if(s.drag&&Math.hypot(s.drag.item.root.position.x,s.drag.item.root.position.z)<=SNAP*1.35)
+  const [tx,ty]=project(new T.Vector3(PEDESTAL_X,TARGET_Y,PEDESTAL_Z));
+  if(s.drag&&Math.hypot(s.drag.item.root.position.x-PEDESTAL_X,s.drag.item.root.position.z-PEDESTAL_Z)<=SNAP*1.35)
    html+=`<circle cx="${tx}" cy="${ty}" r="20" fill="none" stroke="#ffe14d" stroke-width="4" opacity=".9"/>`;
   if(s.revealed)for(const item of s.items){
    const c=item.root.position.clone().add(item.cgAssembly.clone().applyQuaternion(item.tilt.quaternion)),[x,y]=project(c);
@@ -3872,7 +3896,7 @@ P.paintSupportDrag=function(){
  P.placementDebug=function(){
   const s=this.placementState;if(!s)return null;
   const project=p=>{const n=p.clone().project(this.camera),w=this.slot.clientWidth,h=this.slot.clientHeight;return[(n.x+1)*w/2,(1-n.y)*h/2]};
-  return {target:project(new T.Vector3(0,TARGET_Y,0)),dragging:s.drag?.item.id||null,revealed:s.revealed,items:s.items.map(i=>({id:i.id,placed:!!i.rec.placed,observed:!!i.rec.observed,x:i.root.position.x,y:i.root.position.y,z:i.root.position.z,lean:i.id==='support-triangle'?Math.abs(2*Math.acos(Math.min(1,Math.abs(i.tilt.quaternion.w)))):0,screen:project(i.root.position)}))};
+  return {target:project(new T.Vector3(PEDESTAL_X,TARGET_Y,PEDESTAL_Z)),pedestal:project(this.pedestalBase.position),dragging:s.drag?.item.id||null,revealed:s.revealed,items:s.items.map(i=>({id:i.id,placed:!!i.rec.placed,observed:!!i.rec.observed,x:i.root.position.x,y:i.root.position.y,z:i.root.position.z,lean:i.id==='support-triangle'?Math.abs(2*Math.acos(Math.min(1,Math.abs(i.tilt.quaternion.w)))):0,screen:project(i.root.position)}))};
  };
 })();
 </script><script>/* Uniform solid volume centroid and qualitative drop timing. No measured physics claims. */
@@ -4311,7 +4335,7 @@ function resultControl(box,p,s,id,label){const area=document.createElement('div'
  if(p.resultMode==='stability'){if(s.resultEditing){const words=['未记录','较稳','易晃','还没成功'],value=s.observations?.[id]||0,b=button(label+'：记录试转观察',words[value],()=>{(s.observations??={})[id]=(value+1)%words.length;beep('select');render()});b.className='trial-observation';b.setAttribute('aria-label',label+'：'+words[value]+'，点击修改');area.append(b);}box.append(area);return;}
  if(p.resultMode==='alignment'){if(s.revealed){const aligned=TopCore.axisOffset(MODEL_DATA.models[id])<1e-6;const mark=document.createElement('span');mark.className='badge result-mark'+(aligned?'':' wrong');mark.textContent=aligned?'✓':'×';mark.setAttribute('role','img');mark.setAttribute('aria-label',label+(aligned?'：重心在陀螺轴上':'：重心偏离陀螺轴'));const caption=document.createElement('div');caption.className='alignment-caption';caption.textContent=aligned?'重心在陀螺轴上':'重心偏离陀螺轴';area.append(mark,caption);}}else if(p.resultMode==='marks'){const value=s.marks?.[id];if(s.resultEditing){const b=button(label+'：记录持久旋转结果',TopCore.spinMark(value)||'○',()=>{(s.marks??={})[id]=TopCore.cycleMark(s.marks?.[id]);beep('select');render()});b.classList.add('result-edit');b.dataset.model=id;if(value!==undefined){b.classList.add('badge');if(!value)b.classList.add('wrong')}area.append(b);}else if(value!==undefined){const mark=document.createElement('span');mark.className='badge result-mark'+(value?'':' wrong');mark.textContent=TopCore.spinMark(value);mark.setAttribute('role','img');mark.setAttribute('aria-label',label+(value?'：本次能持久旋转':'：本次未持久旋转'));area.append(mark);}}
  else{if(s.resultEditing&&!p.directWinner){const b=button(label+'：本次转得更久','✓',()=>{s.winner=s.winner===id?null:id;s.winnerAnimate=true;beep('select');render()});b.setAttribute('aria-pressed',s.winner===id);b.classList.add('winner-pick');area.append(b);}if(s.winner===id){const mark=document.createElement('div');mark.className='answer-stamp winner-stamp'+(s.winnerAnimate?' stamp-enter':'');mark.textContent='转得久';mark.setAttribute('role','status');area.append(mark);s.winnerAnimate=false;}}box.append(area);}
-function render(newPage=false){dropView?.destroy();dropView=null;huntView?.destroy();huntView=null;disposeSolid();stopCelebration();pool.forEach(({view})=>view.stop());active=0;const source=L.pages[index],s=state(),p=source.inquiry?{...source,...source.inquiry[s.step]}:source;page.className=p.kind+(p.stamp?' stamp-page':'')+(p.wallLayout==='survey'?' survey-page':'')+(p.singleLineChapter?' chapter-single':'')+(p.largeHorizontal?' large-horizontal':'');if(p.inquiry)page.classList.add('inquiry-page');page.replaceChildren();const title=document.createElement('h1');if(p.hideTakeawayTitle)title.hidden=true;title.textContent=s.trialReveal&&p.trial?.revealTitle?p.trial.revealTitle:s.symmetryDone?(p.symmetryTitle||p.trial?.symmetryTitle):p.title;page.dataset.pageId=p.id;if(p.titleParts&&!s.trialReveal&&!s.symmetryDone){title.classList.add('title-parts');title.replaceChildren();for(const part of p.titleParts){const span=document.createElement('span');span.textContent=part.text;if(part.tone)span.className='trial-tone-'+part.tone;title.append(span)}}if(p.titleLines){title.replaceChildren();for(const line of p.titleLines){const span=document.createElement('span');span.textContent=line;title.append(span)}title.setAttribute('aria-label',p.title)}page.append(title);if(p.takeawayLabel){const label=document.createElement('div');label.className='takeaway-label';label.textContent=p.takeawayLabel;page.append(label);}if(p.subtitle){const subtitle=document.createElement('p');subtitle.className='lesson-subtitle';subtitle.textContent=p.subtitle;page.append(subtitle)}let scene=document.createElement('div');scene.className='scene';const ms=p.stages?.[s.step]||{model:p.scaffold&&s.helper?'ring-helper':p.model};
+function render(newPage=false){dropView?.destroy();dropView=null;huntView?.destroy();huntView=null;disposeSolid();stopCelebration();pool.forEach(({view})=>view.stop());active=0;const source=L.pages[index],s=state();if(source.resetOnEnter&&newPage){s.placements={};s.supportReveal=false;}const p=source.inquiry?{...source,...source.inquiry[s.step]}:source;page.className=p.kind+(p.stamp?' stamp-page':'')+(p.wallLayout==='survey'?' survey-page':'')+(p.singleLineChapter?' chapter-single':'')+(p.largeHorizontal?' large-horizontal':'');if(p.inquiry)page.classList.add('inquiry-page');if(p.categories){page.classList.add('categories-mode');if(s.categoriesRevealed)page.classList.add('categories-revealed');}page.replaceChildren();const title=document.createElement('h1');if(p.hideTakeawayTitle)title.hidden=true;title.textContent=s.trialReveal&&p.trial?.revealTitle?p.trial.revealTitle:s.symmetryDone?(p.symmetryTitle||p.trial?.symmetryTitle):p.title;page.dataset.pageId=p.id;if(p.titleParts&&!s.trialReveal&&!s.symmetryDone){title.classList.add('title-parts');title.replaceChildren();for(const part of p.titleParts){const span=document.createElement('span');span.textContent=part.text;if(part.tone)span.className='trial-tone-'+part.tone;title.append(span)}}if(p.titleLines){title.replaceChildren();for(const line of p.titleLines){const span=document.createElement('span');span.textContent=line;title.append(span)}title.setAttribute('aria-label',p.title)}page.append(title);if(p.takeawayLabel){const label=document.createElement('div');label.className='takeaway-label';label.textContent=p.takeawayLabel;page.append(label);}if(p.subtitle){const subtitle=document.createElement('p');subtitle.className='lesson-subtitle';subtitle.textContent=p.subtitle;page.append(subtitle)}let scene=document.createElement('div');scene.className='scene';const ms=p.stages?.[s.step]||{model:p.scaffold&&s.helper?'ring-helper':p.model};
  if(['cover','chapter'].includes(p.kind)){
   if(p.kind==='chapter'){const head=document.createElement('div');head.className='section-heading';const number=document.createElement('div');number.className='chapter-number';number.textContent=p.number;head.append(number,title);page.append(head)}
   if(p.model)page.append(model(p.model,{reset:newPage,frameOverride:p.frameOverride}));
@@ -4324,7 +4348,7 @@ function render(newPage=false){dropView?.destroy();dropView=null;huntView?.destr
  else {const hasSide=p.options||p.kind==='wall'||p.items||p.taskTags;if(hasSide)scene.classList.add('has-side');if(p.taskTags)page.classList.add('task-page');if(p.kind==='wall'&&p.wallLayout!=='survey')scene.classList.add('wall-model');
  if(p.cartoonSpin)scene.append(model('cartoon'));
  if(ms.model){scene.append(model(ms.model,{highlight:ms.highlight||(s.revealed?p.highlight:null),faceView:p.faceView,forceFlow:!!p.forceFlow,frameOverride:p.frameOverride,reset:false}))}
- if(p.supportPlacement){const holder=model(p.models[0][0],{reset:newPage,autoFit:false,measureHeight:false,frameOverride:36});holder.classList.add('support-placement-slot');scene.append(holder)}else if(p.categories){scene.classList.add('categories');const groups=document.createElement('div');groups.className='category-groups';p.categories.forEach(group=>{const sec=document.createElement('section');sec.className='category-group category-'+group.tone;sec.setAttribute('aria-label',group.label);const heading=document.createElement('h2');heading.className='category-label';heading.textContent=group.label;sec.append(heading);const row=document.createElement('div');row.className='category-models'+(group.models.length>1?' double':'');group.models.forEach(([id,label])=>{const box=document.createElement('figure');box.className='model-compare';box.append(model(id,{reset:newPage,autoFit:false,measureHeight:false,evidenceMode:p.evidenceMode,...p.modelOptions?.[id]}));const viewer=pool[active-1].view;if(!viewer.no3d)viewer.controls.enabled=true;row.append(box)});sec.append(row);groups.append(sec)});scene.append(groups)}else if(p.models){scene.classList.add('comparison');for(const [index,[id,label]]of p.models.entries()){const box=document.createElement('figure');box.className='model-compare';box.append(model(id,{reset:newPage,autoFit:!p.massToggle&&!p.trial,measureHeight:p.measureHeight!==false,evidenceMode:p.evidenceMode,...p.modelOptions?.[id]}));if(!p.hideModelNames){const caption=document.createElement('figcaption');caption.className='model-name';caption.textContent=label;box.append(caption);}if(p.modelLetters?.[index]){const letter=document.createElement('div');letter.className='model-letter';letter.textContent=p.modelLetters[index];box.append(letter)}const viewer=pool[active-1].view;
+ if(p.supportPlacement){const holder=model(p.models[0][0],{reset:newPage,autoFit:false,measureHeight:false,frameOverride:36});holder.classList.add('support-placement-slot');scene.append(holder)}else if(p.categories){scene.classList.add('categories');const groups=document.createElement('div');groups.className='category-groups';p.categories.forEach(group=>{const sec=document.createElement('section');sec.className='category-group category-'+group.tone;sec.setAttribute('aria-label',group.label);const heading=document.createElement('h2');heading.className='category-label';heading.textContent=group.label;if(p.revealCategories){heading.setAttribute('aria-hidden',String(!s.categoriesRevealed));if(s.categoriesRevealed)sec.setAttribute('aria-label',group.label);else sec.removeAttribute('aria-label');}sec.append(heading);const row=document.createElement('div');row.className='category-models'+(group.models.length>1?' double':'');group.models.forEach(([id,label])=>{const box=document.createElement('figure');box.className='model-compare';box.append(model(id,{reset:newPage,autoFit:false,measureHeight:false,evidenceMode:p.evidenceMode,...p.modelOptions?.[id]}));const viewer=pool[active-1].view;if(!viewer.no3d)viewer.controls.enabled=true;row.append(box)});sec.append(row);groups.append(sec)});scene.append(groups)}else if(p.models){scene.classList.add('comparison');for(const [index,[id,label]]of p.models.entries()){const box=document.createElement('figure');box.className='model-compare';box.append(model(id,{reset:newPage,autoFit:!p.massToggle&&!p.trial,measureHeight:p.measureHeight!==false,evidenceMode:p.evidenceMode,...p.modelOptions?.[id]}));if(!p.hideModelNames){const caption=document.createElement('figcaption');caption.className='model-name';caption.textContent=label;box.append(caption);}if(p.modelLetters?.[index]){const letter=document.createElement('div');letter.className='model-letter';letter.textContent=p.modelLetters[index];box.append(letter)}const viewer=pool[active-1].view;
  if(p.selectBuild){const choose=document.createElement('button');choose.className='model-choice';choose.setAttribute('aria-label','先搭'+label);choose.onclick=()=>{buildFirst=id;L.pages=TopCore.route(originalPages,id);beep('select');go(L.pages.findIndex(x=>x.buildFor===id));};box.append(choose);if(!viewer.no3d)viewer.controls.enabled=false;}else if(!viewer.no3d)viewer.controls.enabled=true;
  if(p.correctModel){const choose=document.createElement('button');choose.className='model-choice height-choice';choose.setAttribute('aria-label','选择'+label+'的造型');choose.setAttribute('aria-pressed',s.choice===id);choose.onclick=()=>{const ok=id===p.correctModel,first=ok&&!s.celebrated;if(s.choice!==id){s.choiceStamped=false;s.choiceStampAnimate=false;}s.choice=id;if(first)s.celebrated=true;render();if(first)celebrate();else beep(ok?'select':'wrong');};box.append(choose);if(!viewer.no3d)viewer.controls.enabled=false;}
  if(p.directWinner){const choose=document.createElement('button');choose.className='model-choice winner-choice';choose.setAttribute('aria-label',label+'：本次转得更久');choose.setAttribute('aria-pressed',s.winner===id);choose.onclick=()=>{s.winner=s.winner===id?null:id;s.winnerAnimate=!!s.winner;beep('select');render()};box.append(choose);if(!viewer.no3d)viewer.controls.enabled=false;}if(p.resultMode)resultControl(box,p,s,id,label);
@@ -4377,8 +4401,8 @@ function render(newPage=false){dropView?.destroy();dropView=null;huntView?.destr
  if(p.scaffold){const b=button('辅助支架','scaffold',()=>{s.helper=!s.helper;beep(s.helper?'add':'undo');render()});b.classList.add('scaffold-control');b.title=s.helper?'移除辅助支架':'显示辅助支架';b.setAttribute('aria-pressed',!!s.helper);controls.append(b);}
  if(p.physics){const b=button(s.pressed?'松开模型':'按压模型',s.pressed?'release':'press',()=>{s.pressed=!s.pressed;b.innerHTML=icons[s.pressed?'release':'press'];b.setAttribute('aria-label',s.pressed?'松开模型':'按压模型');b.setAttribute('aria-pressed',!!s.pressed);const label=page.querySelector('.force-label');if(label)label.hidden=!s.pressed;pool.slice(0,active).forEach(x=>x.view.setPressure(s.pressed));const resetButton=controls.querySelector('[aria-label="重来本页"]');if(s.pressed&&!resetButton)controls.insertBefore(button('重来本页','reset',reset),controls.querySelector('[aria-label="回正面"]'));else if(!s.pressed&&!s.revealed&&resetButton)resetButton.remove();beep(s.pressed?'select':'undo')});b.classList.add('pressure-control');b.setAttribute('aria-pressed',!!s.pressed);controls.append(b);pool.slice(0,active).forEach(x=>x.view.setPressure(!!s.pressed,false));}
  if(p.kind==='wall'&&p.wallLayout!=='survey'&&s.wallHistory?.length){controls.append(button('撤销贴纸','minus',()=>{const text=s.wallHistory?.pop();if(!text)return;const i=s.wall.findIndex(x=>x.text===text);if(i>=0){if(s.wall[i].count>1)s.wall[i].count--;else s.wall.splice(i,1)}beep('undo');render()}));}
- if(active&&!p.selectBuild&&!p.cartoonSpin&&!p.compactControls){if(p.top)controls.append(button(p.topLabel||'切换俯视','top',()=>{cancelTrial();pool.slice(0,active).forEach(x=>x.view.top())}));if(p.spin)controls.append(button('播放结构旋转示意','next',()=>{pool.slice(0,active).forEach(x=>x.view.running?x.view.stop():x.view.spin())}));controls.append(button('回正面','home',()=>{cancelTrial();pool.slice(0,active).forEach(x=>x.view.view(p.supportFaces?'showcase':'front'))}))}
- if(p.supportPlacement||p.supportDrag||(p.compactControls&&active&&!p.positionLabels)||s.trialDone||s.trialRunning||s.symmetryDone||s.symmetryRunning||(p.inquiry&&s.step>0)||(p.correctModel&&s.choice!==null)||(p.directMarks&&s.revealed)||(p.resultMode==='alignment'&&s.revealed)||s.resultEditing||s.winner||s.mass||s.overlapMode||s.marks||(p.stages&&s.step>0)||(p.reveal&&s.revealed)||(p.options&&(s.choice!==null||s.voteHistory?.length))||(p.scaffold&&s.helper)||(p.faceToggle&&s.revealed)||(p.physics&&s.pressed)||(p.kind==='wall'&&s.wall.length)||p.kind==='record'){const b=button(p.wallLayout==='survey'?'清空回答':'重来本页',p.wallLayout==='survey'?'resetWall':'reset',reset);controls.append(b);}const homeControl=controls.querySelector('[aria-label="回正面"]');if(homeControl)controls.append(homeControl);page.append(controls);if(false&&active){page.insertAdjacentHTML('beforeend','<div class="hint">拖动旋转 · 滚轮缩放'+(p.spin?' · 旋转仅为结构示意':'')+'</div>')}
+ if(active&&!p.selectBuild&&!p.cartoonSpin&&!p.compactControls&&!p.hideHomeControl){if(p.top)controls.append(button(p.topLabel||'切换俯视','top',()=>{cancelTrial();pool.slice(0,active).forEach(x=>x.view.top())}));if(p.spin)controls.append(button('播放结构旋转示意','next',()=>{pool.slice(0,active).forEach(x=>x.view.running?x.view.stop():x.view.spin())}));controls.append(button('回正面','home',()=>{cancelTrial();pool.slice(0,active).forEach(x=>x.view.view(p.supportFaces?'showcase':'front'))}))}
+ if(p.supportPlacement||p.supportDrag||(p.compactControls&&active&&!p.positionLabels)||s.trialDone||s.trialRunning||s.symmetryDone||s.symmetryRunning||(p.inquiry&&s.step>0)||(p.correctModel&&s.choice!==null)||(p.directMarks&&s.revealed)||(p.resultMode==='alignment'&&s.revealed)||s.resultEditing||s.winner||s.mass||s.overlapMode||s.categoriesRevealed||s.marks||(p.stages&&s.step>0)||(p.reveal&&s.revealed)||(p.options&&(s.choice!==null||s.voteHistory?.length))||(p.scaffold&&s.helper)||(p.faceToggle&&s.revealed)||(p.physics&&s.pressed)||(p.kind==='wall'&&s.wall.length)||p.kind==='record'){const b=button(p.wallLayout==='survey'?'清空回答':'重来本页',p.wallLayout==='survey'?'resetWall':'reset',reset);controls.append(b);}const homeControl=controls.querySelector('[aria-label="回正面"]');if(homeControl)controls.append(homeControl);if(p.revealCategories){const label=s.categoriesRevealed?(p.categoryHideLabel||'隐藏分类'):(p.categoryRevealLabel||'揭示分类'),b=button(label,'eye',()=>{s.categoriesRevealed=!s.categoriesRevealed;beep('reveal');render()});b.dataset.categoryRevealControl='true';b.setAttribute('aria-pressed',!!s.categoriesRevealed);controls.append(b);}page.append(controls);if(false&&active){page.insertAdjacentHTML('beforeend','<div class="hint">拖动旋转 · 滚轮缩放'+(p.spin?' · 旋转仅为结构示意':'')+'</div>')}
  $('#page-count').textContent=(index+1)+' / '+L.pages.length;$('#progress').max=L.pages.length;$('#progress').value=index+1;$('#previous').disabled=index===0;$('#next').disabled=index===L.pages.length-1;$('#note-title').textContent=(index+1)+' · '+p.title;$('#note-body').textContent=p.notes+'\n\n【状态】翻回本页保留本次进度。刷新会清空本次课堂记录与揭晓状态，需要记录时请在课内完成记录。';document.title=L.title+' · '+(index+1)+'/'+L.pages.length;updateTimer();resize();pool.slice(0,active).forEach(x=>{x.view.resize();if(newPage)x.view.view(pageView(p,s))});if(s.trialDone&&!s.trialReveal&&!s.symmetryDone&&!s.symmetryRunning)pool.slice(0,active).forEach((x,i)=>{const pose=TopCore.trialPose(1,p.stages?.[s.step]?.trialProfile||p.trialProfile||p.trial?.profiles?.[i]||{});x.view.pose(pose.angle,pose.lean,pose.precession||0,!!pose.contact)});if(s.trialReveal)pool.slice(0,active).forEach(x=>{x.view.view(p.trial.revealView);x.view.showMass(true);if(p.trial.ground)x.view.ground()});if(s.symmetryDone)pool.slice(0,active).forEach((x,i)=>{x.view.top();const order=(p.comparisonOrders||p.symmetryOrders||p.trial?.symmetryOrders)[i];if(order>0){x.view.showSymmetry(order)}});if(p.supportPlacement)pool.slice(0,active).forEach(x=>x.view.showPlacement(p,s,{sound:cue=>beep(cue),announce:text=>{$('#live-status').textContent=text},observed:()=>{const b=page.querySelector('[data-support-reveal-control]');if(b&&p.models.every(([id])=>s.placements?.[id]?.observed))b.disabled=false}}));if(p.supportFaces)pool.slice(0,active).forEach(x=>x.view.showSupport(p.supportStep));if(p.supportDrag){s.supportPoints??={};pool.slice(0,active).forEach(x=>x.view.showSupportDrag(s.supportPoints[x.view.id]??={},!!s.supportReveal));}if(p.staticLean)pool.slice(0,active).forEach(x=>x.view.pose(0,p.staticLean,0,true));s.trialStampEnter=false;s.supportAnswerEnter=false;if(p.cartoonSpin)resumeVisibleFlow()}
  function step(delta){cancelTrial();const p=L.pages[index],s=state();if(p.trialCurrent){s.trialDone=false;s.trialReveal=false;}if(p.kind==='balance')return;if(p.supportPlacement){if(s.supportReveal||p.models.every(([id])=>s.placements?.[id]?.observed)){s.supportReveal=!s.supportReveal;beep('reveal');render()}return;}if(p.inquiry){const before=s.step;s.step=C.clampStep(s.step+delta,p.inquiry.length);if(s.step===before)return;if(p.supportFaces){s.supportAnswer=false;s.supportAnswerEnter=false;}beep(delta<0?'undo':'reveal');render(!!p.resetViewOnInquiryStep);}else if(p.stages){const before=s.step,beforeView=pageView(p,s);s.step=C.clampStep(s.step+delta,p.stages.length);if(s.step===before)return;if(p.completionReveal&&s.step<p.stages.length-1)s.stampSeen=false;const completed=p.celebrateComplete&&s.step===p.stages.length-1&&!s.completedCelebrated;if(completed)s.completedCelebrated=true;beep(delta<0?'undo':s.step===p.stages.length-1?'complete':p.buildAction==='remove'?'undo':'add');render();if(pageView(p,s)!==beforeView)pool.slice(0,active).forEach(x=>x.view.view(pageView(p,s)));if(completed)celebrate()}else if(p.reveal&&!s.revealed){s.revealed=true;beep('reveal');render()}}
  function reset(){cancelTrial();stopMassDrag();stopTimer();timerElapsed=0;const p=L.pages[index];states[p.id]={step:0,revealed:false,choice:null,wall:[],mass:!!p.massInitially};if(p.recordKey){if(p.editRows&&records[p.recordKey])records[p.recordKey]=C.clearRecordRows(records[p.recordKey],p.editRows);else delete records[p.recordKey];}pool.forEach(x=>x.view.home());render(true);beep('undo')}
@@ -4391,7 +4415,7 @@ function render(newPage=false){dropView?.destroy();dropView=null;huntView?.destr
  $('#previous').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);$('#directory-button').onclick=()=>directory();$('#notes-button').onclick=()=>{cancelTrial();stopMassDrag();stopCelebration();stopTimer();pool.forEach(x=>x.view.stop(!hasRestingPose()));$('#notes').showModal()};$('#notes header button').onclick=()=>$('#notes').close();$('#notes').addEventListener('close',resumeVisibleFlow);function closePhoto(){$('#lightbox').hidden=true;page.inert=false;$('#bar').inert=false;returnFocus?.focus()}$('#lightbox').onclick=closePhoto;$('#lightbox').onkeydown=e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();closePhoto()}else if(e.key==='Tab'){e.preventDefault();$('#lightbox').focus()}};$('#sound-button').onclick=mute;$('#fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#directory').hidden){directory(false);return}if($('#notes').open||!$('#lightbox').hidden)return;if(!$('#directory').hidden){if(e.key.toLowerCase()==='g'){e.preventDefault();directory(false)}if(e.key==='Tab'){const buttons=[...$('#directory').querySelectorAll('button')],a=document.activeElement;if(e.shiftKey&&a===buttons[0]){e.preventDefault();buttons.at(-1).focus()}else if(!e.shiftKey&&a===buttons.at(-1)){e.preventDefault();buttons[0].focus()}}return}const navButton=e.target?.tagName==='BUTTON'&&['arrowleft','arrowright','g','n','f'].includes(e.key.toLowerCase());if((!C.shouldHandle(e)&&!navButton)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(['arrowleft','arrowright',' ','g','n','f'].includes(k))e.preventDefault();if(k==='arrowleft')go(index-1);if(k==='arrowright')go(index+1);if(k===' ')step(1);if(k==='g')directory();if(k==='n')$('#notes-button').click();if(k==='f')$('#fullscreen').click()});window.addEventListener('resize',resize);window.addEventListener('hashchange',()=>{const n=+(location.hash.match(/p(\d+)/)?.[1]||1)-1;if(n!==index)go(n)});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelTrial();stopMassDrag();stopCelebration();stopTimer();pool.forEach(x=>x.view.stop(!hasRestingPose()))}else resumeVisibleFlow()});window.addEventListener('beforeunload',()=>{cancelTrial();stopMassDrag();stopTimer();pool.forEach(x=>x.view.stop(!hasRestingPose()))});
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{cancelTrial();stopMassDrag();stopCelebration();if(L.pages[index].kind==='balance')render();pool.forEach(x=>x.view.stop(!hasRestingPose()));if(document.hidden||!$('#directory').hidden||$('#notes').open)return;dropView?.resume();pool.slice(0,active).forEach(x=>{if(x.view.pressureModel)x.view.setPressure(!!state().pressed,false)})});
- window.LessonApp={go,step,reset,debug:()=>({id:L.pages[index].id,index,buildFirst,order:L.pages.map(p=>p.id),state:state(),records,sound,massDragging:!!solidView?.state().dragging,solid:solidView?.state()||null,hunt:huntView?.debug()||null,drop:dropView?.debug()||null,timerRunning:!!timerInterval,viewers:pool.slice(0,active).map(x=>({model:x.view.id,fallback:x.view.no3d,camera:x.view.capture(),running:x.view.running,pose:x.view.lastPose,pivotError:x.view.pivotError(),entering:!!x.view.entering,placement:x.view.placementDebug?.()||null,support:x.view.supportDragState?{point:x.view.supportDragState.data.local,distance:x.view.supportDragState.distance,dragging:!!x.view.supportDragState.dragging,revealed:x.view.supportDragState.revealed}:null,bounds:x.view.bounds()}))})};render(true);startEntrance();
+ window.LessonApp={go,step,reset,debug:()=>({id:L.pages[index].id,index,buildFirst,order:L.pages.map(p=>p.id),state:state(),categoryLabels:[...page.querySelectorAll('.category-label')].map(e=>({text:e.textContent,shown:getComputedStyle(e).visibility!=='hidden'&&!e.hidden})),records,sound,massDragging:!!solidView?.state().dragging,solid:solidView?.state()||null,hunt:huntView?.debug()||null,drop:dropView?.debug()||null,timerRunning:!!timerInterval,viewers:pool.slice(0,active).map(x=>({model:x.view.id,fallback:x.view.no3d,camera:x.view.capture(),running:x.view.running,pose:x.view.lastPose,pivotError:x.view.pivotError(),entering:!!x.view.entering,placement:x.view.placementDebug?.()||null,support:x.view.supportDragState?{point:x.view.supportDragState.data.local,distance:x.view.supportDragState.distance,dragging:!!x.view.supportDragState.dragging,revealed:x.view.supportDragState.revealed}:null,bounds:x.view.bounds()}))})};render(true);startEntrance();
 })();
 </script><button id="presentationTools" type="button" aria-label="展开演示工具" aria-expanded="false" title="演示工具（T）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
 <script id="sk-presentation-preview-runtime">
